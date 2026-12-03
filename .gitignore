@@ -1,5 +1,11 @@
 # Segredos e dados locais — NUNCA vão ao repositório
-vault/
+vault/*
+!vault/README-VAULT.md
+!vault/vault.yaml.EXAMPLE
+!vault/layouts/
+vault/layouts/*
+!vault/layouts/empresa-padrao.json
+!vault/layouts/README-LAYOUTS.md
 *.pfx
 *.p12
 vault.yaml

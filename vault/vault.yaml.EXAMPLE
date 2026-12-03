@@ -1,0 +1,18 @@
+# vault.yaml.EXAMPLE — TEMPLATE, SEM VALORES REAIS.
+# Copie para vault.yaml (na mesma pasta) e preencha LOCALMENTE.
+# NUNCA cole este arquivo preenchido no chat, no MCP ou em log.
+# Valores "999..." são placeholders fictícios.
+uf: "SP"
+ambiente: "homologacao"
+modelo: "55"
+razao_social: "EMPRESA EXEMPLO LTDA"
+cnpj: "99999999000191"
+ie: "999999999999"
+municipio_ibge: "3550308"
+certificado_arquivo: "certificado.pfx"
+certificado_senha: ""
+csc_id: ""
+csc_token: ""
+# NFS-e (se for emitir serviço):
+# municipio_prestacao_ibge: "3550308"
+# cnpj_tomador_exemplo: "99999999000191"

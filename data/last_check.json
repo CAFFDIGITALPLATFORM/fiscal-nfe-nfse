@@ -1,0 +1,436 @@
+{
+  "data": "2026-12-03",
+  "nivel": "UNKNOWN",
+  "pl_local": {
+    "pacote": "010h",
+    "versao": "1.03",
+    "data": "13/11/2026"
+  },
+  "pl_visto": null,
+  "paginas": {
+    "nfe-schemas": {
+      "ok": false,
+      "status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "erro": "Remote end closed connection without response"
+    },
+    "nfe-webservices": {
+      "ok": false,
+      "status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "erro": "Remote end closed connection without response"
+    },
+    "nfe-homologacao-portal": {
+      "ok": false,
+      "status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "erro": "Remote end closed connection without response"
+    },
+    "nfe-docs": {
+      "ok": false,
+      "status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "erro": "Remote end closed connection without response"
+    },
+    "nfe-notes": {
+      "ok": false,
+      "status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "erro": "Remote end closed connection without response"
+    },
+    "svrs-nfe-servicos": {
+      "ok": true,
+      "status": 200,
+      "bytes": 104975,
+      "sha256": "76c3c9e1bead95e2",
+      "erro": null
+    },
+    "cte-svrs": {
+      "ok": true,
+      "status": 200,
+      "bytes": 70369,
+      "sha256": "f160f7cfd9ae123b",
+      "erro": null
+    },
+    "mdfe-svrs": {
+      "ok": true,
+      "status": 200,
+      "bytes": 33972,
+      "sha256": "7deb2fa3eb9906f6",
+      "erro": null
+    },
+    "bpe-svrs": {
+      "ok": true,
+      "status": 200,
+      "bytes": 62554,
+      "sha256": "ca72bab2340ec729",
+      "erro": null
+    },
+    "nfse-docs": {
+      "ok": true,
+      "status": 200,
+      "bytes": 92775,
+      "sha256": "b43f0935e98ae7bd",
+      "erro": null
+    },
+    "nfse-api-matrix": {
+      "ok": true,
+      "status": 200,
+      "bytes": 91236,
+      "sha256": "4e64bb6d18697d25",
+      "erro": null
+    },
+    "sefin-docs": {
+      "ok": false,
+      "status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "erro": "Remote end closed connection without response"
+    },
+    "sefin-docs-restrita": {
+      "ok": false,
+      "status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "erro": "Remote end closed connection without response"
+    },
+    "adn-docs": {
+      "ok": false,
+      "status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "erro": "Remote end closed connection without response"
+    },
+    "adn-docs-restrita": {
+      "ok": false,
+      "status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "erro": "Remote end closed connection without response"
+    },
+    "receita-rtc": {
+      "ok": true,
+      "status": 200,
+      "bytes": 219669,
+      "sha256": "f1d7961e7d7c6d16",
+      "erro": null
+    },
+    "cte-notes": {
+      "ok": false,
+      "status": 0,
+      "bytes": 0,
+      "sha256": null,
+      "erro": "Remote end closed connection without response"
+    },
+    "nfcom-services": {
+      "ok": true,
+      "status": 200,
+      "bytes": 47262,
+      "sha256": "66bc6506f4b206ce",
+      "erro": null
+    },
+    "nfcom-docs": {
+      "ok": true,
+      "status": 200,
+      "bytes": 67954,
+      "sha256": "b2ae7070c5d5b44d",
+      "erro": null
+    },
+    "nfcom-avisos": {
+      "ok": true,
+      "status": 200,
+      "bytes": 58328,
+      "sha256": "011ec859e147b183",
+      "erro": null
+    },
+    "nf3e-services": {
+      "ok": true,
+      "status": 200,
+      "bytes": 54997,
+      "sha256": "0cd857d566bb4b99",
+      "erro": null
+    },
+    "nf3e-docs": {
+      "ok": true,
+      "status": 200,
+      "bytes": 65132,
+      "sha256": "306bb914894114a0",
+      "erro": null
+    },
+    "nf3e-avisos": {
+      "ok": true,
+      "status": 200,
+      "bytes": 57373,
+      "sha256": "07edff89494214f1",
+      "erro": null
+    },
+    "nfag-services": {
+      "ok": true,
+      "status": 200,
+      "bytes": 27249,
+      "sha256": "7aad53c8c9c3c10d",
+      "erro": null
+    },
+    "nfag-docs": {
+      "ok": true,
+      "status": 200,
+      "bytes": 51984,
+      "sha256": "b30eae7ffb3ed6ab",
+      "erro": null
+    },
+    "nfag-avisos": {
+      "ok": true,
+      "status": 200,
+      "bytes": 51470,
+      "sha256": "b3a847de709b1586",
+      "erro": null
+    },
+    "nfgas-services": {
+      "ok": true,
+      "status": 200,
+      "bytes": 27267,
+      "sha256": "5c5f7a0492c2df95",
+      "erro": null
+    },
+    "nfgas-docs": {
+      "ok": true,
+      "status": 200,
+      "bytes": 51151,
+      "sha256": "6f863526f03cbd1d",
+      "erro": null
+    },
+    "nfgas-avisos": {
+      "ok": true,
+      "status": 200,
+      "bytes": 49787,
+      "sha256": "4cb433630d255e06",
+      "erro": null
+    }
+  },
+  "total_fontes": 29,
+  "fontes_ok": 19,
+  "fontes_falha": 10,
+  "mudancas_detectadas": [],
+  "recuperacoes": [],
+  "mudancas_baseline": [],
+  "ultimas_mudancas": [
+    {
+      "source_id": "nf3e-services",
+      "familia": "NF3e",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Servicos",
+      "kind": "status_changed",
+      "previous_sha256": "0cd857d566bb4b99f6d485a8bb79e31292b593eafdea8d3c0e7ea372e8ec12ae",
+      "current_sha256": null,
+      "detected_at": "2026-12-03T20:15:14Z",
+      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
+    },
+    {
+      "source_id": "nf3e-docs",
+      "familia": "NF3e",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Documentos",
+      "kind": "status_changed",
+      "previous_sha256": "306bb914894114a068215568772727146ee259e27f38ae849a5e38570396c5e8",
+      "current_sha256": null,
+      "detected_at": "2026-12-03T20:15:14Z",
+      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
+    },
+    {
+      "source_id": "nf3e-avisos",
+      "familia": "NF3e",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Avisos",
+      "kind": "status_changed",
+      "previous_sha256": "07edff89494214f1a7013aacd28e6a689719ab7513aaeff350ea78d5172fa905",
+      "current_sha256": null,
+      "detected_at": "2026-12-03T20:15:14Z",
+      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
+    },
+    {
+      "source_id": "nfag-services",
+      "familia": "NFAg",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Servicos",
+      "kind": "status_changed",
+      "previous_sha256": "7aad53c8c9c3c10d0a4911e99249aea3b579bfcf3dc2715395c37c0fb265f299",
+      "current_sha256": null,
+      "detected_at": "2026-12-03T20:15:14Z",
+      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
+    },
+    {
+      "source_id": "nfag-docs",
+      "familia": "NFAg",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Documentos",
+      "kind": "status_changed",
+      "previous_sha256": "b30eae7ffb3ed6ab8db9197aefda80a9ce63e9475c223d9a220baf763b669a17",
+      "current_sha256": null,
+      "detected_at": "2026-12-03T20:15:14Z",
+      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
+    },
+    {
+      "source_id": "nfag-avisos",
+      "familia": "NFAg",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Avisos",
+      "kind": "status_changed",
+      "previous_sha256": "b3a847de709b1586f04300fd40e42bb507d7fbb1f464b84d9a7e5f080bec57a7",
+      "current_sha256": null,
+      "detected_at": "2026-12-03T20:15:14Z",
+      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
+    },
+    {
+      "source_id": "nfgas-services",
+      "familia": "NFGas",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Servicos",
+      "kind": "status_changed",
+      "previous_sha256": "5c5f7a0492c2df950ba8353c518508c4f46763c02a81d00644957996200c28af",
+      "current_sha256": null,
+      "detected_at": "2026-12-03T20:15:14Z",
+      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
+    },
+    {
+      "source_id": "nfgas-docs",
+      "familia": "NFGas",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Documentos",
+      "kind": "status_changed",
+      "previous_sha256": "6f863526f03cbd1dad84a3b8e3e0a2e980355b22a422c7b722148d772232b1f5",
+      "current_sha256": null,
+      "detected_at": "2026-12-03T20:15:14Z",
+      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
+    },
+    {
+      "source_id": "nfgas-avisos",
+      "familia": "NFGas",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Avisos",
+      "kind": "status_changed",
+      "previous_sha256": "4cb433630d255e0634dcf7bccada9a3d9a3c06674090cc0ae5cd33ce34713286",
+      "current_sha256": null,
+      "detected_at": "2026-12-03T20:15:14Z",
+      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
+    },
+    {
+      "source_id": "svrs-nfe-servicos",
+      "familia": "NF-e/NFC-e",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfe/Servicos",
+      "kind": "status_changed",
+      "previous_sha256": "76c3c9e1bead95e2589534fbf8f578014b30fabe88c3771597cc30a9f5f45242",
+      "current_sha256": null,
+      "detected_at": "2026-12-03T20:16:11Z",
+      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: The read operation timed out)."
+    },
+    {
+      "source_id": "svrs-nfe-servicos",
+      "familia": "NF-e/NFC-e",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfe/Servicos",
+      "kind": "recovered",
+      "previous_sha256": "76c3c9e1bead95e2589534fbf8f578014b30fabe88c3771597cc30a9f5f45242",
+      "current_sha256": "76c3c9e1bead95e2589534fbf8f578014b30fabe88c3771597cc30a9f5f45242",
+      "detected_at": "2026-12-03T20:22:04Z",
+      "resumo": "Fonte voltou a responder apos falha anterior."
+    },
+    {
+      "source_id": "nf3e-services",
+      "familia": "NF3e",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Servicos",
+      "kind": "recovered",
+      "previous_sha256": "0cd857d566bb4b99f6d485a8bb79e31292b593eafdea8d3c0e7ea372e8ec12ae",
+      "current_sha256": "0cd857d566bb4b99f6d485a8bb79e31292b593eafdea8d3c0e7ea372e8ec12ae",
+      "detected_at": "2026-12-03T20:22:04Z",
+      "resumo": "Fonte voltou a responder apos falha anterior."
+    },
+    {
+      "source_id": "nf3e-docs",
+      "familia": "NF3e",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Documentos",
+      "kind": "recovered",
+      "previous_sha256": "306bb914894114a068215568772727146ee259e27f38ae849a5e38570396c5e8",
+      "current_sha256": "306bb914894114a068215568772727146ee259e27f38ae849a5e38570396c5e8",
+      "detected_at": "2026-12-03T20:22:04Z",
+      "resumo": "Fonte voltou a responder apos falha anterior."
+    },
+    {
+      "source_id": "nf3e-avisos",
+      "familia": "NF3e",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Avisos",
+      "kind": "recovered",
+      "previous_sha256": "07edff89494214f1a7013aacd28e6a689719ab7513aaeff350ea78d5172fa905",
+      "current_sha256": "07edff89494214f1a7013aacd28e6a689719ab7513aaeff350ea78d5172fa905",
+      "detected_at": "2026-12-03T20:22:04Z",
+      "resumo": "Fonte voltou a responder apos falha anterior."
+    },
+    {
+      "source_id": "nfag-services",
+      "familia": "NFAg",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Servicos",
+      "kind": "recovered",
+      "previous_sha256": "7aad53c8c9c3c10d0a4911e99249aea3b579bfcf3dc2715395c37c0fb265f299",
+      "current_sha256": "7aad53c8c9c3c10d0a4911e99249aea3b579bfcf3dc2715395c37c0fb265f299",
+      "detected_at": "2026-12-03T20:22:04Z",
+      "resumo": "Fonte voltou a responder apos falha anterior."
+    },
+    {
+      "source_id": "nfag-docs",
+      "familia": "NFAg",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Documentos",
+      "kind": "recovered",
+      "previous_sha256": "b30eae7ffb3ed6ab8db9197aefda80a9ce63e9475c223d9a220baf763b669a17",
+      "current_sha256": "b30eae7ffb3ed6ab8db9197aefda80a9ce63e9475c223d9a220baf763b669a17",
+      "detected_at": "2026-12-03T20:22:04Z",
+      "resumo": "Fonte voltou a responder apos falha anterior."
+    },
+    {
+      "source_id": "nfag-avisos",
+      "familia": "NFAg",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Avisos",
+      "kind": "recovered",
+      "previous_sha256": "b3a847de709b1586f04300fd40e42bb507d7fbb1f464b84d9a7e5f080bec57a7",
+      "current_sha256": "b3a847de709b1586f04300fd40e42bb507d7fbb1f464b84d9a7e5f080bec57a7",
+      "detected_at": "2026-12-03T20:22:04Z",
+      "resumo": "Fonte voltou a responder apos falha anterior."
+    },
+    {
+      "source_id": "nfgas-services",
+      "familia": "NFGas",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Servicos",
+      "kind": "recovered",
+      "previous_sha256": "5c5f7a0492c2df950ba8353c518508c4f46763c02a81d00644957996200c28af",
+      "current_sha256": "5c5f7a0492c2df950ba8353c518508c4f46763c02a81d00644957996200c28af",
+      "detected_at": "2026-12-03T20:22:04Z",
+      "resumo": "Fonte voltou a responder apos falha anterior."
+    },
+    {
+      "source_id": "nfgas-docs",
+      "familia": "NFGas",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Documentos",
+      "kind": "recovered",
+      "previous_sha256": "6f863526f03cbd1dad84a3b8e3e0a2e980355b22a422c7b722148d772232b1f5",
+      "current_sha256": "6f863526f03cbd1dad84a3b8e3e0a2e980355b22a422c7b722148d772232b1f5",
+      "detected_at": "2026-12-03T20:22:04Z",
+      "resumo": "Fonte voltou a responder apos falha anterior."
+    },
+    {
+      "source_id": "nfgas-avisos",
+      "familia": "NFGas",
+      "url": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Avisos",
+      "kind": "recovered",
+      "previous_sha256": "4cb433630d255e0634dcf7bccada9a3d9a3c06674090cc0ae5cd33ce34713286",
+      "current_sha256": "4cb433630d255e0634dcf7bccada9a3d9a3c06674090cc0ae5cd33ce34713286",
+      "detected_at": "2026-12-03T20:22:04Z",
+      "resumo": "Fonte voltou a responder apos falha anterior."
+    }
+  ],
+  "sinais": [
+    "Fonte nfe-schemas inacessivel (https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=BMPFMBoln3w=): Remote end closed connection without response — check incompleto para ela.",
+    "Fonte nfe-webservices inacessivel (https://www.nfe.fazenda.gov.br/portal/webservices.aspx): Remote end closed connection without response — check incompleto para ela.",
+    "Fonte nfe-homologacao-portal inacessivel (https://hom.nfe.fazenda.gov.br/portal/webServices.aspx?tipoConteudo=OUC/YVNWZfo=): Remote end closed connection without response — check incompleto para ela.",
+    "Fonte nfe-docs inacessivel (https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=ndIjl+iEFdE=): Remote end closed connection without response — check incompleto para ela.",
+    "Fonte nfe-notes inacessivel (https://www.nfe.fazenda.gov.br/portal/informe.aspx?ehCTG=false&page=0&pagesize=30): Remote end closed connection without response — check incompleto para ela.",
+    "Fonte sefin-docs inacessivel (https://sefin.nfse.gov.br/SefinNacional/docs/index): Remote end closed connection without response — check incompleto para ela.",
+    "Fonte sefin-docs-restrita inacessivel (https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/docs/index): Remote end closed connection without response — check incompleto para ela.",
+    "Fonte adn-docs inacessivel (https://adn.nfse.gov.br/docs/index.html): Remote end closed connection without response — check incompleto para ela.",
+    "Fonte adn-docs-restrita inacessivel (https://adn.producaorestrita.nfse.gov.br/docs/index.html): Remote end closed connection without response — check incompleto para ela.",
+    "Fonte cte-notes inacessivel (https://www.cte.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=Y0nErnoZpsg=): Remote end closed connection without response — check incompleto para ela."
+  ],
+  "recomendacao": "Check incompleto (alguma fonte inacessivel por HTTP direto — o portal da Fazenda bloqueia clientes nao-navegador; conferir a pagina de schemas no navegador). Nada confirmado como atualizado; repetir o check."
+}

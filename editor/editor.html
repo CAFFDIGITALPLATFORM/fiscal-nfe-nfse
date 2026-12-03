@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Editor XML Visual — NF-e (homologação)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f4f4f2; color: #1a1a1a; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .warn { background: #fff3cd; border: 1px solid #d9a400; padding: 10px; border-radius: 6px; margin: 10px 0; }
+  .tabs { display: flex; gap: 6px; margin: 12px 0; }
+  .tabs button { padding: 8px 14px; border: 1px solid #999; background: #fff; cursor: pointer; border-radius: 6px 6px 0 0; }
+  .tabs button.active { background: #1a1a1a; color: #fff; }
+  .panel { display: none; background: #fff; border: 1px solid #999; border-radius: 0 6px 6px 6px; padding: 14px; }
+  .panel.active { display: block; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; margin: 0 0 12px; }
+  legend { font-weight: bold; }
+  label { display: block; font-size: 13px; margin: 6px 0 2px; }
+  input, textarea, select { width: 100%; padding: 6px; font: inherit; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  button.action { padding: 8px 12px; cursor: pointer; }
+  pre { background: #111; color: #e8e8e8; padding: 12px; overflow: auto; font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+  .tg { color: #7dd3fc; } .at { color: #fbbf24; } .tx { color: #e8e8e8; }
+  details { margin: 4px 0 4px 14px; }
+  summary { cursor: pointer; font-family: monospace; }
+  .ok { color: #166534; } .bad { color: #991b1b; font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #ccc; padding: 6px; text-align: left; font-size: 13px; }
+  #log { white-space: pre-wrap; background: #fff; border: 1px solid #ccc; padding: 8px; min-height: 40px; }
+</style>
+</head>
+<body>
+<h1>Editor XML Visual — NF-e modelo 55 (homologação)</h1>
+<p>Arquivo local, sem rede: nada é enviado para nenhum servidor. Abra um XML NF-e, edite no formulário, revise na árvore e no código, exporte.</p>
+<div class="warn"><strong>Atenção — fronteira de segredos:</strong> este editor <strong>não</strong> carrega <code>vault/</code>, certificado <code>.pfx</code>, senha nem token CSC. Para emitir em homologação, use o adaptador local (<code>adapter_homologacao.py</code>) ou a tool MCP <code>adaptador_homologacao_emitir</code> — o certificado fica só na sua máquina. Nota em homologação (tpAmb=2) não tem valor fiscal.</div>
+
+<div class="row">
+  <label style="flex:1">Abrir XML NF-e: <input type="file" id="fileXml" accept=".xml,text/xml"></label>
+  <label style="flex:1">Abrir layout da empresa (JSON): <input type="file" id="fileLayout" accept=".json,application/json"></label>
+</div>
+<div class="row">
+  <button class="action" id="btnExemplo">Carregar XML de exemplo</button>
+  <button class="action" id="btnValidar">Validar campos obrigatórios (PL 010h)</button>
+  <button class="action" id="btnExportXml">Exportar XML</button>
+  <button class="action" id="btnExportJson">Exportar entrada JSON (vault/entrada/)</button>
+  <button class="action" id="btnMcp">Copiar comando MCP (homologação)</button>
+</div>
+<div id="log" aria-live="polite">Nenhum XML carregado.</div>
+
+<div class="tabs">
+  <button data-tab="form" class="active">1 · Formulário</button>
+  <button data-tab="tree">2 · Árvore XML</button>
+  <button data-tab="code">3 · Código XML</button>
+  <button data-tab="xsd">4 · Validação XSD</button>
+</div>
+
+<section class="panel active" id="tab-form">
+  <fieldset><legend>Emitente (emit)</legend><div class="grid">
+    <div><label>Razão social <input id="f-emit-xNome"></label></div>
+    <div><label>Nome fantasia <input id="f-emit-xFant"></label></div>
+    <div><label>CNPJ (só placeholder 999… neste editor — o real vai no vault) <input id="f-emit-CNPJ"></label></div>
+    <div><label>IE <input id="f-emit-IE"></label></div>
+    <div><label>CRT <input id="f-emit-CRT"></label></div>
+    <div><label>UF <input id="f-emit-UF" maxlength="2"></label></div>
+  </div></fieldset>
+  <fieldset><legend>Destinatário (dest)</legend><div class="grid">
+    <div><label>Nome <input id="f-dest-xNome"></label></div>
+    <div><label>CNPJ/CPF <input id="f-dest-doc"></label></div>
+    <div><label>IE <input id="f-dest-IE"></label></div>
+    <div><label>UF <input id="f-dest-UF" maxlength="2"></label></div>
+  </div></fieldset>
+  <fieldset><legend>Identificação (ide)</legend><div class="grid">
+    <div><label>Número (nNF) <input id="f-ide-nNF" type="number"></label></div>
+    <div><label>Série <input id="f-ide-serie" type="number"></label></div>
+    <div><label>Natureza da operação <input id="f-ide-natOp"></label></div>
+    <div><label>Ambiente — sempre 2 (homologação) <input id="f-ide-tpAmb" value="2" readonly></label></div>
+  </div></fieldset>
+  <fieldset><legend>Itens (det)</legend>
+    <table id="tItens"><thead><tr><th>Produto</th><th>CFOP</th><th>Qtd</th><th>Valor unit.</th><th></th></tr></thead><tbody></tbody></table>
+    <div class="row"><button class="action" id="btnAddItem">+ Adicionar item</button></div>
+  </fieldset>
+  <fieldset><legend>Totais e IBS/CBS (jan/2027)</legend><div class="grid">
+    <div><label>Valor total (vNF) <input id="f-total-vNF" type="number" step="0.01"></label></div>
+    <div><label>CST IBS/CBS <input id="f-ibs-CST"></label></div>
+    <div><label>cClassTrib <input id="f-ibs-cClassTrib"></label></div>
+    <div><label>% IBS <input id="f-ibs-pIBS" type="number" step="0.01"></label></div>
+    <div><label>% CBS <input id="f-ibs-pCBS" type="number" step="0.01"></label></div>
+  </div><p style="font-size:13px">Alíquotas de teste 2026: IBS 0,1% + CBS 0,9%. CBS 2027 a confirmar pelo Senado até 15/12/2026 — nunca trave valor.</p></fieldset>
+  <fieldset><legend>Informações complementares (infAdic)</legend>
+    <label>Observação padrão / infCpl <textarea id="f-infCpl" rows="3"></textarea></label>
+    <label>Pedido (xPed) <input id="f-xPed"></label>
+  </fieldset>
+  <div class="row"><button class="action" id="btnAplicar">Aplicar formulário ao XML</button></div>
+</section>
+
+<section class="panel" id="tab-tree"><div id="tree">Carregue um XML para ver a árvore.</div></section>
+<section class="panel" id="tab-code"><pre id="code">Carregue um XML para ver o código.</pre></section>
+<section class="panel" id="tab-xsd">
+  <h2 style="margin-top:0">Validação XSD — PL 010h v1.03</h2>
+  <p>Este editor é um arquivo local e <strong>não</strong> carrega os XSDs. A validação completa contra o XSD oficial roda no terminal ou pelo MCP:</p>
+  <pre>python3 scripts/local/validate_xsd.py --xml 1-layout.xml --json
+# ou, pelo MCP:
+validar_xml_xsd(arquivo="1-layout.xml")</pre>
+  <p><strong>Origem dos XSDs</strong> (ver <code>data/schemas/PL_010h_v1.03/MANIFEST.json</code>): <strong>oficiais do ZIP do PL 010h</strong> — <code>nfe_v4.00.xsd</code>, <code>leiauteNFe_v4.00.xsd</code>, <code>DFeTiposBasicos_v1.00.xsd</code>, <code>tiposBasico_v4.00.xsd</code>, <code>tiposBasico_v1.03.xsd</code>, <code>e110001/e110300/e412140_v1.00.xsd</code>; <strong>espelho verificado</strong> — <code>enviNFe</code>, <code>consSitNFe</code>, <code>inutNFe</code>, <code>envEvento</code> e retornos (o ZIP oficial não os traz). O resultado da tool MCP diz a origem de cada XSD usado.</p>
+  <p>O botão abaixo faz a <strong>validação estrutural no navegador</strong> (mesmas regras do <code>validate_xsd.py</code> quando o XSD está ausente): tags obrigatórias, tpAmb, versão 4.00, chave de 44 dígitos + DV, cNF, cEAN, estrutura do IBSCBS oficial (<code>gIBSCBS</code>, não o formato plano antigo), totais e assinatura.</p>
+  <div class="row"><button class="action" id="btnValidarXsd">Validar estrutural (navegador)</button></div>
+  <div id="xsdResult">Nenhuma validação executada ainda. Para a validação XSD completa (lxml), use o terminal ou a tool MCP <code>validar_xml_xsd</code>.</div>
+  <p style="font-size:13px"><strong>Lembre:</strong> um XML sem <code>&lt;Signature&gt;</code> é DRAFT e <strong>não</strong> passa no XSD oficial (a assinatura é obrigatória no leiaute). Assine com xmlsec1, sped-nfe ou NFeWizard antes de transmitir.</p>
+</section>
+
+<script>
+const NS = 'http://www.portalfiscal.inf.br/nfe';
+let doc = null, layout = null;
+const $ = id => document.getElementById(id);
+const log = m => { $('log').textContent = m; };
+const txt = (el, tag) => { const n = el && el.getElementsByTagNameNS(NS, tag)[0]; return n ? n.textContent : ''; };
+const setTxt = (el, tag, val) => { if (!el) return; let n = el.getElementsByTagNameNS(NS, tag)[0]; if (!n) { n = doc.createElementNS(NS, tag); el.appendChild(n); } n.textContent = val; };
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); $('tab-' + b.dataset.tab).classList.add('active');
+  if (b.dataset.tab === 'tree') renderTree();
+  if (b.dataset.tab === 'code') renderCode();
+});
+
+function parseXml(text) {
+  const d = new DOMParser().parseFromString(text, 'text/xml');
+  if (d.getElementsByTagName('parsererror').length) throw new Error('XML inválido: ' + d.getElementsByTagName('parsererror')[0].textContent);
+  return d;
+}
+function loadText(text, origem) {
+  doc = parseXml(text); fillForm(); renderCode();
+  log('XML carregado (' + origem + '). Valide antes de transmitir — DRAFT não-assinado não pode ser transmitido.');
+}
+$('fileXml').addEventListener('change', e => { const f = e.target.files[0]; if (f) f.text().then(t => loadText(t, f.name)).catch(err => log('Erro: ' + err.message)); });
+$('fileLayout').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => {
+  layout = JSON.parse(t);
+  if (layout.empresa) { $('f-emit-xNome').value = layout.empresa.razao_social || ''; $('f-emit-xFant').value = layout.empresa.nome_fantasia || ''; $('f-emit-CNPJ').value = layout.empresa.cnpj || ''; $('f-emit-IE').value = layout.empresa.ie || ''; $('f-emit-UF').value = layout.empresa.uf || ''; }
+  if (layout.observacao_padrao) $('f-infCpl').value = layout.observacao_padrao;
+  log('Layout carregado: ' + (layout.nome_layout || f.name) + '. Campos personalizados vão para infAdic — nunca sobrescrevem tag fiscal.');
+}).catch(err => log('Layout inválido: ' + err.message)); });
+
+$('btnExemplo').onclick = () => loadText(`<?xml version="1.0"?><NFe xmlns="http://www.portalfiscal.inf.br/nfe"><infNFe Id="NFe99999999999999999999999999999999999999999999" versao="4.00"><ide><cUF>35</cUF><cNF>99999999</cNF><natOp>Venda</natOp><mod>55</mod><serie>1</serie><nNF>1</nNF><tpAmb>2</tpAmb></ide><emit><CNPJ>99999999000191</CNPJ><xNome>EMPRESA EXEMPLO LTDA</xNome><xFant>EMPRESA EXEMPLO</xFant><IE>999999999999</IE><CRT>1</CRT><enderEmit><UF>SP</UF></enderEmit></emit><dest><CNPJ>99999999000191</CNPJ><xNome>CLIENTE EXEMPLO LTDA</xNome><UF>SP</UF></dest><det nItem="1"><prod><cProd>001</cProd><cEAN>SEM GTIN</cEAN><xProd>PRODUTO EXEMPLO</xProd><CFOP>5102</CFOP><uCom>UN</uCom><qCom>2.0000</qCom><vUnCom>50.00</vUnCom><vProd>100.00</vProd><cEANTrib>SEM GTIN</cEANTrib><uTrib>UN</uTrib><qTrib>2.0000</qTrib><vUnTrib>50.00</vUnTrib></prod><imposto><IBSCBS><CST>000</CST><cClassTrib>000001</cClassTrib><gIBSCBS><vBC>100.00</vBC><gIBSUF><pIBSUF>0.05</pIBSUF><vIBSUF>0.05</vIBSUF></gIBSUF><gIBSMun><pIBSMun>0.05</pIBSMun><vIBSMun>0.05</vIBSMun></gIBSMun><vIBS>0.10</vIBS><gCBS><pCBS>0.90</pCBS><vCBS>0.90</vCBS></gCBS></gIBSCBS></IBSCBS></imposto></det><total><ICMSTot><vBC>0.00</vBC><vICMS>0.00</vICMS><vICMSDeson>0.00</vICMSDeson><vFCP>0.00</vFCP><vBCST>0.00</vBCST><vST>0.00</vST><vFCPST>0.00</vFCPST><vFCPSTRet>0.00</vFCPSTRet><vProd>100.00</vProd><vFrete>0.00</vFrete><vSeg>0.00</vSeg><vDesc>0.00</vDesc><vII>0.00</vII><vIPI>0.00</vIPI><vIPIDevol>0.00</vIPIDevol><vPIS>0.00</vPIS><vCOFINS>0.00</vCOFINS><vOutro>0.00</vOutro><vNF>100.00</vNF></ICMSTot><IBSCBSTot><vBCIBSCBS>100.00</vBCIBSCBS><gIBS><gIBSUF><vDif>0.00</vDif><vDevTrib>0.00</vDevTrib><vIBSUF>0.05</vIBSUF></gIBSUF><gIBSMun><vDif>0.00</vDif><vDevTrib>0.00</vDevTrib><vIBSMun>0.05</vIBSMun></gIBSMun><vIBS>0.10</vIBS><vCredPres>0.00</vCredPres><vCredPresCondSus>0.00</vCredPresCondSus></gIBS><gCBS><vDif>0.00</vDif><vDevTrib>0.00</vDevTrib><vCBS>0.90</vCBS><vCredPres>0.00</vCredPres><vCredPresCondSus>0.00</vCredPresCondSus></gCBS></IBSCBSTot></total><transp><modFrete>9</modFrete></transp><pag><detPag><tPag>01</tPag><vPag>100.00</vPag></detPag></pag><infAdic><infCpl>Nota emitida em homologacao - sem valor fiscal.</infCpl></infAdic></infNFe></NFe>`, 'exemplo');
+
+function fillForm() {
+  if (!doc) return;
+  const inf = doc.getElementsByTagNameNS(NS, 'infNFe')[0];
+  const emit = inf.getElementsByTagNameNS(NS, 'emit')[0], dest = inf.getElementsByTagNameNS(NS, 'dest')[0], ide = inf.getElementsByTagNameNS(NS, 'ide')[0];
+  $('f-emit-xNome').value = txt(emit, 'xNome'); $('f-emit-xFant').value = txt(emit, 'xFant');
+  $('f-emit-CNPJ').value = txt(emit, 'CNPJ'); $('f-emit-IE').value = txt(emit, 'IE'); $('f-emit-CRT').value = txt(emit, 'CRT');
+  $('f-emit-UF').value = txt(emit.getElementsByTagNameNS(NS, 'enderEmit')[0], 'UF');
+  $('f-dest-xNome').value = txt(dest, 'xNome'); $('f-dest-doc').value = txt(dest, 'CNPJ') || txt(dest, 'CPF');
+  $('f-dest-IE').value = txt(dest, 'IE'); $('f-dest-UF').value = txt(dest.getElementsByTagNameNS(NS, 'enderDest')[0], 'UF');
+  $('f-ide-nNF').value = txt(ide, 'nNF'); $('f-ide-serie').value = txt(ide, 'serie'); $('f-ide-natOp').value = txt(ide, 'natOp');
+  $('f-ide-tpAmb').value = txt(ide, 'tpAmb') || '2';
+  const tb = document.querySelector('#tItens tbody'); tb.innerHTML = '';
+  inf.querySelectorAll ? null : null;
+  Array.from(inf.getElementsByTagNameNS(NS, 'det')).forEach(det => {
+    const prod = det.getElementsByTagNameNS(NS, 'prod')[0];
+    addItemRow(txt(prod, 'xProd'), txt(prod, 'CFOP'), txt(prod, 'qCom'), txt(prod, 'vUnCom'));
+  });
+  $('f-total-vNF').value = txt(inf.getElementsByTagNameNS(NS, 'ICMSTot')[0], 'vNF');
+  const ibs = inf.getElementsByTagNameNS(NS, 'IBSCBS')[0];
+  if (ibs) {
+    $('f-ibs-CST').value = txt(ibs, 'CST'); $('f-ibs-cClassTrib').value = txt(ibs, 'cClassTrib');
+    const g = ibs.getElementsByTagNameNS(NS, 'gIBSCBS')[0];
+    if (g) {
+      const pUf = parseFloat(txt(g.getElementsByTagNameNS(NS, 'gIBSUF')[0], 'pIBSUF') || '0');
+      const pMun = parseFloat(txt(g.getElementsByTagNameNS(NS, 'gIBSMun')[0], 'pIBSMun') || '0');
+      $('f-ibs-pIBS').value = (pUf + pMun).toFixed(2);
+      $('f-ibs-pCBS').value = txt(g.getElementsByTagNameNS(NS, 'gCBS')[0], 'pCBS');
+    }
+  }
+  $('f-infCpl').value = txt(inf.getElementsByTagNameNS(NS, 'infAdic')[0], 'infCpl');
+}
+function addItemRow(prod, cfop, qtd, vun) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input value="${(prod || '').replace(/"/g, '&quot;')}"></td><td><input value="${cfop || ''}"></td><td><input type="number" step="0.0001" value="${qtd || ''}"></td><td><input type="number" step="0.01" value="${vun || ''}"></td><td><button type="button">×</button></td>`;
+  tr.querySelector('button').onclick = () => tr.remove();
+  document.querySelector('#tItens tbody').appendChild(tr);
+}
+$('btnAddItem').onclick = () => addItemRow('', '5102', '1', '');
+
+$('btnAplicar').onclick = () => {
+  if (!doc) return log('Carregue um XML primeiro.');
+  const inf = doc.getElementsByTagNameNS(NS, 'infNFe')[0];
+  const emit = inf.getElementsByTagNameNS(NS, 'emit')[0], dest = inf.getElementsByTagNameNS(NS, 'dest')[0], ide = inf.getElementsByTagNameNS(NS, 'ide')[0];
+  setTxt(emit, 'xNome', $('f-emit-xNome').value); setTxt(emit, 'xFant', $('f-emit-xFant').value);
+  setTxt(emit, 'CNPJ', $('f-emit-CNPJ').value); setTxt(emit, 'IE', $('f-emit-IE').value); setTxt(emit, 'CRT', $('f-emit-CRT').value);
+  setTxt(dest, 'xNome', $('f-dest-xNome').value);
+  const d = $('f-dest-doc').value.replace(/\D/g, '');
+  if (d.length === 14) { setTxt(dest, 'CNPJ', d); } else if (d.length === 11) { setTxt(dest, 'CPF', d); }
+  setTxt(ide, 'nNF', $('f-ide-nNF').value); setTxt(ide, 'serie', $('f-ide-serie').value); setTxt(ide, 'natOp', $('f-ide-natOp').value);
+  setTxt(ide, 'tpAmb', '2');
+  // Itens: recria os det a partir da tabela.
+  Array.from(inf.getElementsByTagNameNS(NS, 'det')).forEach(n => n.remove());
+  document.querySelectorAll('#tItens tbody tr').forEach((tr, i) => {
+    const v = tr.querySelectorAll('input').map ? null : null;
+    const ins = tr.querySelectorAll('input');
+    const det = doc.createElementNS(NS, 'det'); det.setAttribute('nItem', String(i + 1));
+    const prod = doc.createElementNS(NS, 'prod');
+    const qtd = parseFloat(ins[2].value || '0'), vun = parseFloat(ins[3].value || '0');
+    [['cProd', String(i + 1).padStart(3, '0')], ['cEAN', 'SEM GTIN'], ['xProd', ins[0].value], ['CFOP', ins[1].value], ['uCom', 'UN'],
+     ['qCom', qtd.toFixed(4)], ['vUnCom', vun.toFixed(2)], ['vProd', (qtd * vun).toFixed(2)],
+     ['cEANTrib', 'SEM GTIN'], ['uTrib', 'UN'], ['qTrib', qtd.toFixed(4)], ['vUnTrib', vun.toFixed(2)]].forEach(([t, val]) => { const n = doc.createElementNS(NS, t); n.textContent = val; prod.appendChild(n); });
+    det.appendChild(prod);
+    const imp = doc.createElementNS(NS, 'imposto'); const ibs = doc.createElementNS(NS, 'IBSCBS');
+    const vProdItem = qtd * vun, pIbs = parseFloat($('f-ibs-pIBS').value || '0.10'), pCbs = parseFloat($('f-ibs-pCBS').value || '0.90');
+    const vIbs = +(vProdItem * pIbs / 100).toFixed(2), vCbs = +(vProdItem * pCbs / 100).toFixed(2);
+    const mk = (tag, val) => { const n = doc.createElementNS(NS, tag); n.textContent = val; return n; };
+    ibs.appendChild(mk('CST', $('f-ibs-CST').value || '000'));
+    ibs.appendChild(mk('cClassTrib', $('f-ibs-cClassTrib').value || '000001'));
+    const g = doc.createElementNS(NS, 'gIBSCBS');
+    g.appendChild(mk('vBC', vProdItem.toFixed(2)));
+    const gUf = doc.createElementNS(NS, 'gIBSUF');
+    gUf.appendChild(mk('pIBSUF', (pIbs / 2).toFixed(2))); gUf.appendChild(mk('vIBSUF', (vIbs / 2).toFixed(2)));
+    const gMun = doc.createElementNS(NS, 'gIBSMun');
+    gMun.appendChild(mk('pIBSMun', (pIbs / 2).toFixed(2))); gMun.appendChild(mk('vIBSMun', (vIbs / 2).toFixed(2)));
+    g.appendChild(gUf); g.appendChild(gMun); g.appendChild(mk('vIBS', vIbs.toFixed(2)));
+    const gCbs = doc.createElementNS(NS, 'gCBS');
+    gCbs.appendChild(mk('pCBS', pCbs.toFixed(2))); gCbs.appendChild(mk('vCBS', vCbs.toFixed(2)));
+    g.appendChild(gCbs); ibs.appendChild(g);
+    imp.appendChild(ibs); det.appendChild(imp);
+    inf.insertBefore(det, inf.getElementsByTagNameNS(NS, 'total')[0]);
+  });
+  const total = parseFloat($('f-total-vNF').value || '0');
+  const icmsTot = inf.getElementsByTagNameNS(NS, 'ICMSTot')[0];
+  setTxt(icmsTot, 'vNF', total.toFixed(2)); setTxt(icmsTot, 'vProd', total.toFixed(2));
+  let infAdic = inf.getElementsByTagNameNS(NS, 'infAdic')[0];
+  if (!infAdic) { infAdic = doc.createElementNS(NS, 'infAdic'); inf.appendChild(infAdic); }
+  setTxt(infAdic, 'infCpl', $('f-infCpl').value);
+  renderCode(); renderTree();
+  log('Formulário aplicado ao XML. Valide antes de exportar.');
+};
+
+function renderTree() {
+  if (!doc) return;
+  const walk = (node, depth) => {
+    if (node.nodeType !== 1) return '';
+    const kids = Array.from(node.childNodes).filter(n => n.nodeType === 1);
+    const text = Array.from(node.childNodes).filter(n => n.nodeType === 3 && n.textContent.trim()).map(n => n.textContent.trim()).join(' ');
+    const label = node.tagName + (text ? ' = ' + text : '');
+    if (!kids.length) return `<div style="margin-left:${depth * 14}px">• ${label}</div>`;
+    return `<details open style="margin-left:${depth * 14}px"><summary>${label}</summary>${kids.map(k => walk(k, depth + 1)).join('')}</details>`;
+  };
+  $('tree').innerHTML = walk(doc.documentElement, 0);
+}
+function highlight(xml) {
+  return xml.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/(&lt;\/?)([\w:.-]+)/g, '$1<span class="tg">$2</span>')
+    .replace(/([\w:.-]+)=(&quot;|")([^"&]*)(&quot;|")/g, '<span class="at">$1</span>=$2$3$4');
+}
+function renderCode() {
+  if (!doc) return;
+  const xml = new XMLSerializer().serializeToString(doc);
+  $('code').innerHTML = highlight(xml);
+}
+$('btnValidarXsd').onclick = () => {
+  if (!doc) return $('xsdResult').innerHTML = 'Carregue um XML primeiro.';
+  const inf = doc.getElementsByTagNameNS(NS, 'infNFe')[0];
+  const res = [];
+  const ok = (cond, msg) => res.push(`<div class="${cond ? 'ok' : 'bad'}">${cond ? '✔' : '❌'} ${msg}</div>`);
+  ok(inf && inf.getAttribute('versao') === '4.00', 'infNFe versão 4.00');
+  const ide = inf.getElementsByTagNameNS(NS, 'ide')[0];
+  ok(txt(ide, 'tpAmb') === '2', 'tpAmb = 2 (homologação)');
+  ok(/^\d{8}$/.test(txt(ide, 'cNF')), 'cNF presente (8 dígitos)');
+  const id = inf.getAttribute('Id') || '';
+  const chave = id.startsWith('NFe') ? id.slice(3) : id;
+  ok(/^\d{44}$/.test(chave), 'chave de acesso com 44 dígitos');
+  if (/^\d{44}$/.test(chave)) {
+    let soma = 0, peso = 2;
+    for (let i = 42; i >= 0; i--) { soma += parseInt(chave[i]) * peso; peso = peso < 9 ? peso + 1 : 2; }
+    let dv = 11 - (soma % 11); if (dv >= 10) dv = 0;
+    ok(dv === parseInt(chave[43]), 'DV da chave (mod-11) correto');
+  }
+  ['ide', 'emit', 'dest', 'det', 'total', 'transp', 'pag'].forEach(t => ok(!!inf.getElementsByTagNameNS(NS, t).length, 'tag obrigatória presente: ' + t));
+  const prods = Array.from(inf.getElementsByTagNameNS(NS, 'prod'));
+  ok(prods.length > 0 && prods.every(p => txt(p, 'cEAN') && txt(p, 'cEANTrib')), 'todo item tem cEAN e cEANTrib (use "SEM GTIN" sem código de barras)');
+  const ibsList = Array.from(inf.getElementsByTagNameNS(NS, 'IBSCBS'));
+  ok(ibsList.length > 0, 'grupo IBSCBS presente (obrigatório jan/2027)');
+  ok(ibsList.every(b => b.getElementsByTagNameNS(NS, 'gIBSCBS').length > 0), 'IBSCBS usa gIBSCBS oficial (não o formato plano antigo pIBS/pCBS)');
+  ok(!ibsList.some(b => b.getElementsByTagNameNS(NS, 'pIBS').length || b.getElementsByTagNameNS(NS, 'pCBS').length), 'sem pIBS/pCBS soltos dentro de IBSCBS (formato antigo, rejeitado pelo XSD)');
+  const icmsTot = inf.getElementsByTagNameNS(NS, 'ICMSTot')[0];
+  ok(!!icmsTot && ['vICMSDeson', 'vFCP', 'vBCST', 'vST'].every(t => txt(icmsTot, t) !== ''), 'ICMSTot completo (vICMSDeson, vFCP, vBCST, vST…)');
+  ok(!!inf.getElementsByTagNameNS(NS, 'IBSCBSTot').length, 'IBSCBSTot presente');
+  let soma = 0;
+  prods.forEach(p => { soma += parseFloat(txt(p, 'vProd') || '0'); });
+  const vnf = parseFloat(txt(icmsTot, 'vNF') || '0');
+  ok(Math.abs(soma - vnf) < 0.01, `vNF (${vnf.toFixed(2)}) = soma de vProd (${soma.toFixed(2)})`);
+  const obs = Array.from(inf.getElementsByTagNameNS(NS, 'obsCont'));
+  ok(obs.every(o => o.getElementsByTagNameNS(NS, 'xTexto').length > 0), 'obsCont com <xTexto> (texto solto é rejeitado pelo XSD)');
+  const assinado = !!doc.getElementsByTagNameNS('http://www.w3.org/2000/09/xmldsig#', 'Signature').length;
+  ok(assinado, 'XML assinado (<Signature> presente) — sem assinatura o XSD oficial reprova (DRAFT)');
+  const nErr = res.filter(r => r.includes('bad')).length;
+  $('xsdResult').innerHTML = res.join('') + `<p><strong>${nErr === 0 ? '✔ Validação estrutural OK (navegador).' : '❌ ' + nErr + ' problema(s) estrutural(is).'}</strong> Para a validação XSD completa (lxml, PL 010h), use o terminal ou a tool MCP <code>validar_xml_xsd</code>.</p>`;
+};
+$('btnValidar').onclick = () => {
+  if (!doc) return log('Carregue um XML primeiro.');
+  const inf = doc.getElementsByTagNameNS(NS, 'infNFe')[0];
+  const obrig = ['ide', 'emit', 'dest', 'det', 'total', 'transp', 'pag'];
+  const falta = obrig.filter(t => !inf.getElementsByTagNameNS(NS, t).length);
+  const versao = inf.getAttribute('versao');
+  const tpAmb = txt(inf.getElementsByTagNameNS(NS, 'ide')[0], 'tpAmb');
+  const msgs = [];
+  if (versao !== '4.00') msgs.push('versão infNFe diferente de 4.00: ' + versao);
+  if (tpAmb !== '2') msgs.push('tpAmb diferente de 2 (homologação): ' + tpAmb);
+  if (falta.length) msgs.push('faltam tags obrigatórias: ' + falta.join(', '));
+  if (!inf.getElementsByTagNameNS(NS, 'IBSCBS').length) msgs.push('aviso: sem grupo IBSCBS (obrigatório para jan/2027).');
+  log(msgs.length ? '❌ ' + msgs.join(' | ') : '✔ XML válido nos campos obrigatórios PL 010h (ide, emit, dest, det, total, transp, pag, tpAmb=2). Valide ainda contra o XSD oficial antes de transmitir.');
+};
+function download(nome, conteudo, tipo) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+  a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$('btnExportXml').onclick = () => {
+  if (!doc) return log('Carregue um XML primeiro.');
+  download('nota-homologacao.xml', new XMLSerializer().serializeToString(doc), 'text/xml');
+  log('XML exportado. Lembre: DRAFT não-assinado não pode ser transmitido — assine com xmlsec1/sped-nfe/NFeWizard.');
+};
+$('btnExportJson').onclick = () => {
+  if (!doc) return log('Carregue um XML primeiro.');
+  const inf = doc.getElementsByTagNameNS(NS, 'infNFe')[0];
+  const itens = Array.from(inf.getElementsByTagNameNS(NS, 'det')).map(det => {
+    const p = det.getElementsByTagNameNS(NS, 'prod')[0];
+    return { produto: txt(p, 'xProd'), cfop: txt(p, 'CFOP'), quantidade: parseFloat(txt(p, 'qCom') || '0'), valor_unitario: parseFloat(txt(p, 'vUnCom') || '0') };
+  });
+  const entrada = { ambiente: 'homologacao', modelo: '55', numero: parseInt(txt(inf.getElementsByTagNameNS(NS, 'ide')[0], 'nNF') || '1'),
+    serie: parseInt(txt(inf.getElementsByTagNameNS(NS, 'ide')[0], 'serie') || '1'),
+    uf: txt(inf.getElementsByTagNameNS(NS, 'emit')[0].getElementsByTagNameNS(NS, 'enderEmit')[0], 'UF') || 'SP',
+    destinatario: { nome: txt(inf.getElementsByTagNameNS(NS, 'dest')[0], 'xNome'), cnpj: txt(inf.getElementsByTagNameNS(NS, 'dest')[0], 'CNPJ') || undefined, cpf: txt(inf.getElementsByTagNameNS(NS, 'dest')[0], 'CPF') || undefined },
+    itens, xPed: $('f-xPed').value || undefined };
+  download('exemplo-nfe-layout-001.json', JSON.stringify(entrada, null, 2), 'application/json');
+  log('Entrada JSON exportada — salve em vault/entrada/ e use o adaptador de homologação.');
+};
+$('btnMcp').onclick = async () => {
+  const cmd = 'adaptador_homologacao_emitir(uf="SP", arquivo_entrada="exemplo-nfe-layout-001.json", layout="empresa-padrao.json")';
+  try { await navigator.clipboard.writeText(cmd); log('Comando MCP copiado: ' + cmd); }
+  catch { log('Comando MCP (copie manualmente): ' + cmd); }
+};
+</script>
+</body>
+</html>

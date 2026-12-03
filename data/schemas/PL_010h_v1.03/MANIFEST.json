@@ -1,0 +1,245 @@
+{
+  "pacote": "PL_010h v1.03 (13/11/2026)",
+  "gerado_em": "2026-12-03",
+  "atualizado_em": "2026-12-03 (ZIP oficial enviado pelo usuario)",
+  "status_geral": "oficial_parcial",
+  "zip_oficial": {
+    "origem_arquivo": "workspace/user/files/PL_010h_v1.03.zip (enviado por Leonardo, 03/12/2026)",
+    "sha256_zip": "bcbf6b277f79a6983d69016dfe0430f09b8a191997a4706a24938acddc18dc81",
+    "tamanho_bytes": 52038,
+    "entradas": 12,
+    "arquivos_xsd_no_zip": 9,
+    "copia_local": "data/schemas/PL_010h_v1.03/PL_010h_v1.03.zip",
+    "arvore_original_preservada": "data/schemas/PL_010h_v1.03/oficial/ (Evento/ e NFe/)",
+    "status": "oficial_baixado"
+  },
+  "conteudo_zip": {
+    "Evento": [
+      "e110001_v1.00.xsd",
+      "e110300_v1.00.xsd",
+      "e412140_v1.00.xsd",
+      "tiposBasico_v1.03.xsd"
+    ],
+    "NFe": [
+      "DFeTiposBasicos_v1.00.xsd",
+      "leiauteNFe_v4.00.xsd",
+      "nfe_v4.00.xsd",
+      "tiposBasico_v4.00.xsd",
+      "xmldsig-core-schema_v1.01.xsd"
+    ]
+  },
+  "ausente_no_zip": "O ZIP oficial contem SO leiauteNFe/nfe e os eventos 110001/110300/412140. NAO ha enviNFe, consSitNFe, inutNFe, envEvento, retornos, etc. Esses foram completados a partir de espelhos verificados (abaixo) e estao marcados como espelho — sem inventar XSD.",
+  "fontes_espelho": [
+    {
+      "repositorio": "nfephp-org/sped-nfe (storage/schemas/)",
+      "url_base": "https://raw.githubusercontent.com/nfephp-org/sped-nfe/master/storage/schemas/",
+      "tentativa": "2026-12-03 (duas vezes)",
+      "resultado": "404 para todos os XSDs testados (leiaute_v4.00.xsd, nfe_v4.00.xsd, enviNFe_v4.00.xsd, envEvento_v1.00.xsd, etc.) — espelho sped-nfe NAO utilizavel por HTTP direto",
+      "status": "nao_encontrado"
+    },
+    {
+      "repositorio": "akretion/nfelib (nfelib/nfe/schemas/v4_0)",
+      "url_base": "https://raw.githubusercontent.com/akretion/nfelib/master/nfelib/nfe/schemas/v4_0",
+      "arquivos": [
+        "consReciNFe_v4.00.xsd",
+        "consSitNFe_v4.00.xsd",
+        "consStatServ_v4.00.xsd",
+        "enviNFe_v4.00.xsd",
+        "inutNFe_v4.00.xsd",
+        "leiauteConsSitNFe_v4.00.xsd",
+        "leiauteConsStatServ_v4.00.xsd",
+        "leiauteInutNFe_v4.00.xsd",
+        "procInutNFe_v4.00.xsd",
+        "procNFe_v4.00.xsd",
+        "retConsReciNFe_v4.00.xsd",
+        "retConsSitNFe_v4.00.xsd",
+        "retConsStatServ_v4.00.xsd",
+        "retEnviNFe_v4.00.xsd",
+        "retInutNFe_v4.00.xsd"
+      ],
+      "status": "espelho_verificado_http200"
+    },
+    {
+      "repositorio": "transparencia.guaracai.sp.gov.br (espelho publico de schemas SEFAZ)",
+      "url_base": "https://transparencia.guaracai.sp.gov.br/SCPI_8/TABDEF/SchemasDFe",
+      "arquivos": [
+        "CCe_v1.00.xsd",
+        "envEvento_v1.00.xsd",
+        "leiauteCCe_v1.00.xsd",
+        "leiauteEventoCancNFe_v1.00.xsd",
+        "leiauteEvento_v1.00.xsd",
+        "procEventoNFe_v1.00.xsd",
+        "retEnvEvento_v1.00.xsd"
+      ],
+      "status": "espelho_verificado_http200"
+    }
+  ],
+  "delta_pl010h": "O leiauteNFe OFICIAL contem tpRegimeIBSCBS, vUnComLiq, vProdLiq e gTribSN (via DFeTiposBasicos) — delta das NTs 2026.005-008 presente. Os XSDs de espelho sao base v4.00 sem esse delta.",
+  "arquivos_nao_obtidos": [
+    {
+      "arquivo": "tiposEvento_v1.00.xsd",
+      "motivo": "404 no espelho"
+    },
+    {
+      "arquivo": "leiauteCCe_v1.00.xsd",
+      "motivo": "presente (espelho) mas NAO carrega isolado no lxml: simpleType TCOrgaoIBGE duplicado. Validacao de CC-e usa envEvento/leiauteEvento."
+    }
+  ],
+  "arquivos": {
+    "CCe_v1.00.xsd": {
+      "sha256": "9c98e1375c5dcf792e1f5dcd9ce4d1f5a76f45dd1edc285b5a26574d0743e1a1",
+      "bytes": 657,
+      "origem": "espelho_guaracai"
+    },
+    "DFeTiposBasicos_v1.00.xsd": {
+      "sha256": "22cc19e1bb09808ec475d0ad830303699cbf167d630e57023f7d7f1e7c2cb1cc",
+      "bytes": 77263,
+      "origem": "oficial_zip_PL_010h"
+    },
+    "consReciNFe_v4.00.xsd": {
+      "sha256": "cff8456db0a6fe1195543d731ed9563b0664df2d6135ea77115dcd3069506b5a",
+      "bytes": 610,
+      "origem": "espelho_nfelib"
+    },
+    "consSitNFe_v4.00.xsd": {
+      "sha256": "ec103f360d2193f56a18630ec2b9676a1d09d1dbf2d98123f8c42ad0497e3db5",
+      "bytes": 568,
+      "origem": "espelho_nfelib"
+    },
+    "consStatServ_v4.00.xsd": {
+      "sha256": "1712598b391a46e24fb399b79c3e8049349bd00c892ec30249daf21aad0fc324",
+      "bytes": 595,
+      "origem": "espelho_nfelib"
+    },
+    "e110001_v1.00.xsd": {
+      "sha256": "3a46fcc6db6c673ae7bbf9767df5fa99d1f4e5b7fbec6bb9575ae358c95b1616",
+      "bytes": 3446,
+      "origem": "oficial_zip_PL_010h"
+    },
+    "e110300_v1.00.xsd": {
+      "sha256": "3def9bd3e19dfb3e78688afc540c049dc77f6fb11ae2603d85b6e759a7908fa6",
+      "bytes": 4319,
+      "origem": "oficial_zip_PL_010h"
+    },
+    "e412140_v1.00.xsd": {
+      "sha256": "7a9dc2f580d6f1e3048bae07b4aeb291927e7bf55e91faa7b5bb4759c02c47f8",
+      "bytes": 7261,
+      "origem": "oficial_zip_PL_010h"
+    },
+    "envEvento_v1.00.xsd": {
+      "sha256": "e4d61ba81582b5f1f9a2a4b135d33f4c1ec1c8f9138a2343a9abfffa02bb2777",
+      "bytes": 575,
+      "origem": "espelho_guaracai"
+    },
+    "enviNFe_v4.00.xsd": {
+      "sha256": "2abfc6198ece784e7a6a4bd1093002d1513d3dbecd4b51d9a207d4ae81ffc2ef",
+      "bytes": 600,
+      "origem": "espelho_nfelib"
+    },
+    "inutNFe_v4.00.xsd": {
+      "sha256": "bdb5b01bc77885756f4660bb14f120ae5f8853f962deb50fbf42c96df65b8f29",
+      "bytes": 606,
+      "origem": "espelho_nfelib"
+    },
+    "leiauteCCe_v1.00.xsd": {
+      "sha256": "af28107e2e1ab55ee77aaa5bba5e409e3679d8382d69c6cc1d6b0d4af8dbb56c",
+      "bytes": 17276,
+      "origem": "espelho_guaracai"
+    },
+    "leiauteConsSitNFe_v4.00.xsd": {
+      "sha256": "5d8826f29ff1b0f2fd3c1ccda808fdc2ebac73f6d4abf716cb9049eb5169c535",
+      "bytes": 20000,
+      "origem": "espelho_nfelib"
+    },
+    "leiauteConsStatServ_v4.00.xsd": {
+      "sha256": "a02de771f9cd26b8440dc39f661d43aae8e71205052d0041510984b4143e4070",
+      "bytes": 3902,
+      "origem": "espelho_nfelib"
+    },
+    "leiauteEventoCancNFe_v1.00.xsd": {
+      "sha256": "9426ec0d8e3ce441c78d61cf2bd8b6910b7b1cc377a0b337a5a1a9dbe438a66f",
+      "bytes": 13952,
+      "origem": "espelho_guaracai"
+    },
+    "leiauteEvento_v1.00.xsd": {
+      "sha256": "2ff62051e4750cc8882bce7123eda2558eb2ff47825eb3366c67d96b86265e22",
+      "bytes": 14376,
+      "origem": "espelho_guaracai"
+    },
+    "leiauteInutNFe_v4.00.xsd": {
+      "sha256": "0cbd4a8cf24c0a38a1d26d75cef499fd323273e8b914824c6c462e69be6c271c",
+      "bytes": 7801,
+      "origem": "espelho_nfelib"
+    },
+    "leiauteNFe_v4.00.xsd": {
+      "sha256": "f1bedcdf38e8f6536be2f1a3fb8fb5c27a23364f62a8f7dab0ff884635a000e6",
+      "bytes": 357036,
+      "origem": "oficial_zip_PL_010h"
+    },
+    "nfe_v4.00.xsd": {
+      "sha256": "adce3646c13ceb54922ec3142fc1dc45bd4fb839ac35ad583e86c733c07d27df",
+      "bytes": 716,
+      "origem": "oficial_zip_PL_010h"
+    },
+    "procEventoNFe_v1.00.xsd": {
+      "sha256": "4263ee5d12e7a731efab126310aba4edb25612e5986a1c5dde0c87e6c6173798",
+      "bytes": 572,
+      "origem": "espelho_guaracai"
+    },
+    "procInutNFe_v4.00.xsd": {
+      "sha256": "fe95c091dab0f35cc56734ffb870d753d35770501dc360956283cad52deb8239",
+      "bytes": 579,
+      "origem": "espelho_nfelib"
+    },
+    "procNFe_v4.00.xsd": {
+      "sha256": "d61d15303f8ccf77e6e5d77a8153255a6906e0d00385dc5000db19ed3bfa96e0",
+      "bytes": 522,
+      "origem": "espelho_nfelib"
+    },
+    "retConsReciNFe_v4.00.xsd": {
+      "sha256": "90c5381a6468726cf63e3c8bf0593cbe8dcbf121d5c3a160dc987add3d88be47",
+      "bytes": 628,
+      "origem": "espelho_nfelib"
+    },
+    "retConsSitNFe_v4.00.xsd": {
+      "sha256": "b1f23b66a55356ecf1207a833ec4d57093a54d7a58f8d6d237db0694ccb4393d",
+      "bytes": 602,
+      "origem": "espelho_nfelib"
+    },
+    "retConsStatServ_v4.00.xsd": {
+      "sha256": "157eb4e4019f584a3473a52c1fb8ca9edcfef4b9767199bb9f169796a9934b33",
+      "bytes": 604,
+      "origem": "espelho_nfelib"
+    },
+    "retEnvEvento_v1.00.xsd": {
+      "sha256": "5eb93a244c5b26c983c08f725f8eafaa1923664a992181b9d78f60cc8523fa72",
+      "bytes": 569,
+      "origem": "espelho_guaracai"
+    },
+    "retEnviNFe_v4.00.xsd": {
+      "sha256": "c905bc7690f9171a9183e868b6906edf518a2142531b5977f05d38e7b6768299",
+      "bytes": 617,
+      "origem": "espelho_nfelib"
+    },
+    "retInutNFe_v4.00.xsd": {
+      "sha256": "f088a06df63d8b4e24a726b73ec3328cdb54a575a75351fbf4a9476934c9dafd",
+      "bytes": 623,
+      "origem": "espelho_nfelib"
+    },
+    "tiposBasico_v1.03.xsd": {
+      "sha256": "88bae738184e4af32286a4825392adf7da458dc1fa763e2feca3b90708aa7fff",
+      "bytes": 36259,
+      "origem": "oficial_zip_PL_010h"
+    },
+    "tiposBasico_v4.00.xsd": {
+      "sha256": "772619c85723e598840667ca66e7298a250442df47eeb94b397d2a333ce62047",
+      "bytes": 22532,
+      "origem": "oficial_zip_PL_010h"
+    },
+    "xmldsig-core-schema_v1.01.xsd": {
+      "sha256": "f56744a5f51c03f027de13f39f869307091781a9ef1d91b1ebe14719ce28e1ac",
+      "bytes": 3747,
+      "origem": "oficial_zip_PL_010h"
+    }
+  }
+}

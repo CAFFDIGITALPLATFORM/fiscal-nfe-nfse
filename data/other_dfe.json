@@ -1,0 +1,349 @@
+{
+  "aviso": "Somente informacao. Nenhum documento desta lista e emitido por este pacote. Documentos com status 'parcial' ou 'nao_verificado' NAO tem endpoint de autorizacao verificado aqui — nao inventar URL; conferir no portal indicado antes de integrar.",
+  "documentos": [
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "PR",
+        "SP/SVSP",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://cte-homologacao.svrs.rs.gov.br/ws/CTeRecepcaoSincV4/CTeRecepcaoSincV4.asmx",
+      "exemplo_producao": "https://cte.svrs.rs.gov.br/ws/CTeRecepcaoSincV4/CTeRecepcaoSincV4.asmx",
+      "modelo": "57",
+      "nome": "Conhecimento de Transporte Eletronico",
+      "obs": "Recepcao sincrona, um CT-e por chamada. Demais UFs autorizam via SVRS ou SVSP. MOC: moc.sped.fazenda.pr.gov.br/CTe/.",
+      "portal": "https://www.cte.fazenda.gov.br",
+      "protocolo": "SOAP 1.2 + mTLS ICP-Brasil",
+      "servicos": [
+        "CTeRecepcaoSincV4 (cteRecepcao)",
+        "CTeRecepcaoOSV4",
+        "CTeRecepcaoGTVeV4",
+        "CTeRecepcaoSimpV4",
+        "CTeConsultaV4 (cteConsultaCT)",
+        "CTeStatusServicoV4",
+        "CTeRecepcaoEventoV4"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Cte/Servicos",
+      "sigla": "CTe",
+      "status": "completo",
+      "versao": "4.00"
+    },
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "PR",
+        "SP/SVSP",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://cte-homologacao.svrs.rs.gov.br/ws/CTeRecepcaoOSV4/CTeRecepcaoOSV4.asmx",
+      "exemplo_producao": "https://cte.svrs.rs.gov.br/ws/CTeRecepcaoOSV4/CTeRecepcaoOSV4.asmx",
+      "modelo": "67",
+      "nome": "Conhecimento de Transporte Eletronico para Outros Servicos",
+      "obs": "Mesmo portal e autorizadores do CT-e 57; servico proprio de recepcao OS.",
+      "portal": "https://www.cte.fazenda.gov.br",
+      "protocolo": "SOAP 1.2 + mTLS ICP-Brasil",
+      "servicos": [
+        "CTeRecepcaoOSV4"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Cte/Servicos",
+      "sigla": "CTeOS",
+      "status": "completo",
+      "versao": "4.00"
+    },
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "PR",
+        "SP/SVSP",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://cte-homologacao.svrs.rs.gov.br/ws/CTeRecepcaoGTVeV4/CTeRecepcaoGTVeV4.asmx",
+      "exemplo_producao": "https://cte.svrs.rs.gov.br/ws/CTeRecepcaoGTVeV4/CTeRecepcaoGTVeV4.asmx",
+      "modelo": "64",
+      "nome": "Guia de Transporte de Valores Eletronica",
+      "obs": "GTV-e e recebida pelo servico de GTV-e dentro do ambiente do CT-e.",
+      "portal": "https://www.cte.fazenda.gov.br",
+      "protocolo": "SOAP 1.2 + mTLS ICP-Brasil",
+      "servicos": [
+        "CTeRecepcaoGTVeV4"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Cte/Servicos",
+      "sigla": "GTVe",
+      "status": "completo",
+      "versao": "4.00"
+    },
+    {
+      "autorizadores": [
+        "SVRS (Ambiente Nacional)"
+      ],
+      "exemplo_homologacao": "https://mdfe-homologacao.svrs.rs.gov.br/ws/MDFeRecepcaoSinc/MDFeRecepcaoSinc.asmx",
+      "exemplo_producao": "https://mdfe.svrs.rs.gov.br/ws/MDFeRecepcaoSinc/MDFeRecepcaoSinc.asmx",
+      "modelo": "58",
+      "nome": "Manifesto Eletronico de Documentos Fiscais",
+      "obs": "Autorizador unico nacional (SVRS). MOC 3.00b. Consulta publica por chave em dfe-portal.svrs.rs.gov.br/Mdfe.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Mdfe",
+      "protocolo": "SOAP 1.2 + mTLS ICP-Brasil",
+      "servicos": [
+        "MDFeRecepcaoSinc (sincrono; lote assincrono desativado em 30/06/2024, NT 2024.001)",
+        "MDFeConsulta (mdfeConsultaMDF)",
+        "MDFeStatusServico",
+        "MDFeConsNaoEnc",
+        "MDFeDistribuicaoDFe (mdfeDistDFeInteresse, 1.00)",
+        "MDFeRecepcaoEvento"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Mdfe/Servicos",
+      "sigla": "MDFe",
+      "status": "completo",
+      "versao": "3.00"
+    },
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "PR",
+        "SP",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://bpe-homologacao.svrs.rs.gov.br/ws/bpeRecepcao/bpeRecepcao.asmx",
+      "exemplo_producao": "https://bpe.svrs.rs.gov.br/ws/bpeRecepcao/bpeRecepcao.asmx",
+      "modelo": "63",
+      "nome": "Bilhete de Passagem Eletronico",
+      "obs": "BPeTA (aereo) liberado em producao na SVRS para todas as UFs. NT 2026.002 da Reforma Tributaria implantada na SVRS para BPe.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Bpe",
+      "protocolo": "SOAP + mTLS ICP-Brasil",
+      "servicos": [
+        "BPeRecepcao",
+        "BPeConsulta",
+        "BPeStatusServico",
+        "BPeRecepcaoEvento",
+        "BPeRecepcaoTM (transporte metropolitano)",
+        "BPeRecepcaoTA (transporte aereo, SVRS)"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Bpe/Servicos",
+      "sigla": "BPe",
+      "status": "completo",
+      "versao": "1.00"
+    },
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "PR",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://nf3e-homologacao.svrs.rs.gov.br/ws/nf3eRecepcaoSinc/nf3eRecepcaoSinc.asmx",
+      "exemplo_producao": "https://nf3e.svrs.rs.gov.br/ws/nf3eRecepcaoSinc/nf3eRecepcaoSinc.asmx",
+      "modelo": "66",
+      "nome": "Nota Fiscal de Energia Eletrica Eletronica",
+      "obs": "Emitida por distribuidoras de energia eletrica, nao pelo comercio/servicos em geral. NT 2026.004 (valor liquido) com producao em 14/12/2026. Paginas Servicos/Documentos/Avisos monitoradas por hash (monitorar.py, P1/P2); mudanca so avisa, endpoint continua como descrito.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Nf3e",
+      "protocolo": "SOAP + mTLS ICP-Brasil",
+      "servicos": [
+        "NF3eRecepcaoSinc (nf3eRecepcao)",
+        "NF3eConsulta (nf3eConsultaNF)",
+        "NF3eStatusServico",
+        "NF3eRecepcaoEvento"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Servicos",
+      "sigla": "NF3e",
+      "status": "completo",
+      "versao": "1.00",
+      "fontes_monitoradas": [
+        "https://dfe-portal.svrs.rs.gov.br/Nf3e/Servicos",
+        "https://dfe-portal.svrs.rs.gov.br/Nf3e/Documentos",
+        "https://dfe-portal.svrs.rs.gov.br/Nf3e/Avisos"
+      ]
+    },
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://nfcom-homologacao.svrs.rs.gov.br/WS/NFComRecepcao/NFComRecepcao.asmx",
+      "exemplo_producao": "https://nfcom.svrs.rs.gov.br/WS/NFComRecepcao/NFComRecepcao.asmx",
+      "modelo": "62",
+      "nome": "Nota Fiscal Fatura de Servicos de Comunicacao Eletronica",
+      "obs": "Para prestadoras de comunicacao/telecom. Obrigatoriedade IBS/CBS desde 01/10/2026 (Ato 4/2026). Paginas Servicos/Documentos/Avisos monitoradas por hash (monitorar.py, P1/P2); mudanca so avisa, endpoint continua como descrito.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Nfcom",
+      "protocolo": "SOAP + mTLS ICP-Brasil",
+      "servicos": [
+        "NFComRecepcao",
+        "NFComConsulta",
+        "NFComStatusServico",
+        "NFComRecepcaoEvento"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Nfcom/Servicos",
+      "sigla": "NFCom",
+      "status": "completo",
+      "versao": "1.00",
+      "fontes_monitoradas": [
+        "https://dfe-portal.svrs.rs.gov.br/Nfcom/Servicos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfcom/Documentos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfcom/Avisos"
+      ]
+    },
+    {
+      "autorizadores": [
+        "Nao verificado"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": "99",
+      "nome": "Declaracao de Conteudo Eletronica",
+      "obs": "Portal do DCe existe no hub SVRS. Obrigatoriedade IBS/CBS desde 03/08/2026 (Ato 4/2026). Endpoints de autorizacao NAO verificados — conferir na pagina de servicos antes de integrar.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Dce",
+      "protocolo": "Nao verificado",
+      "servicos": [
+        "Nao verificado — pagina de servicos nao lida nesta sessao"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Dce/Servicos",
+      "sigla": "DCe",
+      "status": "parcial",
+      "versao": null
+    },
+    {
+      "autorizadores": [
+        "SVRS (citada nas NTs 2026.002/2026.004)"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": "75",
+      "nome": "Nota Fiscal de Agua e Saneamento Eletronica",
+      "obs": "Documento novo da Reforma Tributaria. NT 2026.004 (valor liquido) com producao em 14/12/2026; obrigatoriedade IBS/CBS em 01/01/2027 (Ato 7/2026 adiou de 01/12/2026). Endpoints NAO verificados. Paginas Servicos/Documentos/Avisos monitoradas por hash (monitorar.py, P1/P2); mudanca so avisa, endpoint continua como descrito.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Nfag",
+      "protocolo": "Nao verificado",
+      "servicos": [
+        "Nao verificado — pagina de servicos nao lida nesta sessao"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Nfag/Servicos",
+      "sigla": "NFAg",
+      "status": "parcial",
+      "versao": null,
+      "fontes_monitoradas": [
+        "https://dfe-portal.svrs.rs.gov.br/Nfag/Servicos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfag/Documentos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfag/Avisos"
+      ]
+    },
+    {
+      "autorizadores": [
+        "SVRS (citada nas NTs 2026.002/2026.004)"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": "76",
+      "nome": "Nota Fiscal Eletronica do Gas",
+      "obs": "Documento novo da Reforma Tributaria. NT 2026.004 com producao em 14/12/2026; obrigatoriedade IBS/CBS em 01/01/2027 (Ato 7/2026). Endpoints NAO verificados. Paginas Servicos/Documentos/Avisos monitoradas por hash (monitorar.py, P1/P2); mudanca so avisa, endpoint continua como descrito.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Nfgas",
+      "protocolo": "Nao verificado",
+      "servicos": [
+        "Nao verificado — pagina de servicos nao lida nesta sessao"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Servicos",
+      "sigla": "NFGas",
+      "status": "parcial",
+      "versao": null,
+      "fontes_monitoradas": [
+        "https://dfe-portal.svrs.rs.gov.br/Nfgas/Servicos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfgas/Documentos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfgas/Avisos"
+      ]
+    },
+    {
+      "autorizadores": [
+        "Nao verificado"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": "77",
+      "nome": "Nota Fiscal Eletronica de Alienacao de Bens Imoveis",
+      "obs": "NT 2026.001 v1.00 com implantacao em producao em 14/12/2026; tabela de codigos no Informe Tecnico 2026.003 v1.00 (30/10/2026). Obrigatoriedade IBS/CBS em 01/03/2027 (Ato 7/2026). Endpoints NAO verificados.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Nfabi",
+      "protocolo": "Nao verificado",
+      "servicos": [
+        "Nao verificado — pagina de servicos nao lida nesta sessao"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Nfabi/Servicos",
+      "sigla": "NFABI",
+      "status": "parcial",
+      "versao": null
+    },
+    {
+      "autorizadores": [
+        "Nao verificado"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": null,
+      "nome": "Nota Fiscal de Servico Eletronica de Exploracao de Via",
+      "obs": "Listada no Ato Conjunto 1/2025 (recepcionada pelos regulamentos do IBS/CBS) e no Ato 4/2026 (desde 03/08/2026). Nenhum portal de autorizacao ou endpoint publico verificado nesta sessao.",
+      "portal": "https://www.gov.br/nfse",
+      "protocolo": "Nao verificado",
+      "servicos": [
+        "Nao verificado"
+      ],
+      "servicos_pagina": null,
+      "sigla": "NFSeVia",
+      "status": "nao_verificado",
+      "versao": null
+    },
+    {
+      "autorizadores": [
+        "Nao verificado"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": null,
+      "nome": "Declaracao de Regimes Especificos",
+      "obs": "Nao e um DF-e de autorizacao SOAP: e uma declaracao (setores financeiros, planos de saude, concursos de prognosticos) com documentacao tecnica publicada por CGIBS/RFB. Nenhum endpoint de envio verificado nesta sessao.",
+      "portal": "https://www.cgibs.gov.br",
+      "protocolo": "Nao verificado",
+      "servicos": [
+        "Eventos de Tabela do Contribuinte (desde 01/10/2026); Eventos Periodicos Mensais (desde 15/11/2026, primeira entrega com dados de outubro/2026); demais eventos desde 01/01/2027"
+      ],
+      "servicos_pagina": null,
+      "sigla": "DeRE",
+      "status": "nao_verificado",
+      "versao": null
+    },
+    {
+      "autorizadores": [
+        "Nao verificado"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": null,
+      "nome": "Declaracao de Importacao de Remessa / Declaracao Unica de Importacao",
+      "obs": "Documentos de importacao (Portal Unico Siscomex), nao do ambiente SEFAZ/SVRS. DIR desde 01/10/2026 e Duimp desde 01/01/2027 no cronograma IBS/CBS (Ato 4/2026). Fora do escopo deste pacote; endpoints nao verificados.",
+      "portal": "https://www.gov.br/receitafederal",
+      "protocolo": "Nao verificado",
+      "servicos": [
+        "Nao verificado"
+      ],
+      "servicos_pagina": null,
+      "sigla": "DIR/Duimp",
+      "status": "nao_verificado",
+      "versao": null
+    }
+  ],
+  "fonte": "Portal SVRS (dfe-portal.svrs.rs.gov.br) — paginas de Relacao de Servicos Web lidas em 03/12/2026 + Ato Conjunto RFB/CGIBS 1/2025 e 4/2026 (cronograma IBS/CBS) + MOC Online (moc.sped.fazenda.pr.gov.br)",
+  "gerado_em": "2026-12-03",
+  "pacote": "fiscal-nfe-nfse",
+  "resumo": {
+    "completo": 7,
+    "nao_verificado": 3,
+    "parcial": 4,
+    "total": 14
+  }
+}

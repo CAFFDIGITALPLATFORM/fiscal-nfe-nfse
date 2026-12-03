@@ -1,0 +1,15 @@
+# Segredos e dados locais — NUNCA vão ao repositório
+vault/
+*.pfx
+*.p12
+vault.yaml
+*.pem
+*.key
+# Simulação: o staging contém um certificado de TESTE gerado pela simulação
+simulacao/staging/
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+# Sistema
+.DS_Store

@@ -1,13 +1,5 @@
 # fiscal-nfe-nfse — Endpoints NF-e / NFC-e / NFS-e Nacional
 
-> **Licença: MIT** (ver `LICENSE`). Repositório público da CAFFDIGITALPLATFORM.
-> **O `vault/` local NÃO vai ao repositório:** certificado `.pfx`, senha,
-> token CSC e `vault.yaml` ficam só na máquina do usuário. Este repo traz
-> apenas o template `vault/vault.yaml.EXAMPLE` e o layout de exemplo
-> `vault/layouts/empresa-padrao.json` (placeholders `999...`, sem dados reais).
-> O `.gitignore` trava `vault/`, `*.pfx`, `*.p12`, `vault.yaml` e
-> `simulacao/staging/` (que contém um certificado de TESTE da simulação).
-
 Pacote de dados + ferramentas (somente leitura) com **todos os endpoints
 oficiais para emitir NF-e (modelo 55), NFC-e (modelo 65) e NFS-e Nacional**,
 coletados do portal da NF-e, do `sped-nfe`, do `NFeWizard` e do
@@ -18,6 +10,17 @@ cronograma da Reforma Tributária de janeiro/2027.
 > documenta o passo a passo e avisa quando há atualização. A emissão real
 > exige o certificado digital do emitente e é feita pela biblioteca
 > escolhida (PHP, TypeScript ou Go), sempre em **homologação primeiro**.
+
+## Apoie o projeto
+
+Este é um projeto gratuito e de código aberto. Se ele te ajudou e você
+puder contribuir com melhorias, nossa chave Pix é: **leo@venhapix.com** —
+qualquer valor é bem-vindo e ajuda a manter o projeto atualizado.
+Contribuir é totalmente opcional.
+
+- Site de documentação: https://caffdigitalplatform.github.io/fiscal-nfe-nfse/
+- Repositório: https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse
+- Download (ZIP): https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/archive/refs/heads/main.zip
 
 ## Arquivos
 
@@ -44,6 +47,8 @@ cronograma da Reforma Tributária de janeiro/2027.
 | `scripts/local/editor_layout.py` | Operações locais do editor: listar/carregar/salvar layouts, validar XML em `vault/saida/` |
 | `vault/layouts/empresa-padrao.json` | Layout padrão da empresa (template, placeholders 999...) + `vault/layouts/README-LAYOUTS.md` |
 | `editor/editor.html` | Editor XML visual (arquivo único, sem rede): Formulário / Árvore / Código / **Validação XSD**, valida PL 010h, exporta XML e entrada JSON |
+| `site/index.html` | Site de documentação (GitHub Pages, estático, sem dependências): passo a passo, docs, download e doação — ver `docs/SITE.md` |
+| `docs/SITE.md` | Como funciona e como atualizar o site de documentação |
 | `docs/ADAPTADOR-HOMOLOGACAO.md` | Adaptador de homologação: fluxo, bloqueio de produção, limites |
 | `docs/EDITOR-XML.md` | Editor XML visual: abas, uso, tools MCP do editor |
 | `docs/IMPLEMENTAR-EMISSOR.md` | Esqueletos PHP (sped-nfe) e TS (NFeWizard) para implementar um emissor com o layout |

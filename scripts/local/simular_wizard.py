@@ -384,7 +384,8 @@ def passo_mcp(chave):
         r = mcp_call(proc, 5, "prompts/list")
         prm = (r.get("result", {}) or {}).get("prompts", []) if r else []
         registrar("MCP-02-resources-prompts", "MCP: resources + prompt emitir_checklist",
-                  len(res) == 2 and len(prm) == 1,
+                  len(res) == 3 and len(prm) == 1
+                  and "fiscal://doacao" in {r.get("uri") for r in res},
                   f"{len(res)} resources, {len(prm)} prompt(s)")
         layout_teste = json.loads((ROOT / "vault" / "layouts" / "empresa-padrao.json").read_text(encoding="utf-8"))
         chamadas = [
@@ -530,6 +531,11 @@ def main():
         "nao_provado_pela_simulacao": ["assinatura com o A1 real do usuario",
                                        "resposta real da SEFAZ/SEFIN (cStat real)",
                                        "DANFE/DANFSe gerado a partir do XML autorizado"],
+        "doacao": ("Este é um projeto gratuito e de código aberto. Se ele te "
+                   "ajudou e você puder contribuir com melhorias, nossa chave "
+                   "Pix é: leo@venhapix.com — qualquer valor é bem-vindo e "
+                   "ajuda a manter o projeto atualizado. Contribuir é "
+                   "totalmente opcional."),
         "passos": PASSOS,
     }
     # Defesa em profundidade: a senha de teste NUNCA pode aparecer no resultado.
@@ -542,6 +548,13 @@ def main():
     print(f"\nSIMULACAO: {passes}/{total} PASS — "
           f"{'APROVADO' if passes == total else 'REPROVADO (ver FAIL acima)'}")
     print(f"Resultado em: simulacao/resultado.json (staging em simulacao/staging/)")
+    print("\n--- Apoie o projeto ---", file=sys.stderr)
+    print("Este é um projeto gratuito e de código aberto. Se ele te ajudou e "
+          "você puder contribuir com melhorias, nossa chave Pix é: "
+          "leo@venhapix.com — qualquer valor é bem-vindo e ajuda a manter o "
+          "projeto atualizado. Contribuir é totalmente opcional.",
+          file=sys.stderr)
+    print("------------------------", file=sys.stderr)
     if args.json:
         print(json.dumps(resultado, ensure_ascii=False, indent=2))
     return 0 if passes == total else 1

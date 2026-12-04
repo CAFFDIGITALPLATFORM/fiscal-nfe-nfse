@@ -34,8 +34,9 @@
 - Tabelas: `~/workspace/fiscal-nfe-nfse/docs/ENDPOINTS.md`
 - MCP: `~/workspace/fiscal-nfe-nfse/mcp/server.py` **v1.4.0, spec MCP
   2025-11-25** (negociação de `protocolVersion`, resources
-  `fiscal://endpoints.json` e `fiscal://other-dfe.json`, prompt
-  `emitir_checklist`, `outputSchema` e `readOnlyHint` nas tools de
+  `fiscal://endpoints.json`, `fiscal://other-dfe.json` e
+  `fiscal://doacao` (Pix leo@venhapix.com), prompt
+  `emitir_checklist` (inclui a seção de doação), `outputSchema` e `readOnlyHint` nas tools de
   leitura; transporte stdio — Streamable HTTP, o transporte remoto
   atual, não está implementado)
   (tools de leitura: `list_endpoints`, `resolve_endpoint`, `nfe_servicos`,
@@ -187,6 +188,15 @@ do MCP via stdio — **sem tocar no `vault/` real**. Erro honesto
 (`vault incompleto` / DRAFT) conta como PASS; crash/timeout, como FAIL.
 **O único passo que exige o A1 real é assinar/transmitir de verdade**
 (XMLDSig com `xmlsec1`/sped-nfe/NFeWizard + transmissão na SEFAZ/SEFIN).
+
+## Apoie o projeto
+
+Este é um projeto gratuito e de código aberto. Se ele te ajudou e você
+puder contribuir com melhorias, nossa chave Pix é: **leo@venhapix.com** —
+qualquer valor é bem-vindo e ajuda a manter o projeto atualizado.
+Contribuir é totalmente opcional. A mensagem também aparece no wizard de
+configuração (`vault_setup.py`, no início e no fim), no editor visual, no
+resource MCP `fiscal://doacao` e no prompt `emitir_checklist`.
 
 ## Limitações (auditoria 03/12/2026 — ver `docs/AUDIT.md`)
 

@@ -24,6 +24,23 @@ from _vault_common import (  # noqa: E402
 )
 
 
+def print_doacao():
+    """Mensagem de doação do wizard — visível, sem bloquear a configuração.
+
+    Vai para stderr (nunca para stdout) para não quebrar a saída JSON
+    do wizard, que é lida por scripts/MCP. Não exige nenhuma digitação.
+    """
+    msg = (
+        "\n--- Apoie o projeto ---\n"
+        "Este é um projeto gratuito e de código aberto. Se ele te ajudou e "
+        "você puder contribuir com melhorias, nossa chave Pix é: "
+        "leo@venhapix.com — qualquer valor é bem-vindo e ajuda a manter o "
+        "projeto atualizado. Contribuir é totalmente opcional.\n"
+        "------------------------\n"
+    )
+    print(msg, file=sys.stderr)
+
+
 def check_cert():
     """openssl pkcs12 -info -noout; senha via stdin, nunca na linha de comando."""
     cfg_path = VAULT_YAML
@@ -63,6 +80,8 @@ def main():
     ap.add_argument("--json", action="store_true", help="Saída em JSON redigido.")
     args = ap.parse_args()
 
+    print_doacao()  # início do wizard — informativa, não bloqueia
+
     if not args.dry_run:
         VAULT.mkdir(parents=True, exist_ok=True)
         for sub in ("entrada", "saida", "notas"):
@@ -84,6 +103,7 @@ def main():
         out = result_erro("vault.yaml.EXAMPLE nao encontrado; copie manualmente", **st)
     if args.json or True:
         print_json(out)
+    print_doacao()  # fim do wizard — informativa, não bloqueia
     return 0
 
 

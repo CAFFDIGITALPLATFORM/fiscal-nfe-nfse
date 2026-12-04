@@ -48,6 +48,20 @@ DATA_FILE = ROOT / "data" / "endpoints.json"
 OTHER_DFE_FILE = ROOT / "data" / "other_dfe.json"
 
 SERVER_VERSION = "1.4.0"
+
+# Apoie o projeto (doação via Pix — opcional, sem exagero):
+# "Este é um projeto gratuito e de código aberto. Se ele te ajudou e você
+# puder contribuir com melhorias, nossa chave Pix é: leo@venhapix.com —
+# qualquer valor é bem-vindo e ajuda a manter o projeto atualizado.
+# Contribuir é totalmente opcional."
+# A chave Pix é leo@venhapix.com — copiar exatamente, sem alterar.
+DOACAO_TEXTO = (
+    "Este é um projeto gratuito e de código aberto. Se ele te ajudou e você "
+    "puder contribuir com melhorias, nossa chave Pix é: leo@venhapix.com — "
+    "qualquer valor é bem-vindo e ajuda a manter o projeto atualizado. "
+    "Contribuir é totalmente opcional."
+)
+DOACAO_CHAVE_PIX = "leo@venhapix.com"
 # MCP spec 2025-11-25 e a versao negociada por padrao. Versoes aceites no
 # handshake (ordem de preferencia): a pedida pelo cliente, se suportada.
 SUPPORTED_PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
@@ -438,6 +452,12 @@ RESOURCES = [
         "name": "other-dfe.json",
         "description": "Outros DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom etc.) com status de verificacao (data/other_dfe.json). Somente leitura.",
         "mimeType": "application/json",
+    },
+    {
+        "uri": "fiscal://doacao",
+        "name": "doacao",
+        "description": "Apoie o projeto: projeto gratuito e de código aberto; chave Pix leo@venhapix.com (contribuição opcional). Somente leitura.",
+        "mimeType": "text/plain",
     },
 ]
 
@@ -1054,6 +1074,9 @@ def handle(message):
         return {"jsonrpc": "2.0", "id": msg_id, "result": {"resources": RESOURCES}}
     if method == "resources/read":
         uri = (message.get("params", {}) or {}).get("uri")
+        if uri == "fiscal://doacao":
+            return {"jsonrpc": "2.0", "id": msg_id, "result": {"contents": [
+                {"uri": uri, "mimeType": "text/plain", "text": DOACAO_TEXTO}]}}
         mapping = {"fiscal://endpoints.json": DATA_FILE,
                    "fiscal://other-dfe.json": OTHER_DFE_FILE}
         path = mapping.get(uri)
@@ -1077,7 +1100,8 @@ def handle(message):
                 "Antes de emitir (modelo " + str(modelo) + "): rode a tool "
                 "emitir_checklist com modelo=" + str(modelo) + ", confira "
                 "homologacao (tpAmb=2) primeiro, certificado A1 valido e "
-                "schemas PL_010h v1.03. Este pacote nao transmite nota."}}]}}
+                "schemas PL_010h v1.03. Este pacote nao transmite nota.\n\n"
+                "Apoie o projeto: " + DOACAO_TEXTO}}]}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": msg_id, "result": {"tools": TOOLS}}
     if method == "tools/call":

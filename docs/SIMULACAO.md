@@ -70,7 +70,7 @@ Saída: resumo humano no stdout + `simulacao/resultado.json`
 | 11-endpoints | Endpoints SP homologação + SEFIN resolvidos | PASS |
 | MCP-00-handshake | `initialize` negocia 2025-11-25 | PASS |
 | MCP-01-tools-list | `tools/list` = 25 tools | PASS |
-| MCP-02-resources-prompts | 2 resources + prompt `emitir_checklist` | PASS |
+| MCP-02-resources-prompts | 3 resources (inclui `fiscal://doacao`) + prompt `emitir_checklist` | PASS |
 | MCP-03-tools-call | `tools/call` nas 25 tools sem crash | PASS — 25/25 |
 | MCP-04-segredo-recusado | Argumento `senha` recusado (-32602), valor não logado | PASS |
 | MCP-05-resource-prompt | `resources/read` + `prompts/get` | PASS |

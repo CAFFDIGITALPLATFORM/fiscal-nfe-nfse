@@ -32,8 +32,8 @@
 </head>
 <body>
 <h1>Editor XML Visual — NF-e modelo 55 (homologação)</h1>
-<p>Arquivo local, sem rede: nada é enviado para nenhum servidor. Abra um XML NF-e, edite no formulário, revise na árvore e no código, exporte.</p>
-<div class="warn"><strong>Atenção — fronteira de segredos:</strong> este editor <strong>não</strong> carrega <code>vault/</code>, certificado <code>.pfx</code>, senha nem token CSC. Para emitir em homologação, use o adaptador local (<code>adapter_homologacao.py</code>) ou a tool MCP <code>adaptador_homologacao_emitir</code> — o certificado fica só na sua máquina. Nota em homologação (tpAmb=2) não tem valor fiscal.</div>
+<p>Arquivo local: quando aberto direto no navegador, sem rede — nada é enviado para nenhum servidor. Servido pelo servidor emissor localhost (<code>http://127.0.0.1:8765</code>), ele é a interface do emissor: abra um XML NF-e, edite no formulário, revise na árvore e no código, exporte.</p>
+<div class="warn"><strong>Atenção — fronteira de segredos:</strong> este editor <strong>não</strong> carrega <code>vault/</code>, certificado <code>.pfx</code>, senha nem token CSC — o certificado fica só na sua máquina. Quando servido pelo servidor emissor localhost (<code>http://127.0.0.1:8765</code>), o fluxo de emissão passa por ele: gere o XML, assine com o seu A1 e transmita via SEFAZ/SEFIN — ou deposite a entrada em <code>vault/entrada/</code> e emita pelo adaptador local (<code>adapter_homologacao.py</code>) ou pela tool MCP <code>adaptador_homologacao_emitir</code>. Nota em homologação (tpAmb=2) não tem valor fiscal.</div>
 
 <div class="row">
   <label style="flex:1">Abrir XML NF-e: <input type="file" id="fileXml" accept=".xml,text/xml"></label>

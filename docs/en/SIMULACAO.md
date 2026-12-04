@@ -4,6 +4,10 @@
 > the user, placed by following the Skill's wizard. The simulation proves that,
 > once the A1 is in place, nothing breaks: the only step that depends on the real A1 is
 > actually signing/transmitting with SEFAZ/SEFIN.
+>
+> The simulated wizard is the **complete issuer's** wizard: the MCP orchestrates and the
+> local scripts generate the XML, sign and transmit — in the simulation, with a mock
+> instead of the real SEFAZ/SEFIN and with a test certificate.
 
 ## How to run
 

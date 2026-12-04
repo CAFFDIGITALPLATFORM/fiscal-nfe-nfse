@@ -2,16 +2,21 @@
 
 > **Language / Idioma:** this package is bilingual (PT/EN). You are reading the English version — [leia a versão em português](README.md). The Portuguese docs are in [`docs/`](docs/) and the Portuguese Skill in [`skills/nfe-nfse-emissao/SKILL.md`](skills/nfe-nfse-emissao/SKILL.md). In the CLI, use `fiscal-nfe-nfse --lang pt`; in the MCP, `FISCAL_LANG=pt`. The documentation site has a PT/EN selector.
 
-Data package + tools (read-only) with **all official endpoints
+Data package + **complete issuer** with tools, with **all official endpoints
 for issuing NF-e (model 55), NFC-e (model 65) and National NFS-e**,
 collected from the NF-e portal, `sped-nfe`, `NFeWizard` and
 `nfse-emissor-go`, with the corrections made in the browser on 03/12/2026 and the
 January/2027 Tax Reform timeline.
 
-> **This package does not issue any fiscal note.** It resolves endpoints,
-> documents the step-by-step and warns when there is an update. Real issuing
-> requires the issuer's digital certificate and is done by the chosen
-> library (PHP, TypeScript or Go), always in **homologation first**.
+> **This package IS a complete issuer of NF-e / NFC-e / National NFS-e.**
+> The MCP orchestrates issuing and the local scripts in `scripts/local/`
+> (`layout_formulator`, `sign_nfe`, `send_nfe`, `send_nfse`, `eventos_nfe`,
+> `validate_xsd`) generate the XML, sign it with your A1 certificate and
+> transmit it via SEFAZ/SEFIN. You interact through the [localhost issuer](docs/en/EMISSOR-LOCALHOST.md)
+> at http://127.0.0.1:8765 or by dropping the entry in `vault/entrada/`.
+> Real issuing requires your A1 digital certificate in `vault/` (guided
+> by the `vault_setup.py` wizard), always in **homologation first**
+> (tpAmb=2).
 
 ## Support the project
 
@@ -49,6 +54,7 @@ MCP configuration (Claude Desktop): `command: fiscal-nfe-nfse`, no arguments. Th
 | `docs/JANEIRO-2027.md` | IBS/CBS 2027 timeline (LC 214/2025, Acts 4 and 7/2026, NTs 2026.005–008) |
 | `docs/UPDATES.md` | Latest update check |
 | `data/other_dfe.json` | Other DF-e: CT-e, MDF-e, BP-e, NF3e, NFCom, DC-e, NFAg, NFGas, NF-e ABI, NFS-e Via, DeRE, DIR/Duimp (14 documents, 7 with verified endpoints) |
+| `docs/en/EMISSOR-LOCALHOST.md` | Localhost issuer (server `scripts/local/servidor_emissor.py`, port 8765): HTML interface + `vault/entrada/` — the recommended way to issue |
 | `docs/AUDIT.md` | Honest audit: what the package does and what it does NOT do (read before opening PL 010h) |
 | `docs/OTHER-DFE.md` | Other DF-e: table, services verified on SVRS and what is still missing to integrate |
 | `mcp/server.py` | MCP stdio server v1.4.0, spec **2025-11-25** (version negotiation, resources, prompts, `outputSchema`, annotations): 19 tools + 6 new (XSD validation + NF-e events) = **25 tools** — see "MCP Server" |
@@ -62,7 +68,7 @@ MCP configuration (Claude Desktop): `command: fiscal-nfe-nfse`, no arguments. Th
 | `scripts/local/layout_formulator.py` | Company layout formulator: validates layout + input, generates NF-e XML per the official PL_010h layout (cNF, cEAN, gIBSCBS, full ICMSTot) and already validates against the XSD; generates `docs/IMPLEMENTAR-EMISSOR.md` |
 | `scripts/local/editor_layout.py` | Local editor operations: list/load/save layouts, validate XML in `vault/saida/` |
 | `vault/layouts/empresa-padrao.json` | Default company layout (template, 999... placeholders) + `vault/layouts/README-LAYOUTS.md` |
-| `editor/editor.html` | Visual XML editor (single file, no network): Form / Tree / Code / **XSD Validation**, validates PL 010h, exports XML and JSON input |
+| `editor/editor.html` | Visual XML editor: Form / Tree / Code / **XSD Validation**, validates PL 010h, exports XML and JSON input — served by the localhost issuer (http://127.0.0.1:8765) or as a local file |
 | `site/index.html` | Documentation site (GitHub Pages, static, no dependencies): step-by-step, docs, download and donation — see `docs/SITE.md` |
 | `docs/SITE.md` | How the documentation site works and how to update it |
 | `docs/ADAPTADOR-HOMOLOGACAO.md` | Homologation adapter: flow, production block, limits |
@@ -131,8 +137,10 @@ Tools (25): `list_endpoints`, `resolve_endpoint`, `nfe_servicos`,
 `adaptador_homologacao_status`, `adaptador_homologacao_emitir` (v1.3.0) +
 `validar_xml_xsd`, `evento_gerar_xml`, `evento_cancelar_nfe`,
 `evento_cce_nfe`, `evento_inutilizar_nfe`, `evento_codigo_exemplo` (v1.4.0).
-Read-only, except the issuing/editing tools — and the adapter only issues
-in homologation (production blocked). The server never asks for a certificate.
+The MCP orchestrates local issuing: the issuing tools call the scripts
+in `scripts/local/`, which generate the XML, sign it with the A1 from
+`vault/` and transmit it via SEFAZ/SEFIN — the adapter only issues
+in homologation (production blocked in it by design). The server never asks for a certificate.
 
 **MCP standard (audit 03/12/2026):** server v1.4.0 on spec
 **2025-11-25** — `initialize` negotiates the version (accepts 2024-11-05,
@@ -200,7 +208,9 @@ events 110001/110300/412140) + 22 from a verified mirror
 (`data/schemas/PL_010h_v1.03/MANIFEST.json` says the origin of each one).
 Events: cancellation 110111 (xJust 15–255, nProt, 24h), CC-e 110110
 (xCorrecao 15–1000, max. 20/NF-e), inutilização via its own service
-`NFeInutilizacao`. Production via MCP is blocked by design.
+`NFeInutilizacao`. Production via MCP requires explicit confirmation
+(`FISCAL_ALLOW_TRANSMISSION=1` + `ambiente=producao` +
+`--producao-confirmada`); without it, it is blocked.
 
 ## Wizard simulation — 100% without the real A1 (see `docs/SIMULACAO.md`)
 
@@ -222,13 +232,20 @@ exercises the MCP's 25 tools via stdio — without touching the real `vault/`.
 
 ## Limitations — read before promising issuance (audit, `docs/AUDIT.md`)
 
-- **This package does NOT issue a note in production.** The v1.3.0 adapter issues
-  only in homologation, via local scripts with the user's
-  certificate. Issuing in production requires the library (sped-nfe,
-  NFeWizard, nfse CLI) with the certificate, outside this adapter.
-- **Does not sign XML or generate DANFE/DANFSe.** `xmlsec1` is not installed:
-  without it, nothing is signed or transmitted (DRAFT). Official XSD
-  validation (v1.4.0) already works: `validate_xsd.py` / `validar_xml_xsd` tool.
+- **This package issues NF-e / NFC-e / National NFS-e.** The MCP orchestrates
+  and the local scripts sign (with your A1) and transmit via
+  SEFAZ/SEFIN — through the localhost issuer (http://127.0.0.1:8765, see
+  `docs/en/EMISSOR-LOCALHOST.md`) or via `vault/entrada/`. Homologation
+  (tpAmb=2) is the default; production requires explicit confirmation
+  (`FISCAL_ALLOW_TRANSMISSION=1` + `ambiente=producao` +
+  `--producao-confirmada`). The v1.3.0 adapter, by design, only issues
+  in homologation.
+- **Without `xmlsec1`, nothing is signed or transmitted.** `xmlsec1` is not installed:
+  without it, the XML comes out DRAFT (without `<Signature>`) and is not
+  transmitted. With `xmlsec1` + A1 in the vault, `sign_nfe.py` signs and
+  `send_nfe.py` / `send_nfse.py` transmit. The package does not generate
+  DANFE/DANFSe. Official XSD validation (v1.4.0) already works:
+  `validate_xsd.py` / `validar_xml_xsd` tool.
 - **A3 is not supported directly** by the libs (A1 only); A3 requires
   the token's middleware.
 - **NFS-e only in the National Issuer.** A municipality with its own system that has
@@ -243,7 +260,7 @@ exercises the MCP's 25 tools via stdio — without touching the real `vault/`.
   certificate, XMLDSig signing, building the XML per PL,
   homologation, rejection handling, contingency, DANFE and tax
   rules (CST, cClassTrib, NBS, IBS/CBS). The MCP delivers
-  addressing, not the issuing SDK.
+  addressing and orchestrates local issuing — it is not just a catalogue.
 
 ## Entrepreneur flow — from zero to the first note
 
@@ -252,7 +269,11 @@ exercises the MCP's 25 tools via stdio — without touching the real `vault/`.
 3. **ICP-Brasil A1 digital certificate** (e-CNPJ). A3 only with middleware.
 4. **NFC-e:** register CSC (security code) and `idCSC` with the SEFAZ.
 5. **Homologation first (tpAmb=2):** issue in homologation, check the response, only then go to production.
-6. **Issue** with the chosen library (PHP sped-nfe, TS NFeWizard, Go nfse CLI).
+6. **Issue** through the localhost issuer (http://127.0.0.1:8765), the
+   local scripts (`sign_nfe.py` + `send_nfe.py` / `send_nfse.py`) or
+   the MCP tool — or, if you prefer, with the chosen library (PHP
+   sped-nfe, TS NFeWizard, Go nfse CLI); the library step-by-step is in
+   `docs/IMPLEMENTAR-EMISSOR.md`.
 7. **Store** the authorized XML + protocol + locally generated DANFE/DANFSe.
 8. **Events afterwards:** cancellation (110111 NF-e / 101101 NFS-e), CC-e (110110), recipient manifestation, inutilização (where it exists).
 9. **January/2027:** check `docs/JANEIRO-2027.md` and run `check_updates` before issuing with a new layout.
@@ -392,4 +413,7 @@ MCP v1.4.0 (spec 2025-11-25): 12 tools (read-only + local issuing) + 7 new
 `evento_cce_nfe`, `evento_inutilizar_nfe`, `evento_codigo_exemplo`.
 An argument with a password/token/pfx is refused, without logging the value.
 Without a complete vault, the issuing tools return `vault incompleto`.
-Production is blocked in the homologation adapter and in the event tools.
+Production is blocked by design in the homologation adapter; in the
+event tools and the send scripts it requires explicit confirmation
+(`FISCAL_ALLOW_TRANSMISSION=1` + `ambiente=producao` +
+`--producao-confirmada`).

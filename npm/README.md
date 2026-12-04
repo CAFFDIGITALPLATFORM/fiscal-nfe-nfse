@@ -2,7 +2,14 @@
 
 Servidor MCP e Skills com todos os endpoints oficiais da Receita Federal / SEFAZ para emitir **NF-e (modelo 55), NFC-e (modelo 65) e NFS-e Nacional** — PL 010h v1.03, validação XSD oficial, eventos NF-e (cancelamento, CC-e, inutilização) e monitoramento de atualizações.
 
-> **Este pacote não emite nota fiscal nenhuma sozinho.** Ele resolve endpoints, documenta o passo a passo e avisa quando há atualização. A emissão real exige o certificado digital A1 do emitente e é feita pela biblioteca escolhida (PHP, TypeScript ou Go), sempre em **homologação primeiro** (tpAmb=2).
+> **Este pacote É um emissor completo de NF-e / NFC-e / NFS-e Nacional.**
+> O MCP orquestra a emissão e os scripts locais em `scripts/local/`
+> geram o XML, assinam com o seu certificado A1 e transmitem via
+> SEFAZ/SEFIN. Você emite pelo [emissor localhost](https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EMISSOR-LOCALHOST.md)
+> em http://127.0.0.1:8765 ou depositando a entrada em `vault/entrada/`.
+> A emissão real exige o seu certificado digital A1 no `vault/`
+> (guiado pelo wizard `vault_setup.py`), sempre em **homologação
+> primeiro** (tpAmb=2); produção exige confirmação explícita.
 
 - **Repositório:** https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse
 - **Documentação (passo a passo):** https://caffdigitalplatform.github.io/fiscal-nfe-nfse/

@@ -61,7 +61,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 
 <section>
 <h2>O que é</h2>
-<p>Um pacote de dados + ferramentas para quem precisa integrar com a SEFAZ / SEFIN Nacional sem redescobrir os endpoints a cada projeto. Ele <strong>resolve endpoints, documenta o passo a passo e avisa quando há atualização</strong>. A emissão real exige o certificado digital do emitente e é feita pela biblioteca escolhida (sped-nfe em PHP, NFeWizard em TypeScript ou nfse-emissor-go), sempre em <strong>homologação primeiro</strong>.</p>
+<p>Um <strong>emissor completo</strong> de NF-e / NFC-e / NFS-e Nacional para quem precisa integrar com a SEFAZ / SEFIN Nacional sem redescobrir os endpoints a cada projeto. O MCP <strong>orquestra a emissão</strong> e os scripts locais <strong>geram o XML, assinam com o seu certificado A1 e transmitem</strong> via SEFAZ/SEFIN — você emite pelo <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EMISSOR-LOCALHOST.md">emissor localhost</a> em <code>http://127.0.0.1:8765</code> ou depositando a entrada em <code>vault/entrada/</code>. Ele também <strong>resolve endpoints, documenta o passo a passo e avisa quando há atualização</strong>. A emissão real exige o seu certificado digital A1 no <code>vault/</code>, sempre em <strong>homologação primeiro</strong> (tpAmb=2).</p>
 <ul>
 <li><strong>394 URLs</strong> NF-e/NFC-e (224 modelo 55 + 170 modelo 65, 323 únicas, 15 autorizadores)</li>
 <li><strong>13 endpoints REST</strong> da NFS-e Nacional (SEFIN + ADN)</li>
@@ -71,7 +71,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <li><strong>Monitoramento por hash</strong> de 29 fontes oficiais (SHA-256)</li>
 <li><strong>Janeiro/2027:</strong> IBS/CBS, NTs 2026.005–008, Split Payment</li>
 </ul>
-<div class="note"><strong>Honestidade:</strong> este pacote <strong>não emite nota em produção sozinho</strong>. Ele entrega o endereçamento, a validação e o fluxo — a assinatura e a transmissão exigem o certificado A1 do emitente, colocado por você no cofre local (<code>vault/</code>), que a IA e o MCP nunca leem.</div>
+<div class="note"><strong>Honestidade:</strong> este pacote <strong>é um emissor completo</strong> — o MCP orquestra e os scripts locais assinam (com o seu A1) e transmitem via SEFAZ/SEFIN. A assinatura exige o certificado A1 do emitente, colocado por você no cofre local (<code>vault/</code>), que a IA e o MCP nunca leem. Homologação (tpAmb=2) é o padrão; produção exige confirmação explícita. Sem <code>xmlsec1</code>, o XML sai DRAFT e não transmite.</div>
 </section>
 
 <section>
@@ -131,7 +131,7 @@ python3 scripts/local/adapter_homologacao.py --emitir \
 python3 scripts/local/sign_nfe.py --entrada exemplo-nfe-001.json
 python3 scripts/local/send_nfe.py --xml 1-assinado.xml \
   --entrada exemplo-nfe-001.json --dry-run</code></pre>
-<p>Ou edite o XML visualmente em <code>editor/editor.html</code> (arquivo local, sem rede): abas Formulário, Árvore, Código e Validação XSD. Para emitir em produção, use a biblioteca escolhida (sped-nfe / NFeWizard) com o certificado — o passo a passo está em <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/IMPLEMENTAR-EMISSOR.md">docs/IMPLEMENTAR-EMISSOR.md</a>.</p>
+<p>Ou edite o XML visualmente no editor servido pelo emissor localhost em <code>http://127.0.0.1:8765</code> (ou em <code>editor/editor.html</code>, arquivo local, sem rede): abas Formulário, Árvore, Código e Validação XSD. Para emitir em produção, confirme explicitamente (<code>FISCAL_ALLOW_TRANSMISSION=1</code> + <code>ambiente=producao</code> + <code>--producao-confirmada</code>) — o passo a passo das bibliotecas alternativas está em <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/IMPLEMENTAR-EMISSOR.md">docs/IMPLEMENTAR-EMISSOR.md</a> e o modo localhost em <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EMISSOR-LOCALHOST.md">docs/EMISSOR-LOCALHOST.md</a>.</p>
 </div></div>
 
 <div class="step"><div class="n">6</div><div>
@@ -180,6 +180,7 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EVENTOS-NFE.md">docs/EVENTOS-NFE.md</a></td><td>Cancelamento, CC-e e inutilização</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/ADAPTADOR-HOMOLOGACAO.md">docs/ADAPTADOR-HOMOLOGACAO.md</a></td><td>Adaptador de homologação (tpAmb=2)</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EDITOR-XML.md">docs/EDITOR-XML.md</a></td><td>Editor XML visual</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EMISSOR-LOCALHOST.md">docs/EMISSOR-LOCALHOST.md</a></td><td>Emissor localhost (porta 8765): interface em HTML + vault/entrada/</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/VAULT-E-SEGREDOS.md">docs/VAULT-E-SEGREDOS.md</a></td><td>Fronteira de segredos, vault e gate de transmissão</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/OTHER-DFE.md">docs/OTHER-DFE.md</a></td><td>Outros DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom…)</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/SIMULACAO.md">docs/SIMULACAO.md</a></td><td>Simulação do wizard (19/19 PASS)</td></tr>
@@ -223,7 +224,7 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 
 <section>
 <h2>What it is</h2>
-<p>A data + tools package for anyone who needs to integrate with SEFAZ / SEFIN Nacional without rediscovering the endpoints on every project. It <strong>resolves endpoints, documents the step-by-step and warns when there is an update</strong>. Real issuance requires the issuer's digital certificate and is done by the chosen library (sped-nfe in PHP, NFeWizard in TypeScript or nfse-emissor-go), always <strong>homologation first</strong>.</p>
+<p>A <strong>complete issuer</strong> of NF-e / NFC-e / National NFS-e for anyone who needs to integrate with SEFAZ / SEFIN Nacional without rediscovering the endpoints on every project. The MCP <strong>orchestrates issuing</strong> and the local scripts <strong>generate the XML, sign it with your A1 certificate and transmit it</strong> via SEFAZ/SEFIN — you issue through the <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/en/EMISSOR-LOCALHOST.md">localhost issuer</a> at <code>http://127.0.0.1:8765</code> or by dropping the entry in <code>vault/entrada/</code>. It also <strong>resolves endpoints, documents the step-by-step and warns when there is an update</strong>. Real issuing requires your A1 digital certificate in <code>vault/</code>, always <strong>homologation first</strong> (tpAmb=2).</p>
 <ul>
 <li><strong>394 URLs</strong> NF-e/NFC-e (224 model 55 + 170 model 65, 323 unique, 15 authorizers)</li>
 <li><strong>13 REST endpoints</strong> of the National NFS-e (SEFIN + ADN)</li>
@@ -233,7 +234,7 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <li><strong>Hash monitoring</strong> of 29 official sources (SHA-256)</li>
 <li><strong>January/2027:</strong> IBS/CBS, NTs 2026.005–008, Split Payment</li>
 </ul>
-<div class="note"><strong>Honesty:</strong> this package <strong>does not issue a note in production on its own</strong>. It delivers the addressing, validation and flow — signing and transmission require the issuer's A1 certificate, placed by you in the local vault (<code>vault/</code>), which the AI and MCP never read.</div>
+<div class="note"><strong>Honesty:</strong> this package <strong>is a complete issuer</strong> — the MCP orchestrates and the local scripts sign (with your A1) and transmit via SEFAZ/SEFIN. Signing requires the issuer's A1 certificate, placed by you in the local vault (<code>vault/</code>), which the AI and MCP never read. Homologation (tpAmb=2) is the default; production requires explicit confirmation. Without <code>xmlsec1</code>, the XML comes out DRAFT and is not transmitted.</div>
 </section>
 
 <section>
@@ -293,7 +294,7 @@ python3 scripts/local/adapter_homologacao.py --emitir \
 python3 scripts/local/sign_nfe.py --entrada exemplo-nfe-001.json
 python3 scripts/local/send_nfe.py --xml 1-assinado.xml \
   --entrada exemplo-nfe-001.json --dry-run</code></pre>
-<p>Or edit the XML visually in <code>editor/editor.html</code> (local file, no network): Form, Tree, Code and XSD Validation tabs. To issue in production, use the chosen library (sped-nfe / NFeWizard) with the certificate — the step-by-step is at <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/IMPLEMENTAR-EMISSOR.md">docs/IMPLEMENTAR-EMISSOR.md</a>.</p>
+<p>Or edit the XML visually in the editor served by the localhost issuer at <code>http://127.0.0.1:8765</code> (or in <code>editor/editor.html</code>, a local file, no network): Form, Tree, Code and XSD Validation tabs. To issue in production, confirm explicitly (<code>FISCAL_ALLOW_TRANSMISSION=1</code> + <code>ambiente=producao</code> + <code>--producao-confirmada</code>) — the step-by-step for the alternative libraries is at <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/IMPLEMENTAR-EMISSOR.md">docs/IMPLEMENTAR-EMISSOR.md</a> and the localhost mode at <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/en/EMISSOR-LOCALHOST.md">docs/en/EMISSOR-LOCALHOST.md</a>.</p>
 </div></div>
 
 <div class="step"><div class="n">6</div><div>
@@ -342,6 +343,7 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EVENTOS-NFE.md">docs/EVENTOS-NFE.md</a></td><td>Cancellation, CC-e and voiding</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/ADAPTADOR-HOMOLOGACAO.md">docs/ADAPTADOR-HOMOLOGACAO.md</a></td><td>Homologation adapter (tpAmb=2)</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EDITOR-XML.md">docs/EDITOR-XML.md</a></td><td>Visual XML editor</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/en/EMISSOR-LOCALHOST.md">docs/en/EMISSOR-LOCALHOST.md</a></td><td>Localhost issuer (port 8765): HTML interface + vault/entrada/</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/VAULT-E-SEGREDOS.md">docs/VAULT-E-SEGREDOS.md</a></td><td>Secrets boundary, vault and transmission gate</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/OTHER-DFE.md">docs/OTHER-DFE.md</a></td><td>Other DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom…)</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/SIMULACAO.md">docs/SIMULACAO.md</a></td><td>Wizard simulation (19/19 PASS)</td></tr>

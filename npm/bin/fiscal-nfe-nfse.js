@@ -166,7 +166,7 @@ MCP configuration (e.g.: Claude Desktop):
     }
   }
 
-Homologation first (tpAmb=2). This package does not transmit notes in production.`);
+Homologation first (tpAmb=2). Production transmission requires the local terminal with --producao-confirmada.`);
     return;
   }
   console.log(`fiscal-nfe-nfse ${VERSION} — MCP e Skills para NF-e, NFC-e e NFS-e Nacional
@@ -193,7 +193,7 @@ Configuração MCP (ex.: Claude Desktop):
     }
   }
 
-Homologação primeiro (tpAmb=2). Este pacote não transmite nota em produção.`);
+Homologação primeiro (tpAmb=2). A transmissão em produção exige o terminal local com --producao-confirmada.`);
 }
 
 function runCheck() {

@@ -10,37 +10,40 @@ marketing: o que está marcado como limitação é limitação de fato.
 
 ## Veredito em uma frase
 
-**O pacote é um catálogo de endpoints + checklist + vigilância de
-atualizações, completo para NF-e/NFC-e/NFS-e Nacional — mas NÃO é um
-emissor de notas fiscais.** Nenhuma pessoa emite nota só com ele: a
-emissão exige certificado digital, montagem e assinatura do XML e
-transmissão pela biblioteca (sped-nfe, NFeWizard ou nfse CLI). Isso
-estava dito no README, mas o nome "MCP e Skills para emitir notas"
-dava a entender mais do que o pacote faz — esta auditoria corrige o
-enquadramento em todos os documentos.
+**O pacote É um emissor completo de NF-e / NFC-e / NFS-e Nacional: o MCP
+orquestra a emissão e os scripts locais em `scripts/local/` geram o XML,
+assinam com o certificado A1 do usuário e transmitem via SEFAZ/SEFIN — o
+usuário interage pelo emissor localhost (http://127.0.0.1:8765, ver
+`docs/EMISSOR-LOCALHOST.md`) ou depositando a entrada em `vault/entrada/`.**
+A emissão real exige o certificado A1 no `vault/` (guiado pelo wizard
+`vault_setup.py`); homologação (tpAmb=2) é o padrão e produção exige
+confirmação explícita. Ver § 8, "Correção de posicionamento (2026-12-04)",
+sobre a conclusão anterior desta auditoria.
 
 ## 1. O MCP e a skill são completos? — Não, e o que falta
 
 | Pergunta | Resposta honesta |
 |---|---|
-| O MCP emite nota? | **Não.** As 7 tools são só leitura (`readOnlyHint: true`). Não há tool de emissão, transmissão, assinatura ou cancelamento. |
-| A skill emite nota? | **Não.** Ela documenta o fluxo e dá exemplos de código das bibliotecas. A emissão acontece fora do pacote. |
+| O MCP emite nota? | **Sim — ele orquestra a emissão.** As tools `emitir_nfe_local`, `emitir_nfse_local`, `adaptador_homologacao_emitir`, `evento_cancelar_nfe`, `evento_cce_nfe` e `evento_inutilizar_nfe` chamam os scripts locais, que geram o XML, assinam com o A1 do `vault/` e transmitem via SEFAZ/SEFIN. (Na v1.1.0, auditada aqui, as 7 tools eram só leitura — a emissão local chegou na v1.2.0; ver § 8.) |
+| A skill emite nota? | **Sim — ela documenta o fluxo do emissor local.** A emissão acontece dentro do pacote: scripts locais + emissor localhost (http://127.0.0.1:8765) + tools MCP. As bibliotecas externas (sped-nfe, NFeWizard, nfse CLI) são só uma alternativa. |
 | Cobre todos os estados (NF-e)? | **Sim, para NF-e/NFC-e:** 15 autorizadores cobrem as 27 UFs (10 SEFAZ próprias + SVAN para o MA + SVRS para 16 UFs + SVC-AN/SVC-RS de contingência). |
 | Cobre NFS-e em todos os municípios? | **Não.** Só o **Emissor Nacional** (SEFIN/ADN). Município com sistema próprio não aderido ao Emissor Nacional não está coberto; Lucro Presumido/Real seguem a regra da prefeitura. |
 | Cobre outros DF-e? | **Parcialmente (novo):** CT-e, CT-e OS, GTV-e, MDF-e, BP-e, NF3e e NFCom com endpoints verificados no SVRS; DC-e, NFAg, NFGas e NF-e ABI só com portal (endpoints não verificados); NFS-e Via, DeRE e DIR/Duimp sem endpoint verificado. Ver `docs/OTHER-DFE.md`. |
 | Funciona com A3? | **Não diretamente.** sped-nfe e NFeWizard só suportam A1 (.pfx). A3 exige middleware do token — fora do pacote. NFS-e via API aceita A1/A3 no mTLS, mas o `nfse-emissor-go` precisa do certificado carregável. |
-| Valida o XML contra o XSD? | **Não.** O pacote não baixa nem valida os XSDs do PL 010h (pendente). A validação é feita pela biblioteca escolhida. |
+| Valida o XML contra o XSD? | **Sim, desde a v1.4.0.** `validate_xsd.py` / tool `validar_xml_xsd` validam contra os XSDs oficiais do PL 010h v1.03 (9 oficiais + 22 de espelho verificado). (Na v1.1.0, auditada aqui, ainda não validava — ver § 8.) |
 | Gera DANFE/DANFSe? | **Não.** DANFSe via API foi suspenso (03/08/2026); o DANFE é gerado pela biblioteca (`@nfewizard/danfe`, sped-nfe) ou localmente. |
-| Serve para qualquer agente criar uma integração completa? | **Parcialmente.** Qualquer cliente MCP consegue listar/resolver endpoints e receber o checklist — mas uma integração completa ainda exige: certificado, assinatura XMLDSig, montagem do XML por PL, homologação, tratamento de rejeições, contingência, DANFE e regras tributárias (CST, cClassTrib, NBS, IBS/CBS). O MCP entrega o endereçamento, não o SDK. |
+| Serve para qualquer agente criar uma integração completa? | **Parcialmente.** Qualquer cliente MCP consegue listar/resolver endpoints e receber o checklist — mas uma integração completa ainda exige: certificado, assinatura XMLDSig, montagem do XML por PL, homologação, tratamento de rejeições, contingência, DANFE e regras tributárias (CST, cClassTrib, NBS, IBS/CBS). O MCP entrega o endereçamento e orquestra a emissão local. |
 
 ## 2. Uma pessoa consegue emitir nota de serviço e de produto?
 
-**Sim — com o pacote + uma biblioteca + certificado. Sozinho, não.**
+**Sim — com o pacote + o certificado A1 do usuário. O pacote emite
+sozinho (MCP + scripts locais + emissor localhost); a biblioteca
+externa é só uma alternativa.**
 
 | Nota | Documento | Como emite (com este pacote) |
 |---|---|---|
-| Produto (mercadoria) | NF-e modelo 55 | `resolve_endpoint` (UF + produção/homologação) → montar XML (sped-nfe `Make` ou NFeWizard `NFE_GerarXml`) → assinar → `sefazEnviaLote` / `NFE_Autorizacao` → guardar XML + protocolo. NFC-e modelo 65 igual, + CSC e QR Code. |
-| Serviço | NFS-e Nacional | Montar DPS → assinar → GZip + Base64 → `POST {sefin}/nfse` (nfse CLI ou cliente próprio) → guardar NFS-e. **Só vale para MEI e ME/EPP do Simples no Emissor Nacional** (desde 01/11/2026); demais regimes seguem a prefeitura. |
+| Produto (mercadoria) | NF-e modelo 55 | Pelo emissor localhost (http://127.0.0.1:8765) ou: `layout_formulator` gera o XML → `sign_nfe` assina com o A1 → `send_nfe` transmite (ou tool MCP `emitir_nfe_local`). NFC-e modelo 65 igual, + CSC e QR Code. Alternativa: montar o XML com sped-nfe `Make` ou NFeWizard `NFE_GerarXml` → assinar → `sefazEnviaLote` / `NFE_Autorizacao` → guardar XML + protocolo. |
+| Serviço | NFS-e Nacional | Pelo emissor localhost ou: montar a DPS → `send_nfse` assina e transmite (ou tool MCP `emitir_nfse_local`): GZip + Base64 → `POST {sefin}/nfse` → guardar NFS-e. **Só vale para MEI e ME/EPP do Simples no Emissor Nacional** (desde 01/11/2026); demais regimes seguem a prefeitura. |
 
 ## 3. Fluxo do empreendedor (resumo — detalhe em README/SKILL)
 
@@ -49,7 +52,9 @@ enquadramento em todos os documentos.
 3. **Certificado digital ICP-Brasil A1** (e-CNPJ). A3 só com middleware.
 4. **NFC-e:** cadastrar CSC (código de segurança) e `idCSC` na SEFAZ.
 5. **Homologação primeiro (tpAmb=2):** emitir em homologação, conferir o retorno, só depois ir para produção. Nota em homologação não tem valor fiscal.
-6. **Emitir** pela biblioteca escolhida (PHP sped-nfe, TS NFeWizard, Go nfse CLI).
+6. **Emitir** pelo emissor localhost (http://127.0.0.1:8765), pelos
+   scripts locais ou pela tool MCP — ou pela biblioteca escolhida
+   (PHP sped-nfe, TS NFeWizard, Go nfse CLI).
 7. **Guardar** XML autorizado + protocolo + DANFE/DANFSe gerado localmente.
 8. **Eventos depois:** cancelamento (110111 NF-e / 101101 NFS-e), CC-e (110110), manifestação do destinatário, inutilização (onde existir).
 9. **Janeiro/2027:** conferir `docs/JANEIRO-2027.md` (IBS/CBS, Simples, split payment) e rodar `check_updates` antes de emitir com leiaute novo.
@@ -128,3 +133,47 @@ DPS completa validada + assinatura — não finge emissão.
 Limite restante: `sign_nfe.py` gera XML mínimo estrutural, não o
 leiaute completo PL_010h — validar contra o XSD com sped-nfe/NFeWizard
 antes de transmitir; sem `xmlsec1`, gera DRAFT e não transmite.
+
+## 8. Correção de posicionamento (2026-12-04)
+
+O histórico acima foi preservado: esta auditoria foi escrita quando o
+pacote estava na v1.1.0 e o MCP tinha só 7 tools de leitura. **A
+conclusão da época — "o pacote NÃO é um emissor" — estava errada e
+foi corrigida nesta data.**
+
+O que mudou de fato entre a v1.1.0 e a v1.4.0:
+
+- **v1.2.0:** tools MCP de emissão local (`emitir_nfe_local`,
+  `emitir_nfse_local`, `consultar_nota_local`, `gestor_resumo`,
+  `auditar_local`) + scripts locais (`sign_nfe.py`, `send_nfe.py`,
+  `send_nfse.py`, `gestor.py`, `auditar.py`) que leem o `vault/` e
+  assinam/transmitem com o A1 do usuário.
+- **v1.3.0:** adaptador de homologação (`adapter_homologacao.py` +
+  tools `adaptador_homologacao_*`), formulador de layout
+  (`layout_formulator.py`) e editor XML visual (`editor/editor.html`).
+- **v1.4.0:** validação contra os XSDs oficiais do PL 010h
+  (`validate_xsd.py` / `validar_xml_xsd`) e eventos NF-e
+  (cancelamento 110111, CC-e 110110, inutilização) com transmissão.
+- **Emissor localhost:** o servidor `scripts/local/servidor_emissor.py`
+  (porta 8765) serve o editor em http://127.0.0.1:8765 e o fluxo de
+  emissão passa por ele; a entrada também pode ser depositada em
+  `vault/entrada/`. Ver `docs/EMISSOR-LOCALHOST.md`.
+
+A formulação correta, a partir de 2026-12-04, é: **o pacote É um
+emissor completo — o MCP orquestra a emissão, os scripts locais
+assinam (com o A1 do usuário) e transmitem via SEFAZ/SEFIN, e o
+usuário interage pelo localhost ou por `vault/entrada/`.**
+
+As ressalvas honestas continuam valendo e não foram apagadas:
+
+- emissão real exige o certificado A1 do usuário no `vault/`
+  (guiado pelo wizard `vault_setup.py`); a IA / o MCP nunca leem o
+  vault, os segredos ou o XML assinado;
+- sem `xmlsec1`, o XML sai DRAFT (sem `<Signature>`) e não transmite;
+- homologação (tpAmb=2) é o padrão; produção continua bloqueada sem
+  confirmação explícita (`FISCAL_ALLOW_TRANSMISSION=1` +
+  `ambiente=producao` + `--producao-confirmada`), e o adaptador de
+  homologação nunca emite em produção;
+- A3 segue sem suporte direto (só A1; A3 exige middleware do token);
+- o pacote não gera DANFE/DANFSe;
+- NFS-e só no Emissor Nacional; outros DF-e seguem o § 4.

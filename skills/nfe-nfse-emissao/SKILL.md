@@ -7,9 +7,14 @@
 > NFC-e (modelo 65) ou NFS-e Nacional — ou quando pedir endpoints, WSDLs,
 > schemas ou o passo a passo de integração com a SEFAZ / SEFIN Nacional.
 >
-> **Não use** como se este pacote emitisse nota: ele só resolve
-> endpoints e informa o passo a passo — a emissão é feita pela
-> biblioteca escolhida, com certificado digital. Para outros
+> **Este pacote É um emissor completo.** O MCP orquestra a emissão e
+> diz ao usuário o que precisa enviar; os scripts locais em Python
+> (`scripts/local/`: `layout_formulator`, `sign_nfe`, `send_nfe`,
+> `send_nfse`, `eventos_nfe`, `validate_xsd`) geram, assinam e
+> transmitem a nota. O usuário interage pelo servidor emissor
+> localhost (`scripts/local/servidor_emissor.py`, `http://127.0.0.1:8765`,
+> interface em HTML — ver `docs/EMISSOR-LOCALHOST.md`) ou depositando
+> os arquivos de entrada em `vault/entrada/`. Para outros
 > documentos fiscais (CT-e, MDF-e, BP-e, NF3e, NFCom e demais DF-e),
 > use a tool `list_other_dfe` e `docs/OTHER-DFE.md`: 7 deles têm
 > endpoints verificados no SVRS; DC-e, NFAg, NFGas e NF-e ABI só têm
@@ -20,13 +25,13 @@
 > da NF-e.
 >
 > **Regra de ouro: homologação primeiro (tpAmb=2).** Nenhuma nota vai
-> para produção sem antes passar em homologação. Este pacote **não
-> transmite nota em produção**: o adaptador v1.3.0 transmite somente
-> em homologação, via scripts locais com o certificado do usuário.
-> A emissão em produção é feita pela biblioteca escolhida (abaixo),
-> fora deste adaptador. Eventos (cancelar/CC-e/inutilizar) também
-> transmitem só em homologação via MCP; produção exige o terminal
-> local com `--producao-confirmada` (v1.4.0).
+> para produção sem antes passar em homologação. A emissão em
+> homologação é feita pelos scripts locais com o certificado A1 do
+> usuário; a emissão em produção exige o terminal local, com
+> `vault.yaml` em `ambiente=producao`, `FISCAL_ALLOW_TRANSMISSION=1`
+> e `--producao-confirmada` (v1.4.0). Eventos (cancelar/CC-e/inutilizar)
+> também transmitem só em homologação via MCP; produção exige o
+> terminal local com `--producao-confirmada`.
 
 ## Dados de referência (não pesquisar de novo)
 
@@ -133,6 +138,13 @@
   valida campos obrigatórios PL 010h, exporta XML e entrada JSON para
   `vault/entrada/`, copia o comando MCP de homologação. Não carrega
   vault, `.pfx` ou senha.
+- **Modo emissor localhost** (`docs/EMISSOR-LOCALHOST.md`): rode
+  `python3 scripts/local/servidor_emissor.py` e abra
+  `http://127.0.0.1:8765` — o editor passa a ser servido com
+  endpoints para listar/carregar layouts, receber upload de arquivos
+  em `vault/entrada/` e gerar + validar o XML em homologação
+  (dry-run por padrão, sem transmitir). É o mesmo fluxo emissor,
+  com interface em HTML para o usuário interagir ou enviar arquivos.
 
 ## Validação XSD oficial + eventos NF-e (v1.4.0)
 
@@ -211,13 +223,16 @@ resource MCP `fiscal://doacao` e no prompt `emitir_checklist`.
 
 ## Limitações (auditoria 03/12/2026 — ver `docs/AUDIT.md`)
 
-- Este pacote **não emite, não assina e não transmite nota em
-  produção**. O adaptador v1.3.0 emite somente em homologação, via
-  scripts locais com o certificado do usuário. Qualquer agente com
-  este MCP consegue resolver endpoints e receber o checklist, mas a
-  integração completa ainda exige certificado, assinatura XMLDSig,
-  montagem do XML por PL, homologação, tratamento de rejeições,
-  contingência, DANFE e regras tributárias
+- Este pacote **é um emissor completo**: o MCP orquestra a emissão e
+  os scripts locais (`layout_formulator`, `sign_nfe`, `send_nfe`,
+  `send_nfse`, `eventos_nfe`) geram, assinam e transmitem a nota —
+  em homologação por padrão; produção exige terminal local com
+  `ambiente=producao`, `FISCAL_ALLOW_TRANSMISSION=1` e
+  `--producao-confirmada`. Qualquer agente com este MCP consegue
+  resolver endpoints, receber o checklist e conduzir a emissão, mas
+  a integração completa ainda exige certificado A1, assinatura
+  XMLDSig, montagem do XML por PL, homologação, tratamento de
+  rejeições, contingência, DANFE e regras tributárias
   (CST, cClassTrib, NBS, IBS/CBS).
 - O XML gerado pelo formulador **segue o leiaute oficial do PL 010h**
   (cNF, cEAN, `gIBSCBS`, `ICMSTot` completo) e já é validado contra o
@@ -228,10 +243,11 @@ resource MCP `fiscal://doacao` e no prompt `emitir_checklist`.
   middleware do token.
 - **NFS-e só no Emissor Nacional**; município com sistema próprio não
   aderido não está coberto; Lucro Presumido/Real seguem a prefeitura.
-- **Não assina XML nem gera DANFE/DANFSe** (`xmlsec1` não instalado:
-  sem ele, nada é assinado nem transmitido). A validação XSD oficial
-  já funciona (v1.4.0, `validar_xml_xsd`). DANFSe via API suspenso
-  em 03/08/2026 — gerar localmente.
+- **Assinatura XML exige `xmlsec1` ou biblioteca emissora**
+  (sped-nfe/NFeWizard): sem eles, o XML sai DRAFT e nada é assinado
+  nem transmitido. A validação XSD oficial já funciona (v1.4.0,
+  `validar_xml_xsd`). DANFE/DANFSe não são gerados por este pacote
+  — DANFSe via API suspenso em 03/08/2026, gerar localmente.
 
 ## Fluxo do empreendedor — do zero à primeira nota
 

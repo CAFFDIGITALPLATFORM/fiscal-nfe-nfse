@@ -6,6 +6,15 @@ Layout da empresa: **EMPRESA EXEMPLO LTDA**
 regime: Simples Nacional.
 Schemas: PL 010h v1.03 (13/11/2026). Homologação primeiro, sempre (tpAmb=2).
 
+> **Modo emissor localhost (recomendado):** este pacote já é um emissor
+> completo — o MCP orquestra e os scripts locais assinam (com o seu A1)
+> e transmitem via SEFAZ/SEFIN. O modo mais simples de emitir é pelo
+> servidor localhost (`scripts/local/servidor_emissor.py`, porta 8765),
+> que serve o editor em http://127.0.0.1:8765 — ver
+> [`docs/EMISSOR-LOCALHOST.md`](EMISSOR-LOCALHOST.md). Os esqueletos
+> PHP/TS abaixo são uma alternativa, para quem prefere implementar o
+> emissor com sped-nfe ou NFeWizard.
+
 ## 1. Fluxo
 
 1. `vault_setup.py` → copie `certificado.pfx` para `vault/` → preencha
@@ -39,8 +48,10 @@ Schemas: PL 010h v1.03 (13/11/2026). Homologação primeiro, sempre (tpAmb=2).
 <?php
 // Esqueleto gerado por layout_formulator.py --gerar-esqueleto
 // Emissor NF-e com o layout 'empresa-padrao.json' (empresa) + sped-nfe.
-// NÃO transmite sozinho: complete os dados, valide o XSD do PL_010h
+// Esqueleto: complete os dados, valide o XSD do PL_010h
 // e rode SEMPRE em homologacao (tpAmb=2) primeiro.
+// (O pacote também emite direto, sem este esqueleto: scripts locais
+// ou emissor localhost — ver docs/EMISSOR-LOCALHOST.md.)
 require 'vendor/autoload.php';
 use NFePHP\Common\Certificate;
 use NFePHP\NFe\Tools;
@@ -96,11 +107,16 @@ await nfeWizard.NFE_ConsultaStatusServico();
 
 ## 5. Editor XML visual
 
-Abra `editor/editor.html` no navegador (arquivo local, sem rede):
-aba Formulário para editar emitente/destinatário/itens/totais/IBS-CBS,
-aba Árvore para navegar o XML, aba Código para revisar e exportar, e
-aba Validação XSD (estrutural no navegador + instruções da validação
-oficial via `validar_xml_xsd`). O editor não carrega vault, .pfx ou senha.
+O editor é a interface do emissor localhost: quando servido pelo
+servidor emissor (`scripts/local/servidor_emissor.py`, porta 8765), ele
+abre em http://127.0.0.1:8765 e o fluxo de emissão passa por ele —
+exporte a entrada para `vault/entrada/` e emita por ali (ou pelo
+adaptador/MCP). Como arquivo local (`editor/editor.html`, sem rede),
+ele também funciona sozinho: aba Formulário para editar
+emitente/destinatário/itens/totais/IBS-CBS, aba Árvore para navegar o
+XML, aba Código para revisar e exportar, e aba Validação XSD
+(estrutural no navegador + instruções da validação oficial via
+`validar_xml_xsd`). O editor não carrega vault, .pfx ou senha.
 
 ## 6. Limites honestos
 
@@ -109,5 +125,8 @@ oficial via `validar_xml_xsd`). O editor não carrega vault, .pfx ou senha.
   chave de acesso é estrutural — a chave real, com cDV correto, é
   gerada pela biblioteca emissora. O XML sai DRAFT (sem <Signature>),
   que o XSD exige — assine antes de transmitir.
-- Homologação não tem valor fiscal. Produção é bloqueada neste adaptador.
+- Homologação não tem valor fiscal. Produção é bloqueada neste adaptador
+  (por desenho); nos scripts de envio e nas tools de evento, produção
+  exige confirmação explícita (`FISCAL_ALLOW_TRANSMISSION=1` +
+  `ambiente=producao` + `--producao-confirmada`).
 - IBS/CBS: alíquotas de teste 2026 (0,1% + 0,9%); CBS 2027 a confirmar.

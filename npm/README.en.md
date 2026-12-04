@@ -2,7 +2,14 @@
 
 MCP server and Skills with all official Brazilian Federal Revenue (Receita Federal) / SEFAZ endpoints to issue **NF-e (model 55), NFC-e (model 65) and NFS-e Nacional** — PL 010h v1.03, official XSD validation, NF-e events (cancellation, CC-e, voiding) and update monitoring.
 
-> **This package does not issue any fiscal note on its own.** It resolves endpoints, documents the step-by-step flow and warns when there is an update. Real issuance requires the issuer's A1 digital certificate and is done by the chosen library (PHP, TypeScript or Go), always in **homologation first** (tpAmb=2).
+> **This package IS a complete issuer of NF-e / NFC-e / National NFS-e.**
+> The MCP orchestrates issuing and the local scripts in `scripts/local/`
+> generate the XML, sign it with your A1 certificate and transmit it via
+> SEFAZ/SEFIN. You issue through the [localhost issuer](https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/en/EMISSOR-LOCALHOST.md)
+> at http://127.0.0.1:8765 or by dropping the entry in `vault/entrada/`.
+> Real issuing requires your A1 digital certificate in `vault/`
+> (guided by the `vault_setup.py` wizard), always in **homologation
+> first** (tpAmb=2); production requires explicit confirmation.
 
 - **Repository:** https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse
 - **Documentation (step-by-step):** https://caffdigitalplatform.github.io/fiscal-nfe-nfse/

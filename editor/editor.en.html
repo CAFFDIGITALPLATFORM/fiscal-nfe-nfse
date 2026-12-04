@@ -32,8 +32,8 @@
 </head>
 <body>
 <h1>Visual XML Editor — NF-e model 55 (homologation)</h1>
-<p>Local file, no network: nothing is sent to any server. Open an NF-e XML, edit it in the form, review it in the tree and code, export it.</p>
-<div class="warn"><strong>Attention — secrets boundary:</strong> this editor <strong>does not</strong> load <code>vault/</code>, <code>.pfx</code> certificate, password or CSC token. To issue in homologation, use the local adapter (<code>adapter_homologacao.py</code>) or the MCP tool <code>adaptador_homologacao_emitir</code> — the certificate stays only on your machine. A note in homologation (tpAmb=2) has no fiscal value.</div>
+<p>Local file: when opened directly in the browser, no network — nothing is sent to any server. Served by the localhost issuer server (<code>http://127.0.0.1:8765</code>), it is the issuer's interface: open an NF-e XML, edit it in the form, review it in the tree and code, export it.</p>
+<div class="warn"><strong>Attention — secrets boundary:</strong> this editor <strong>does not</strong> load <code>vault/</code>, <code>.pfx</code> certificate, password or CSC token — the certificate stays only on your machine. When served by the localhost issuer server (<code>http://127.0.0.1:8765</code>), the issuing flow goes through it: generate the XML, sign it with your A1 and transmit via SEFAZ/SEFIN — or drop the entry in <code>vault/entrada/</code> and issue with the local adapter (<code>adapter_homologacao.py</code>) or the MCP tool <code>adaptador_homologacao_emitir</code>. A note in homologation (tpAmb=2) has no fiscal value.</div>
 
 <div class="row">
   <label style="flex:1">Open NF-e XML: <input type="file" id="fileXml" accept=".xml,text/xml"></label>

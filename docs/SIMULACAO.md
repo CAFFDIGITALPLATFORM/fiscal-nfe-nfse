@@ -4,6 +4,10 @@
 > usuário, colocado seguindo o wizard da Skill. A simulação prova que,
 > depois do A1, nada quebra: o único passo que depende do A1 real é
 > assinar/transmitir de verdade na SEFAZ/SEFIN.
+>
+> O wizard simulado é o do **emissor completo**: o MCP orquestra e os
+> scripts locais geram o XML, assinam e transmitem — na simulação, com
+> mock no lugar da SEFAZ/SEFIN real e com certificado de teste.
 
 ## Como rodar
 

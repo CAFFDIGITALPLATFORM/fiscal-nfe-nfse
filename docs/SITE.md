@@ -16,9 +16,14 @@ de download do ZIP do `main`.
 
 ## Como o Pages está configurado
 
-Fonte: branch `main`, pasta `/site`, via API do GitHub Pages
+Fonte: branch `main`, pasta `/` (raiz), via API do GitHub Pages
 (`POST /repos/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/pages` com
-`source.branch=main`, `source.path=/site`). O GitHub Pages pode levar
+`source.branch=main`, `source.path=/`). A API do Pages **só aceita**
+`/` ou `/docs` como pasta — `/site` foi rejeitado com HTTP 422 — por
+isso o site real continua em `site/index.html` e há um `index.html` na
+raiz que redireciona para `./site/` (a URL
+https://caffdigitalplatform.github.io/fiscal-nfe-nfse/site/ também
+serve o site diretamente). O GitHub Pages pode levar
 alguns minutos para propagar depois do primeiro push — se o site ainda
 não responder, aguarde e confira o status com:
 

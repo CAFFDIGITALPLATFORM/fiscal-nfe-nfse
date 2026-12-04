@@ -1,5 +1,22 @@
 #!/usr/bin/env python3
-"""Servidor MCP (Model Context Protocol) — NF-e / NFC-e / NFS-e Nacional.
+
+# -*- coding: utf-8 -*-
+# Bilingual user-facing strings (PT default, EN via FISCAL_LANG=en).
+# PT is the source language; EN translations live in _TR below.
+# Machine values (JSON keys, status codes, SEFAZ field names, URLs,
+# CLI flags) are intentionally NOT translated.
+import os as _os
+_LANG = _os.environ.get("FISCAL_LANG", "pt").strip().lower().replace("_", "-")
+_LANG = "en" if _LANG.startswith("en") else "pt"
+_TR = {'): rode a tool emitir_checklist com modelo=': '): run the emitir_checklist tool with modelo=', ', confira homologacao (tpAmb=2) primeiro, certificado A1 valido e schemas PL_010h v1.03. Este pacote nao transmite nota.\n\nApoie o projeto: ': ', check homologation (tpAmb=2) first, a valid A1 certificate and PL_010h v1.03 schemas. This package does not transmit a note.\n\nSupport the project: ', "// Cancelamento NF-e (tpEvento 110111) — NFeWizard (TypeScript).\n// xJust 15-255, nProt obrigatorio, prazo 24h apos a autorizacao.\nimport NFeWizard from 'nfewizard-io';\nconst nfeWizard = new NFeWizard();\nawait nfeWizard.NFE_LoadEnvironment({ config: { /* certificado local, ambiente: 2 */ } });\nconst resp = await nfeWizard.NFE_RecepcaoEvento({\n  chNFe: 'CHAVE-DE-44-DIGITOS',\n  tpEvento: '110111',\n  nProt: 'PROTOCOLO-DE-AUTORIZACAO',\n  xJust: 'Cancelamento por erro de digitacao no valor',\n});\n// Confira cStat=135 (evento registrado) no retorno.\n": "// NF-e cancellation (tpEvento 110111) — NFeWizard (TypeScript).\n// xJust 15-255, nProt mandatory, 24h deadline after authorization.\nimport NFeWizard from 'nfewizard-io';\nconst nfeWizard = new NFeWizard();\nawait nfeWizard.NFE_LoadEnvironment({ config: { /* local certificate, environment: 2 */ } });\nconst resp = await nfeWizard.NFE_RecepcaoEvento({\n  chNFe: 'CHAVE-DE-44-DIGITOS',\n  tpEvento: '110111',\n  nProt: 'PROTOCOLO-DE-AUTORIZACAO',\n  xJust: 'Cancellation due to a typo in the amount',\n});\n// Check cStat=135 (event registered) in the return.\n", "// Carta de Correcao (tpEvento 110110) — NFeWizard (TypeScript).\n// xCorrecao 15-1000, max. 20 CC-e por NF-e. NAO corrige base/aliquota/\n// quantidade/valor/destinatario.\nimport NFeWizard from 'nfewizard-io';\nconst nfeWizard = new NFeWizard();\nawait nfeWizard.NFE_LoadEnvironment({ config: { /* certificado local, ambiente: 2 */ } });\nconst resp = await nfeWizard.NFE_RecepcaoEvento({\n  chNFe: 'CHAVE-DE-44-DIGITOS',\n  tpEvento: '110110',\n  xCorrecao: 'Correcao do endereco do destinatario, sem alterar valores fiscais.',\n});\n// Confira cStat=135 (evento registrado) no retorno.\n": "// Correction Letter (tpEvento 110110) — NFeWizard (TypeScript).\n// xCorrecao 15-1000, max. 20 CC-e per NF-e. Does NOT correct basis/rate/\n// quantity/value/recipient.\nimport NFeWizard from 'nfewizard-io';\nconst nfeWizard = new NFeWizard();\nawait nfeWizard.NFE_LoadEnvironment({ config: { /* local certificate, environment: 2 */ } });\nconst resp = await nfeWizard.NFE_RecepcaoEvento({\n  chNFe: 'CHAVE-DE-44-DIGITOS',\n  tpEvento: '110110',\n  xCorrecao: 'Correction of the recipient address, without changing fiscal values.',\n});\n// Check cStat=135 (event registered) in the return.\n", "// Inutilizacao de numeracao — servico proprio NFeInutilizacao (NAO e evento).\n// nSerie, nIni, nFin, xJust 15-255, ano. Homologacao primeiro (ambiente: 2).\nimport NFeWizard from 'nfewizard-io';\nconst nfeWizard = new NFeWizard();\nawait nfeWizard.NFE_LoadEnvironment({ config: { /* certificado local, ambiente: 2 */ } });\n// NFeWizard nao expoe inutilizacao diretamente (ate 2.0.0): use o servico\n// NFeInutilizacao via SOAP com o certificado local, ou sped-nfe (PHP).\n// Parametros: nSerie=1, nNFIni=10, nNFFin=12, ano=2026,\n// xJust='Numeracao nao utilizada em homologacao, sem valor fiscal'.\n// Confira cStat=102 (inutilizacao homologada) no retorno.\n": "// Numbering void — dedicated NFeInutilizacao service (NOT an event).\n// nSerie, nIni, nFin, xJust 15-255, year. Homologation first (environment: 2).\nimport NFeWizard from 'nfewizard-io';\nconst nfeWizard = new NFeWizard();\nawait nfeWizard.NFE_LoadEnvironment({ config: { /* local certificate, environment: 2 */ } });\n// NFeWizard does not expose voiding directly (up to 2.0.0): use the\n// NFeInutilizacao service via SOAP with the local certificate, or sped-nfe (PHP).\n// Parameters: nSerie=1, nNFIni=10, nNFFin=12, ano=2026,\n// xJust='Numbering not used in homologation, no fiscal value'.\n// Check cStat=102 (void approved) in the return.\n", '1. Homologacao primeiro (tpAmb=2): emita em homologacao e confira o retorno antes de qualquer nota em producao.': '1. Homologation first (tpAmb=2): issue in homologation and check the return before any production note.', '10. NFS-e: desde 01/11/2026, ME/EPP do Simples Nacional emitem pelo Emissor Nacional (Res. CGSN 191/2026).': '10. NFS-e: since 01/11/2026, Simples Nacional ME/EPP issue via the National Issuer (Res. CGSN 191/2026).', '2. Certificado digital ICP-Brasil A1 valido (NF-e/NFC-e/NFS-e). A3 nao e suportado diretamente pelas libs — exige middleware do token.': '2. Valid ICP-Brasil A1 digital certificate (NF-e/NFC-e/NFS-e). A3 is not directly supported by the libs — it requires the token middleware.', '3. Schemas no Pacote de Liberacao Nº 010h v1.03 (13/11/2026) — versao corrente confirmada.': '3. Schemas in Release Package No. 010h v1.03 (13/11/2026) — confirmed current version.', '4. Manual de Orientacao do Contribuinte (26/06/2025) e NTs aplicaveis ao seu caso.': '4. Taxpayer Guidance Manual (26/06/2025) and the NTs applicable to your case.', '5. Resolver o endpoint certo por UF + ambiente + modelo (tool resolve_endpoint) — nao fixar URL na mao.': '5. Resolve the right endpoint by UF + environment + model (tool resolve_endpoint) — do not hard-code the URL by hand.', '55 = NF-e, 65 = NFC-e. Omita para listar ambos.': '55 = NF-e, 65 = NFC-e. Omit to list both.', '6. Assinar o XML (XMLDSig) e guardar XML autorizado + protocolo.': '6. Sign the XML (XMLDSig) and keep the authorized XML + protocol.', '7. Alertas: SVC-AN em producao descontinuada em 11/02/2025 (usar SVAN); DANFSe via API suspenso em 03/08/2026 (gerar localmente); NT 2023.002 anuncia o fim de NFeRetAutorizacao e NFeInutilizacao.': '7. Alerts: SVC-AN in production discontinued on 11/02/2025 (use SVAN); DANFSe via API suspended on 03/08/2026 (generate locally); NT 2023.002 announces the end of NFeRetAutorizacao and NFeInutilizacao.', '8. NF-e: lote com indSinc conforme o fluxo; consultar recibo com NFeRetAutorizacao quando assincrono.': '8. NF-e: batch with indSinc per the flow; query the receipt with NFeRetAutorizacao when asynchronous.', '8. NFC-e: CSC/token cadastrado na SEFAZ; QR Code conforme leiaute.': '8. NFC-e: CSC/token registered with SEFAZ; QR Code per the layout.', '8. NFS-e: montar a DPS, assinar, compactar em GZip + Base64 e enviar com POST /nfse a SEFIN Nacional (producao restrita primeiro).': '8. NFS-e: build the DPS, sign it, compress in GZip + Base64 and send with POST /nfse to National SEFIN (restricted production first).', '9. NF-e: eventos (cancelamento 110111, CC-e 110110) via NFeRecepcaoEvento.': '9. NF-e: events (cancellation 110111, CC-e 110110) via NFeRecepcaoEvento.', '9. NFS-e: consultar com GET /nfse/{chaveAcesso}; eventos com POST /nfse/{chaveAcesso}/eventos (cancelamento 101101).': '9. NFS-e: query with GET /nfse/{chaveAcesso}; events with POST /nfse/{chaveAcesso}/eventos (cancellation 101101).', "<?php\n// Cancelamento NF-e (tpEvento 110111) — sped-nfe (PHP).\n// xJust 15-255, nProt obrigatorio, prazo 24h apos a autorizacao.\n// Homologacao primeiro (tpAmb=2). Certificado lido LOCALMENTE.\nrequire 'vendor/autoload.php';\nuse NFePHP\\NFe\\Tools;\n$tools = new Tools($configJson, $certificado); // $configJson com tpAmb=2\n$chNFe = 'CHAVE-DE-44-DIGITOS';\n$nProt = 'PROTOCOLO-DE-AUTORIZACAO';\n$xJust = 'Cancelamento por erro de digitacao no valor';\n$resp = $tools->sefazCancela($chNFe, $nProt, $xJust);\n// $resp: XML de retorno (retEnvEvento). Confira cStat=135 (evento registrado).\n": "<?php\n// NF-e cancellation (tpEvento 110111) — sped-nfe (PHP).\n// xJust 15-255, nProt mandatory, 24h deadline after authorization.\n// Homologation first (tpAmb=2). Certificate read LOCALLY.\nrequire 'vendor/autoload.php';\nuse NFePHP\\NFe\\Tools;\n$tools = new Tools($configJson, $certificado); // $configJson com tpAmb=2\n$chNFe = 'CHAVE-DE-44-DIGITOS';\n$nProt = 'PROTOCOLO-DE-AUTORIZACAO';\n$xJust = 'Cancellation due to a typo in the amount';\n$resp = $tools->sefazCancela($chNFe, $nProt, $xJust);\n// $resp: return XML (retEnvEvento). Check cStat=135 (event registered).\n", "<?php\n// Carta de Correcao (tpEvento 110110) — sped-nfe (PHP).\n// xCorrecao 15-1000, max. 20 CC-e por NF-e. NAO corrige base/aliquota/\n// quantidade/valor/destinatario. xCondUso e texto fixo do leiaute.\nrequire 'vendor/autoload.php';\nuse NFePHP\\NFe\\Tools;\n$tools = new Tools($configJson, $certificado); // tpAmb=2 em homologacao\n$chNFe = 'CHAVE-DE-44-DIGITOS';\n$xCorrecao = 'Correcao do endereco do destinatario, sem alterar valores fiscais.';\n$resp = $tools->sefazCCe($chNFe, $xCorrecao);\n// Confira cStat=135 (evento registrado).\n": "<?php\n// Correction Letter (tpEvento 110110) — sped-nfe (PHP).\n// xCorrecao 15-1000, max. 20 CC-e per NF-e. Does NOT correct basis/rate/\n// quantity/value/recipient. xCondUso is fixed layout text.\nrequire 'vendor/autoload.php';\nuse NFePHP\\NFe\\Tools;\n$tools = new Tools($configJson, $certificado); // tpAmb=2 in homologation\n$chNFe = 'CHAVE-DE-44-DIGITOS';\n$xCorrecao = 'Correction of the recipient address, without changing fiscal values.';\n$resp = $tools->sefazCCe($chNFe, $xCorrecao);\n// Check cStat=135 (event registered).\n", "<?php\n// Inutilizacao de numeracao — servico proprio NFeInutilizacao (NAO e evento).\n// nSerie, nIni, nFin, xJust 15-255, ano. Homologacao primeiro (tpAmb=2).\nrequire 'vendor/autoload.php';\nuse NFePHP\\NFe\\Tools;\n$tools = new Tools($configJson, $certificado);\n$resp = $tools->sefazInutiliza(\n  1,    // nSerie\n  10,   // nNFIni\n  12,   // nNFFin\n  'Numeracao nao utilizada em homologacao, sem valor fiscal', // xJust\n  2026  // ano\n);\n// Confira cStat=102 (inutilizacao homologada) no retorno.\n": "<?php\n// Numbering void — dedicated NFeInutilizacao service (NOT an event).\n// nSerie, nIni, nFin, xJust 15-255, year. Homologation first (tpAmb=2).\nrequire 'vendor/autoload.php';\nuse NFePHP\\NFe\\Tools;\n$tools = new Tools($configJson, $certificado);\n$resp = $tools->sefazInutiliza(\n  1,    // nSerie\n  10,   // nNFIni\n  12,   // nNFFin\n  'Numbering not used in homologation, no fiscal value', // xJust\n  2026  // year\n);\n// Check cStat=102 (void approved) in the return.\n", 'Ano da numeracao (inutilizar), ex.: 2026.': 'Numbering year (void), e.g.: 2026.', 'Ano da numeracao, ex.: 2026.': 'Numbering year, e.g.: 2026.', 'Antes de emitir (modelo ': 'Before issuing (model ', 'Apoie o projeto: projeto gratuito e de código aberto; chave Pix leo@venhapix.com (contribuição opcional). Somente leitura.': 'Support the project: free and open-source project; Pix key leo@venhapix.com (optional contribution). Read-only.', 'Auditoria local (scripts/local/auditar.py): assinatura, protocolo, PL 010h, IBS/CBS janeiro/2027. Gera relatório redigido em vault/saida/. Sem segredos.': 'Local audit (scripts/local/auditar.py): signature, protocol, PL 010h, IBS/CBS January/2027. Generates a redacted report in vault/saida/. No secrets.', 'Cancela NF-e (tpEvento 110111) via NFeRecepcaoEvento: gera, valida contra o XSD oficial, assina e transmite em HOMOLOGACAO por padrao. xJust 15-255, nProt obrigatorio, prazo 24h apos a autorizacao. Producao via MCP e BLOQUEADA (exige --producao-confirmada no terminal local). Sem vault completo ou sem xmlsec1, retorna erro honesto e NAO transmite.': 'Cancels NF-e (tpEvento 110111) via NFeRecepcaoEvento: generates, validates against the official XSD, signs and transmits in HOMOLOGATION by default. xJust 15-255, nProt mandatory, 24h deadline after authorization. Production via MCP is BLOCKED (requires --producao-confirmada on the local terminal). Without a complete vault or without xmlsec1, returns an honest error and does NOT transmit.', 'Carrega um layout da empresa (vault/layouts/<nome>.json) via script local, já validado (sem segredos). Só o nome do layout.': 'Loads a company layout (vault/layouts/<name>.json) via local script, already validated (no secrets). Only the layout name.', 'Carta de Correcao Eletronica (tpEvento 110110) via NFeRecepcaoEvento: gera, valida contra o XSD oficial, assina e transmite em HOMOLOGACAO por padrao. xCorrecao 15-1000 caracteres, max. 20 CC-e por NF-e; NAO corrige base de calculo, aliquota, quantidade, valor ou destinatario. Producao via MCP e BLOQUEADA.': 'Electronic Correction Letter (tpEvento 110110) via NFeRecepcaoEvento: generates, validates against the official XSD, signs and transmits in HOMOLOGATION by default. xCorrecao 15-1000 characters, max. 20 CC-e per NF-e; does NOT correct calculation basis, rate, quantity, value or recipient. Production via MCP is BLOCKED.', 'Chama script local por subprocesso, sem passar segredo em argv.\n    Devolve o JSON redigido do script (ou erro honesto).': "Calls a local script via subprocess, without passing any secret in argv.\n    Returns the script's redacted JSON (or an honest error).", 'Chave NF-e, 44 digitos (cancelar/cce).': 'NF-e key, 44 digits (cancel/cce).', 'Chave NF-e, 44 digitos.': 'NF-e key, 44 digits.', 'Chave de acesso: 44 dígitos NF-e ou 50 NFS-e, só dígitos.': 'Access key: 44 digits NF-e or 50 NFS-e, digits only.', 'Checklist de pre-emissao (homologacao primeiro, certificado A1, PL_010h v1.03) para o modelo pedido.': 'Pre-issuance checklist (homologation first, A1 certificate, PL_010h v1.03) for the requested model.', 'Checklist de pre-emissao para o modelo pedido.': 'Pre-issuance checklist for the requested model.', 'Checklist de pre-emissao: homologacao primeiro, certificado A1, schemas PL_010h v1.03, alertas (SVC-AN descontinuada, DANFSe suspenso, NT 2023.002). Nao emite nada.': 'Pre-issuance checklist: homologation first, A1 certificate, PL_010h v1.03 schemas, alerts (SVC-AN discontinued, DANFSe suspended, NT 2023.002). Issues nothing.', 'Como run_local_script, mas o JSON vai via stdin (nunca em argv/log).': 'Like run_local_script, but the JSON goes via stdin (never in argv/log).', 'Consolidado de endpoints NF-e/NFC-e/NFS-e Nacional (data/endpoints.json). Somente leitura.': 'Consolidated NF-e/NFC-e/NFS-e Nacional endpoints (data/endpoints.json). Read-only.', 'Consulta na SEFAZ exige certificado local (send/consulta via script local). Aqui só o acervo local.': 'Querying SEFAZ requires a local certificate (send/query via local script). Here only the local archive.', 'Consulta nota local via script LOCAL (gestor/auditoria). Só aceita chave de 44 dígitos (NF-e) ou 50 (NFS-e). Não recebe senha nem certificado.': 'Queries a local note via a LOCAL script (manager/audit). Only accepts a 44-digit key (NF-e) or 50 (NFS-e). Does not receive password or certificate.', "Emite NF-e SOMENTE em homologação (tpAmb=2) via adaptador local: gera o XML com o layout da empresa, assina e transmite. Produção é RECUSADA. Sem vault completo, retorna 'vault incompleto'. Só uf, arquivo de entrada e layout.": "Issues NF-e ONLY in homologation (tpAmb=2) via the local adapter: generates the XML with the company layout, signs and transmits it. Production is REFUSED. Without a complete vault, returns 'incomplete vault'. Only uf, input file and layout.", "Emite NF-e/NFC-e via script LOCAL (scripts/local/send_nfe.py), que lê o vault na máquina do usuário. O MCP NÃO recebe senha, certificado ou token — só uf/ambiente/modelo/nome do arquivo em vault/entrada/. Sem vault completo, retorna erro honesto 'vault incompleto'.": "Issues NF-e/NFC-e via a LOCAL script (scripts/local/send_nfe.py), which reads the vault on the user's machine. The MCP does NOT receive password, certificate or token — only uf/environment/model/input file name in vault/entrada/. Without a complete vault, returns an honest 'incomplete vault' error.", "Emite NFS-e Nacional via script LOCAL (scripts/local/send_nfse.py), que lê o vault na máquina do usuário. O MCP NÃO recebe senha, certificado ou token. Sem vault completo, retorna 'vault incompleto'.": "Issues NFS-e Nacional via a LOCAL script (scripts/local/send_nfse.py), which reads the vault on the user's machine. The MCP does NOT receive password, certificate or token. Without a complete vault, returns 'incomplete vault'.", 'Esqueleto de referencia — complete certificado/config localmente e teste em homologacao (tpAmb=2) antes de qualquer uso em producao.': 'Reference skeleton — complete certificate/config locally and test in homologation (tpAmb=2) before any production use.', 'Este é um projeto gratuito e de código aberto. Se ele te ajudou e você puder contribuir com melhorias, nossa chave Pix é: leo@venhapix.com — qualquer valor é bem-vindo e ajuda a manter o projeto atualizado. Contribuir é totalmente opcional.': 'This is a free and open-source project. If it helped you and you can contribute to improvements, our Pix key is: leo@venhapix.com — any amount is welcome and helps keep the project up to date. Contributing is entirely optional.', 'Filtra por ambiente. Omita para listar ambos.': 'Filter by environment. Omit to list both.', 'Filtra por base. Omita para listar todas.': 'Filter by base. Omit to list all.', 'Filtra por status de verificacao.': 'Filter by verification status.', 'Gera o XML NF-e (DRAFT) com o layout da empresa via script local (layout_formulator.py). Só layout + arquivo de entrada em vault/entrada/. Não assina nem transmite.': 'Generates the NF-e XML (DRAFT) with the company layout via local script (layout_formulator.py). Only layout + input file in vault/entrada/. Does not sign or transmit.', "Gera o XML de um evento NF-e (cancelar 110111, CC-e 110110 ou inutilizar) e valida contra o XSD oficial do PL_010h — SÓ gera e valida, NAO transmite (papel implementador). Sem vault completo, retorna 'vault incompleto'. Sem xmlsec1, o XML sai DRAFT (sem Signature) e nao transmite. Só identificadores nao-sensiveis.": "Generates the XML of an NF-e event (cancel 110111, CC-e 110110 or void) and validates it against the official PL_010h XSD — ONLY generates and validates, does NOT transmit (implementer role). Without a complete vault, returns 'incomplete vault'. Without xmlsec1, the XML comes out DRAFT (no Signature) and does not transmit. Only non-sensitive identifiers.", 'Inutiliza numeracao de NF-e/NFC-e via servico proprio NFeInutilizacao (NAO e evento): gera, valida contra inutNFe_v4.00.xsd, assina e transmite em HOMOLOGACAO por padrao. Exige serie, faixa nIni-nFim, ano e xJust 15-255. Producao via MCP e BLOQUEADA.': 'Voids NF-e/NFC-e numbering via the dedicated NFeInutilizacao service (NOT an event): generates, validates against inutNFe_v4.00.xsd, signs and transmits in HOMOLOGATION by default. Requires series, nIni-nFim range, year and xJust 15-255. Production via MCP is BLOCKED.', 'Lista os 7 servicos NF-e 4.00, os eventos (CC-e 110110, cancelamento 110111, manifestacao 210200/210210/210220/210240, EPEC 110140) e as excecoes de contagem por autorizador (SVAN/SVC-AN 6, SVC-RS 5, AN 2 no portal).': 'Lists the 7 NF-e 4.00 services, the events (CC-e 110110, cancellation 110111, manifestation 210200/210210/210220/210240, EPEC 110140) and the per-authorizer service-count exceptions (SVAN/SVC-AN 6, SVC-RS 5, AN 2 on the portal).', 'Lista os endpoints REST da NFS-e Nacional (SEFIN Nacional + ADN): POST /nfse, GET /nfse/{chave}, GET/HEAD /dps/{id}, eventos, parametros municipais e distribuicao por NSU, com bases de producao e producao restrita.': 'Lists the NFS-e Nacional REST endpoints (National SEFIN + ADN): POST /nfse, GET /nfse/{chave}, GET/HEAD /dps/{id}, events, municipal parameters and distribution by NSU, with production and restricted-production bases.', 'Lista os layouts da empresa em vault/layouts/ (só nome, empresa e nº de campos personalizados). Via script local; o MCP não lê a vault.': 'Lists the company layouts in vault/layouts/ (only name, company and number of custom fields). Via local script; the MCP does not read the vault.', 'Lista os servicos NF-e/NFC-e 4.00 e os endpoints REST da NFS-e Nacional. Somente informacao; nao transmite nota.': 'Lists NF-e/NFC-e 4.00 services and the NFS-e Nacional REST endpoints. Information only; does not transmit a note.', 'Lista outros Documentos Fiscais Eletronicos (CT-e 57, CT-e OS 67, GTV-e 64, MDF-e 58, BP-e 63, NF3e 66, NFCom 62, DC-e, NFAg 75, NFGas 76, NF-e ABI 77, NFS-e Via, DeRE): portal oficial, base de autorizacao SVRS/SEFAZ e status de verificacao. Somente informacao; nao emite documento nenhum. Documentos sem endpoint publico verificado sao marcados como NAO VERIFICADO.': 'Lists other Electronic Fiscal Documents (CT-e 57, CT-e OS 67, GTV-e 64, MDF-e 58, BP-e 63, NF3e 66, NFCom 62, DC-e, NFAg 75, NFGas 76, NF-e ABI 77, NFS-e Via, DeRE): official portal, SVRS/SEFAZ authorization base and verification status. Information only; does not issue any document. Documents without a verified public endpoint are marked NOT VERIFIED.', 'Monitoramento por hash (P1): roda scripts/local/monitorar.py — baixa 29 fontes oficiais (portal NF-e, SVRS NF-e/CT-e/MDF-e/BP-e/NFCom/NF3e/NFAg/NFGas, SEFIN/ADN, gov.br NFS-e, cronograma RTC), calcula SHA-256 do conteudo, compara com data/snapshots.json e registra mudancas em data/changes.json. Retorna OK/WARNING/UNKNOWN com a ultima mudanca detectada; live=false le apenas o ultimo check gravado. Somente leitura; nao transmite nota.': 'Hash monitoring (P1): runs scripts/local/monitorar.py — downloads 29 official sources (NF-e portal, SVRS NF-e/CT-e/MDF-e/BP-e/NFCom/NF3e/NFAg/NFGas, SEFIN/ADN, gov.br NFS-e, RTC schedule), computes the SHA-256 of the content, compares with data/snapshots.json and records changes in data/changes.json. Returns OK/WARNING/UNKNOWN with the last detected change; live=false reads only the last recorded check. Read-only; does not transmit a note.', 'Monta argv de eventos_nfe.py a partir dos args MCP (sem segredos,\n    sem --producao-confirmada: via MCP a producao e bloqueada).': 'Builds eventos_nfe.py argv from the MCP args (no secrets,\n    no --producao-confirmada: production is blocked via MCP).', 'Nome do layout, ex.: empresa-padrao.json.': 'Layout name, e.g.: empresa-padrao.json.', 'Nome do layout, ex.: empresa-padrao.json. Padrão: empresa-padrao.json.': 'Layout name, e.g.: empresa-padrao.json. Default: empresa-padrao.json.', 'O portal SVRS indica ConsultaCadastro AUSENTE em homologacao para RS/SVRS, mas o wsnfe do sped-nfe traz URL. Conferir no portal SVRS antes de usar.': "The SVRS portal indicates ConsultaCadastro ABSENT in homologation for RS/SVRS, but sped-nfe's wsnfe brings a URL. Check the SVRS portal before using.", 'Objeto do layout (empresa, campos_personalizados, observacao_padrao, regime_tributario, ibs_cbs). Sem segredos.': 'Layout object (empresa, campos_personalizados, observacao_padrao, regime_tributario, ibs_cbs). No secrets.', 'Opcional, YYYY-MM, ex.: 2026-12.': 'Optional, YYYY-MM, e.g.: 2026-12.', 'Opcional, YYYY-MM.': 'Optional, YYYY-MM.', 'Outros DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom etc.) com status de verificacao (data/other_dfe.json). Somente leitura.': 'Other DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom etc.) with verification status (data/other_dfe.json). Read-only.', 'Prontidão do adaptador de homologação (scripts/local/adapter_homologacao.py): vault, endpoint de homologação, xmlsec1, layouts. Só leitura; produção é bloqueada neste adaptador.': 'Readiness of the homologation adapter (scripts/local/adapter_homologacao.py): vault, homologation endpoint, xmlsec1, layouts. Read-only; production is blocked in this adapter.', 'Protocolo de autorizacao (cancelar).': 'Authorization protocol (cancel).', 'Protocolo de autorizacao.': 'Authorization protocol.', 'Recusa qualquer argumento sensível — sem logar o valor.': 'Refuses any sensitive argument — without logging the value.', 'Resolve UF -> autorizador (ex.: CE -> SVRS no modelo 55).': 'Resolves UF -> authorizer (e.g.: CE -> SVRS in model 55).', 'Resolve a URL (WSDL) de um servico NF-e/NFC-e por UF, ambiente, servico e modelo. Retorna null quando o autorizador nao oferece o servico (ex.: ConsultaCadastro em AM/MG/SVAN).': 'Resolves the URL (WSDL) of an NF-e/NFC-e service by UF, environment, service and model. Returns null when the authorizer does not offer the service (e.g.: ConsultaCadastro in AM/MG/SVAN).', 'Resumo de notas locais (scripts/local/gestor.py): só número, data, chave mascarada, valor e status. Nunca expõe CNPJ/tomador/XML/senha.': 'Summary of local notes (scripts/local/gestor.py): only number, date, masked key, value and status. Never exposes CNPJ/taker/XML/password.', 'Retorna esqueleto de codigo para implementar um evento NF-e (cancelar 110111, CC-e 110110, inutilizar) com sped-nfe (PHP) ou NFeWizard (TypeScript). Somente informacao; nao executa nada.': 'Returns a code skeleton to implement an NF-e event (cancel 110111, CC-e 110110, void) with sped-nfe (PHP) or NFeWizard (TypeScript). Information only; executes nothing.', 'Salva um layout da empresa em vault/layouts/ via script local. O JSON do layout NÃO pode conter senha, token CSC, .pfx, chave privada, nem CNPJ/CPF real (só placeholder 999... — o CNPJ real vai no editor local, fora do chat).': 'Saves a company layout in vault/layouts/ via local script. The layout JSON must NOT contain password, CSC token, .pfx, private key, or real CNPJ/CPF (only the 999... placeholder — the real CNPJ goes in the local editor, outside the chat).', 'Sem check anterior gravado e live=false. Rode com live=true ou scripts/local/monitorar.py.': 'No previous check recorded and live=false. Run with live=true or scripts/local/monitorar.py.', 'Serie (inutilizar).': 'Series (void).', 'Serie.': 'Series.', 'Servico nao oferecido por este autorizador/ambiente. Ex.: NFeConsultaCadastro nao existe em AM, MG, SVAN e em RS/SVRS-homologacao.': 'Service not offered by this authorizer/environment. E.g.: NFeConsultaCadastro does not exist in AM, MG, SVAN and in RS/SVRS-homologation.', 'Servidor MCP (Model Context Protocol) — NF-e / NFC-e / NFS-e Nacional.\n\nFRONTEIRA DE SEGREDOS (v1.4.0): a IA / o MCP NUNCA lê, recebe, registra\nem log nem devolve .pfx/.p12, senha, token CSC, CNPJ/CPF/IE completos\nem log, chave privada ou XML assinado. O MCP só recebe identificadores\nnão-sensíveis (UF, ambiente, modelo, número, chave já pública).\nEmissão/gestão/auditoria com segredos acontece SÓ nos scripts em\nscripts/local/, rodando na máquina do usuário — o MCP os chama por\nsubprocesso, sem passar segredo em argumento, e devolve só o JSON\nredigido do script. Argumento com senha/token/pfx é RECUSADO.\nValidação XSD oficial (PL_010h v1.03, ZIP enviado por Leonardo) e\neventos NF-e (110110/110111 + inutilização) chegam na v1.4.0.\n\nProtocolo: JSON-RPC 2.0 sobre stdio (padrao MCP), spec 2025-11-25\n(negociacao de protocolVersion; stdio e o transporte local valido.\nStreamable HTTP e o transporte remoto atual — nao implementado aqui,\nver README.md). Somente stdlib — sem dependencias externas.\n\nUso:\n    python3 mcp/server.py\n    # ou com um cliente MCP apontando para este script; o servidor le\n    # data/endpoints.json (gerado por scripts/collect_endpoints.py --offline).\n\nFerramentas (tools/list):\n    list_endpoints    lista servicos NF-e/NFC-e e endpoints REST da NFS-e Nacional\n    list_other_dfe    lista outros DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom, GTV-e...)\n    resolve_endpoint  resolve a URL de um servico por UF, ambiente, servico e modelo\n    nfe_servicos      lista os 7 servicos NF-e 4.00 + eventos + excecoes por autorizador\n    nfse_endpoints    lista os endpoints REST da NFS-e Nacional (SEFIN + ADN)\n    emitir_checklist  checklist de pre-emissao (homologacao primeiro, certificado, schemas PL_010h v1.03)\n    validar_xml_xsd   valida XML contra o XSD oficial do PL_010h (diz a origem do XSD)\n    evento_gerar_xml  gera XML de evento (cancelar/cce/inutilizar) + valida XSD, sem transmitir\n    evento_cancelar_nfe / evento_cce_nfe / evento_inutilizar_nfe\n                      transmitem o evento em homologacao (producao bloqueada via MCP)\n    evento_codigo_exemplo  esqueleto sped-nfe/NFeWizard para implementar o evento\n\nExemplo rapido (stdio):\n    echo \'{"jsonrpc":"2.0","id":1,"method":"tools/list"}\' | python3 mcp/server.py\n': 'MCP (Model Context Protocol) Server — NF-e / NFC-e / NFS-e Nacional.\n\nSECRETS BOUNDARY (v1.4.0): the AI / MCP NEVER reads, receives, logs\nor returns .pfx/.p12, passwords, CSC tokens, full CNPJ/CPF/IE\nin logs, private keys or signed XML. The MCP only receives\nnon-sensitive identifiers (UF, environment, model, number,\nalready-public key). Issuance/management/audit involving secrets\nhappens ONLY in the scripts under scripts/local/, running on the\nuser\'s machine — the MCP calls them via subprocess, without passing\nany secret as an argument, and returns only the script\'s redacted\nJSON. An argument carrying a password/token/pfx is REJECTED.\nOfficial XSD validation (PL_010h v1.03, ZIP sent by Leonardo) and\nNF-e events (110110/110111 + voiding) arrive in v1.4.0.\n\nProtocol: JSON-RPC 2.0 over stdio (MCP standard), spec 2025-11-25\n(protocolVersion negotiation; stdio is the valid local transport.\nStreamable HTTP is the current remote transport — not implemented\nhere, see README.md). Stdlib only — no external dependencies.\n\nUsage:\n    python3 mcp/server.py\n    # or with an MCP client pointing at this script; the server reads\n    # data/endpoints.json (generated by scripts/collect_endpoints.py --offline).\n\nTools (tools/list):\n    list_endpoints    lists NF-e/NFC-e services and NFS-e Nacional REST endpoints\n    list_other_dfe    lists other DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom, GTV-e...)\n    resolve_endpoint  resolves a service URL by UF, environment, service and model\n    nfe_servicos      lists the 7 NF-e 4.00 services + events + per-authorizer exceptions\n    nfse_endpoints    lists the NFS-e Nacional REST endpoints (SEFIN + ADN)\n    emitir_checklist  pre-issuance checklist (homologation first, certificate, PL_010h v1.03 schemas)\n    validar_xml_xsd   validates XML against the official PL_010h XSD (states the XSD origin)\n    evento_gerar_xml  generates event XML (cancel/cce/void) + validates XSD, without transmitting\n    evento_cancelar_nfe / evento_cce_nfe / evento_inutilizar_nfe\n                      transmit the event in homologation (production blocked via MCP)\n    evento_codigo_exemplo  sped-nfe/NFeWizard skeleton to implement the event\n\nQuick example (stdio):\n    echo \'{"jsonrpc":"2.0","id":1,"method":"tools/list"}\' | python3 mcp/server.py\n', 'Sigla do documento (ex.: CTe, MDFe, BPe, NF3e, NFCom, GTVe, DCe, NFAg, NFGas, NFABI). Omita para listar todos.': 'Document acronym (e.g.: CTe, MDFe, BPe, NF3e, NFCom, GTVe, DCe, NFAg, NFGas, NFABI). Omit to list all.', 'Só o nome .xml em vault/saida/ ou vault/entrada/, ex.: 1-layout.xml. Sem caminho, sem ..': 'Only the .xml name in vault/saida/ or vault/entrada/, e.g.: 1-layout.xml. No path, no ..', 'Só o nome .xml em vault/saida/, ex.: 1-layout.xml.': 'Only the .xml name in vault/saida/, e.g.: 1-layout.xml.', 'Só o nome do JSON em vault/entrada/, ex.: exemplo-nfe-001.json. Sem caminho, sem ..': 'Only the JSON file name in vault/entrada/, e.g.: exemplo-nfe-001.json. No path, no ..', 'Só o nome do JSON em vault/entrada/, ex.: exemplo-nfe-layout-001.json.': 'Only the JSON file name in vault/entrada/, e.g.: exemplo-nfe-layout-001.json.', 'Só o nome do JSON em vault/entrada/, ex.: exemplo-nfse-001.json.': 'Only the JSON file name in vault/entrada/, e.g.: exemplo-nfse-001.json.', 'Só o nome do JSON em vault/entrada/.': 'Only the JSON file name in vault/entrada/.', 'Só o nome, ex.: empresa-padrao.json. Sem caminho, sem ..': 'Only the name, e.g.: empresa-padrao.json. No path, no ..', 'Só o nome, ex.: minha-empresa.json.': 'Only the name, e.g.: minha-empresa.json.', 'UF do emitente (ex.: SP) ou autorizador (ex.: SVRS, SVAN, SVC-AN, SVC-RS, AN).': "Issuer's UF (e.g.: SP) or authorizer (e.g.: SVRS, SVAN, SVC-AN, SVC-RS, AN).", 'UF, ex.: SP': 'UF, e.g.: SP', 'Um dos 7 servicos: NFeAutorizacao, NFeRetAutorizacao, NFeConsultaProtocolo, NFeInutilizacao, NFeStatusServico, NFeConsultaCadastro, NFeRecepcaoEvento (ou NfeDistribuicaoDFe/NfeConsultaDest/NfeDownloadNF/RecepcaoEPEC para AN).': 'One of the 7 services: NFeAutorizacao, NFeRetAutorizacao, NFeConsultaProtocolo, NFeInutilizacao, NFeStatusServico, NFeConsultaCadastro, NFeRecepcaoEvento (or NfeDistribuicaoDFe/NfeConsultaDest/NfeDownloadNF/RecepcaoEPEC for AN).', 'Valida tags obrigatórias NF-e 4.00 (PL 010h) de um XML em vault/saida/ via script local. Só o nome do arquivo — o MCP não recebe o XML.': 'Validates mandatory NF-e 4.00 tags (PL 010h) of an XML in vault/saida/ via local script. Only the file name — the MCP does not receive the XML.', 'Valida um XML fiscal em vault/saida/ ou vault/entrada/ contra o XSD oficial do PL_010h v1.03 (lxml, script local validate_xsd.py). Diz a origem do XSD (oficial_zip_PL_010h ou espelho) e lista erros reais com linha e mensagem. Sem XSD, faz validacao estrutural apenas e diz isso. O MCP nao recebe o XML — só o nome do arquivo. Somente leitura.': 'Validates a fiscal XML in vault/saida/ or vault/entrada/ against the official PL_010h v1.03 XSD (lxml, local script validate_xsd.py). States the XSD origin (official_zip_PL_010h or mirror) and lists real errors with line and message. Without an XSD, does structural validation only and says so. The MCP does not receive the XML — only the file name. Read-only.', 'Versao MCP do check: roda scripts/local/monitorar.py (P1, hash SHA-256\n    das fontes oficiais, snapshots.json + changes.json) e devolve o check.\n    live=false le apenas o ultimo check gravado. Interface mantida:\n    {data, nivel, pl_local, pl_visto, paginas, sinais, recomendacao}.': 'MCP version of the check: runs scripts/local/monitorar.py (P1, SHA-256 hash\n    of the official sources, snapshots.json + changes.json) and returns the check.\n    live=false reads only the last recorded check. Interface kept:\n    {data, nivel, pl_local, pl_visto, paginas, sinais, recomendacao}.', 'XML assinado sem nome de arquivo.': 'Signed XML without a file name.', 'XML nao assinado (DRAFT); assine com sped-nfe/NFeWizard antes de transmitir.': 'XML not signed (DRAFT); sign with sped-nfe/NFeWizard before transmitting.', 'arquivo invalido: use só o nome .xml em vault/saida/ ou vault/entrada/, ex.: 1-layout.xml': 'invalid arquivo: use only the .xml name in vault/saida/ or vault/entrada/, e.g.: 1-layout.xml', 'arquivo invalido: use só o nome .xml em vault/saida/, ex.: 1-layout.xml': 'invalid arquivo: use only the .xml name in vault/saida/, e.g.: 1-layout.xml', 'arquivo_entrada invalido: use só o nome em vault/entrada/, ex.: exemplo-nfe-001.json': 'invalid arquivo_entrada: use only the name in vault/entrada/, e.g.: exemplo-nfe-001.json', 'chave invalida: use 44 digitos': 'invalid chave: use 44 digits', 'chave invalida: use 44 digitos (NF-e) ou 50 (NFS-e), só dígitos.': 'invalid chave: use 44 digits (NF-e) or 50 (NFS-e), digits only.', 'correcao (xCorrecao 15-1000) e obrigatoria para CC-e': 'correcao (xCorrecao 15-1000) is mandatory for CC-e', 'justificativa (xJust 15-255) e obrigatoria para cancelamento': 'justificativa (xJust 15-255) is mandatory for cancellation', 'layout invalido: use só o nome em vault/layouts/, ex.: empresa-padrao.json': 'invalid layout: use only the name in vault/layouts/, e.g.: empresa-padrao.json', 'layout_json deve ser um objeto JSON de layout': 'layout_json must be a layout JSON object', 'nNFFin (inutilizar).': 'nNFFin (void).', 'nNFIni (inutilizar).': 'nNFIni (void).', 'nProt e obrigatorio para cancelamento': 'nProt is mandatory for cancellation', 'nSeqEvento (cancelar/cce), padrao 1.': 'nSeqEvento (cancel/cce), default 1.', 'nSeqEvento, padrao 1.': 'nSeqEvento, default 1.', 'periodo invalido: use YYYY-MM': 'invalid periodo: use YYYY-MM', 'producao bloqueada neste adaptador: o adaptador de homologacao só emite com tpAmb=2': 'production blocked in this adapter: the homologation adapter only issues with tpAmb=2', 'script local devolveu saida nao-JSON; nada foi exposto': 'local script returned non-JSON output; nothing was exposed', 'script local excedeu o timeout': 'local script exceeded the timeout', 'tipo invalido (cancelar|cce|inutilizar) ou linguagem invalida (php|ts)': 'invalid tipo (cancelar|cce|inutilizar) or invalid linguagem (php|ts)', 'tipo invalido: use auto|nfe|enviNFe|evento|inutilizacao|consulta|status': 'invalid tipo: use auto|nfe|enviNFe|evento|inutilizacao|consulta|status', 'tipo invalido: use cancelar|cce|inutilizar': 'invalid tipo: use cancelar|cce|inutilizar', 'true = roda o monitor agora; false = usa apenas o ultimo check gravado em data/last_check.json.': 'true = run the monitor now; false = use only the last check recorded in data/last_check.json.', 'xCorrecao 15-1000 caracteres (cce).': 'xCorrecao 15-1000 characters (cce).', 'xCorrecao 15-1000 caracteres.': 'xCorrecao 15-1000 characters.', 'xJust 15-255 caracteres (cancelar/inutilizar).': 'xJust 15-255 characters (cancel/void).', 'xJust 15-255 caracteres.': 'xJust 15-255 characters.'}
+
+
+def tr(s):
+    """Return the user-facing string in the selected language."""
+    return _TR.get(s, s) if _LANG == "en" else s
+
+
+tr("""Servidor MCP (Model Context Protocol) — NF-e / NFC-e / NFS-e Nacional.
 
 FRONTEIRA DE SEGREDOS (v1.4.0): a IA / o MCP NUNCA lê, recebe, registra
 em log nem devolve .pfx/.p12, senha, token CSC, CNPJ/CPF/IE completos
@@ -37,15 +54,28 @@ Ferramentas (tools/list):
 
 Exemplo rapido (stdio):
     echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python3 mcp/server.py
-"""
+""")
 
 import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_FILE = ROOT / "data" / "endpoints.json"
-OTHER_DFE_FILE = ROOT / "data" / "other_dfe.json"
+
+
+def _data_path(name):
+    """Localized static catalog: data/en/<name> when FISCAL_LANG=en, else data/<name>.
+    Live monitoring output (last_check.json, changes.json) is NOT localized:
+    it is recorded in Portuguese as generated (see docs/UPDATES.md)."""
+    if _LANG == "en":
+        en = ROOT / "data" / "en" / name
+        if en.exists():
+            return en
+    return ROOT / "data" / name
+
+
+DATA_FILE = _data_path("endpoints.json")
+OTHER_DFE_FILE = _data_path("other_dfe.json")
 
 SERVER_VERSION = "1.4.0"
 
@@ -72,14 +102,14 @@ DEFAULT_PROTOCOL_VERSION = "2025-11-25"
 TOOLS = [
     {
         "name": "list_endpoints",
-        "description": "Lista os servicos NF-e/NFC-e 4.00 e os endpoints REST da NFS-e Nacional. Somente informacao; nao transmite nota.",
+        "description": tr("Lista os servicos NF-e/NFC-e 4.00 e os endpoints REST da NFS-e Nacional. Somente informacao; nao transmite nota."),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "modelo": {"type": "string", "enum": ["55", "65"],
-                           "description": "55 = NF-e, 65 = NFC-e. Omita para listar ambos."},
+                           "description": tr("55 = NF-e, 65 = NFC-e. Omita para listar ambos.")},
                 "ambiente": {"type": "string", "enum": ["producao", "homologacao"],
-                             "description": "Filtra por ambiente. Omita para listar ambos."},
+                             "description": tr("Filtra por ambiente. Omita para listar ambos.")},
             },
         },
         "annotations": {"readOnlyHint": True, "destructiveHint": False,
@@ -88,14 +118,14 @@ TOOLS = [
     },
     {
         "name": "resolve_endpoint",
-        "description": "Resolve a URL (WSDL) de um servico NF-e/NFC-e por UF, ambiente, servico e modelo. Retorna null quando o autorizador nao oferece o servico (ex.: ConsultaCadastro em AM/MG/SVAN).",
+        "description": tr("Resolve a URL (WSDL) de um servico NF-e/NFC-e por UF, ambiente, servico e modelo. Retorna null quando o autorizador nao oferece o servico (ex.: ConsultaCadastro em AM/MG/SVAN)."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "uf": {"type": "string", "description": "UF do emitente (ex.: SP) ou autorizador (ex.: SVRS, SVAN, SVC-AN, SVC-RS, AN)."},
+                "uf": {"type": "string", "description": tr("UF do emitente (ex.: SP) ou autorizador (ex.: SVRS, SVAN, SVC-AN, SVC-RS, AN).")},
                 "ambiente": {"type": "string", "enum": ["producao", "homologacao"]},
                 "servico": {"type": "string",
-                            "description": "Um dos 7 servicos: NFeAutorizacao, NFeRetAutorizacao, NFeConsultaProtocolo, NFeInutilizacao, NFeStatusServico, NFeConsultaCadastro, NFeRecepcaoEvento (ou NfeDistribuicaoDFe/NfeConsultaDest/NfeDownloadNF/RecepcaoEPEC para AN)."},
+                            "description": tr("Um dos 7 servicos: NFeAutorizacao, NFeRetAutorizacao, NFeConsultaProtocolo, NFeInutilizacao, NFeStatusServico, NFeConsultaCadastro, NFeRecepcaoEvento (ou NfeDistribuicaoDFe/NfeConsultaDest/NfeDownloadNF/RecepcaoEPEC para AN).")},
                 "modelo": {"type": "string", "enum": ["55", "65"], "default": "55"},
             },
             "required": ["uf", "ambiente", "servico"],
@@ -106,7 +136,7 @@ TOOLS = [
     },
     {
         "name": "nfe_servicos",
-        "description": "Lista os 7 servicos NF-e 4.00, os eventos (CC-e 110110, cancelamento 110111, manifestacao 210200/210210/210220/210240, EPEC 110140) e as excecoes de contagem por autorizador (SVAN/SVC-AN 6, SVC-RS 5, AN 2 no portal).",
+        "description": tr("Lista os 7 servicos NF-e 4.00, os eventos (CC-e 110110, cancelamento 110111, manifestacao 210200/210210/210220/210240, EPEC 110140) e as excecoes de contagem por autorizador (SVAN/SVC-AN 6, SVC-RS 5, AN 2 no portal)."),
         "inputSchema": {"type": "object", "properties": {}},
         "annotations": {"readOnlyHint": True, "destructiveHint": False,
                         "idempotentHint": True, "openWorldHint": True},
@@ -114,12 +144,12 @@ TOOLS = [
     },
     {
         "name": "nfse_endpoints",
-        "description": "Lista os endpoints REST da NFS-e Nacional (SEFIN Nacional + ADN): POST /nfse, GET /nfse/{chave}, GET/HEAD /dps/{id}, eventos, parametros municipais e distribuicao por NSU, com bases de producao e producao restrita.",
+        "description": tr("Lista os endpoints REST da NFS-e Nacional (SEFIN Nacional + ADN): POST /nfse, GET /nfse/{chave}, GET/HEAD /dps/{id}, eventos, parametros municipais e distribuicao por NSU, com bases de producao e producao restrita."),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "base": {"type": "string", "enum": ["sefin", "adn_contribuintes", "sefin/adn"],
-                         "description": "Filtra por base. Omita para listar todas."},
+                         "description": tr("Filtra por base. Omita para listar todas.")},
             },
         },
         "annotations": {"readOnlyHint": True, "destructiveHint": False,
@@ -128,12 +158,12 @@ TOOLS = [
     },
     {
         "name": "check_updates",
-        "description": "Monitoramento por hash (P1): roda scripts/local/monitorar.py — baixa 29 fontes oficiais (portal NF-e, SVRS NF-e/CT-e/MDF-e/BP-e/NFCom/NF3e/NFAg/NFGas, SEFIN/ADN, gov.br NFS-e, cronograma RTC), calcula SHA-256 do conteudo, compara com data/snapshots.json e registra mudancas em data/changes.json. Retorna OK/WARNING/UNKNOWN com a ultima mudanca detectada; live=false le apenas o ultimo check gravado. Somente leitura; nao transmite nota.",
+        "description": tr("Monitoramento por hash (P1): roda scripts/local/monitorar.py — baixa 29 fontes oficiais (portal NF-e, SVRS NF-e/CT-e/MDF-e/BP-e/NFCom/NF3e/NFAg/NFGas, SEFIN/ADN, gov.br NFS-e, cronograma RTC), calcula SHA-256 do conteudo, compara com data/snapshots.json e registra mudancas em data/changes.json. Retorna OK/WARNING/UNKNOWN com a ultima mudanca detectada; live=false le apenas o ultimo check gravado. Somente leitura; nao transmite nota."),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "live": {"type": "boolean", "default": True,
-                         "description": "true = roda o monitor agora; false = usa apenas o ultimo check gravado em data/last_check.json."}
+                         "description": tr("true = roda o monitor agora; false = usa apenas o ultimo check gravado em data/last_check.json.")}
             },
         },
         "annotations": {"readOnlyHint": True, "destructiveHint": False,
@@ -142,7 +172,7 @@ TOOLS = [
     },
     {
         "name": "emitir_checklist",
-        "description": "Checklist de pre-emissao: homologacao primeiro, certificado A1, schemas PL_010h v1.03, alertas (SVC-AN descontinuada, DANFSe suspenso, NT 2023.002). Nao emite nada.",
+        "description": tr("Checklist de pre-emissao: homologacao primeiro, certificado A1, schemas PL_010h v1.03, alertas (SVC-AN descontinuada, DANFSe suspenso, NT 2023.002). Nao emite nada."),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -156,14 +186,14 @@ TOOLS = [
     },
     {
         "name": "list_other_dfe",
-        "description": "Lista outros Documentos Fiscais Eletronicos (CT-e 57, CT-e OS 67, GTV-e 64, MDF-e 58, BP-e 63, NF3e 66, NFCom 62, DC-e, NFAg 75, NFGas 76, NF-e ABI 77, NFS-e Via, DeRE): portal oficial, base de autorizacao SVRS/SEFAZ e status de verificacao. Somente informacao; nao emite documento nenhum. Documentos sem endpoint publico verificado sao marcados como NAO VERIFICADO.",
+        "description": tr("Lista outros Documentos Fiscais Eletronicos (CT-e 57, CT-e OS 67, GTV-e 64, MDF-e 58, BP-e 63, NF3e 66, NFCom 62, DC-e, NFAg 75, NFGas 76, NF-e ABI 77, NFS-e Via, DeRE): portal oficial, base de autorizacao SVRS/SEFAZ e status de verificacao. Somente informacao; nao emite documento nenhum. Documentos sem endpoint publico verificado sao marcados como NAO VERIFICADO."),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "documento": {"type": "string",
-                              "description": "Sigla do documento (ex.: CTe, MDFe, BPe, NF3e, NFCom, GTVe, DCe, NFAg, NFGas, NFABI). Omita para listar todos."},
+                              "description": tr("Sigla do documento (ex.: CTe, MDFe, BPe, NF3e, NFCom, GTVe, DCe, NFAg, NFGas, NFABI). Omita para listar todos.")},
                 "status": {"type": "string", "enum": ["completo", "parcial", "nao_verificado"],
-                           "description": "Filtra por status de verificacao."},
+                           "description": tr("Filtra por status de verificacao.")},
             },
         },
         "annotations": {"readOnlyHint": True, "destructiveHint": False,
@@ -172,14 +202,14 @@ TOOLS = [
     },
     {
         "name": "emitir_nfe_local",
-        "description": "Emite NF-e/NFC-e via script LOCAL (scripts/local/send_nfe.py), que lê o vault na máquina do usuário. O MCP NÃO recebe senha, certificado ou token — só uf/ambiente/modelo/nome do arquivo em vault/entrada/. Sem vault completo, retorna erro honesto 'vault incompleto'.",
+        "description": tr("Emite NF-e/NFC-e via script LOCAL (scripts/local/send_nfe.py), que lê o vault na máquina do usuário. O MCP NÃO recebe senha, certificado ou token — só uf/ambiente/modelo/nome do arquivo em vault/entrada/. Sem vault completo, retorna erro honesto 'vault incompleto'."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "uf": {"type": "string", "description": "UF, ex.: SP"},
+                "uf": {"type": "string", "description": tr("UF, ex.: SP")},
                 "ambiente": {"type": "string", "enum": ["producao", "homologacao"]},
                 "modelo": {"type": "string", "enum": ["55", "65"], "default": "55"},
-                "arquivo_entrada": {"type": "string", "description": "Só o nome do JSON em vault/entrada/, ex.: exemplo-nfe-001.json. Sem caminho, sem .."},
+                "arquivo_entrada": {"type": "string", "description": tr("Só o nome do JSON em vault/entrada/, ex.: exemplo-nfe-001.json. Sem caminho, sem ..")},
             },
             "required": ["uf", "ambiente", "arquivo_entrada"],
         },
@@ -189,13 +219,13 @@ TOOLS = [
     },
     {
         "name": "emitir_nfse_local",
-        "description": "Emite NFS-e Nacional via script LOCAL (scripts/local/send_nfse.py), que lê o vault na máquina do usuário. O MCP NÃO recebe senha, certificado ou token. Sem vault completo, retorna 'vault incompleto'.",
+        "description": tr("Emite NFS-e Nacional via script LOCAL (scripts/local/send_nfse.py), que lê o vault na máquina do usuário. O MCP NÃO recebe senha, certificado ou token. Sem vault completo, retorna 'vault incompleto'."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "uf": {"type": "string", "description": "UF, ex.: SP"},
+                "uf": {"type": "string", "description": tr("UF, ex.: SP")},
                 "ambiente": {"type": "string", "enum": ["producao", "homologacao"]},
-                "arquivo_entrada": {"type": "string", "description": "Só o nome do JSON em vault/entrada/, ex.: exemplo-nfse-001.json."},
+                "arquivo_entrada": {"type": "string", "description": tr("Só o nome do JSON em vault/entrada/, ex.: exemplo-nfse-001.json.")},
             },
             "required": ["uf", "ambiente", "arquivo_entrada"],
         },
@@ -205,11 +235,11 @@ TOOLS = [
     },
     {
         "name": "consultar_nota_local",
-        "description": "Consulta nota local via script LOCAL (gestor/auditoria). Só aceita chave de 44 dígitos (NF-e) ou 50 (NFS-e). Não recebe senha nem certificado.",
+        "description": tr("Consulta nota local via script LOCAL (gestor/auditoria). Só aceita chave de 44 dígitos (NF-e) ou 50 (NFS-e). Não recebe senha nem certificado."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "chave": {"type": "string", "description": "Chave de acesso: 44 dígitos NF-e ou 50 NFS-e, só dígitos."},
+                "chave": {"type": "string", "description": tr("Chave de acesso: 44 dígitos NF-e ou 50 NFS-e, só dígitos.")},
             },
             "required": ["chave"],
         },
@@ -219,11 +249,11 @@ TOOLS = [
     },
     {
         "name": "gestor_resumo",
-        "description": "Resumo de notas locais (scripts/local/gestor.py): só número, data, chave mascarada, valor e status. Nunca expõe CNPJ/tomador/XML/senha.",
+        "description": tr("Resumo de notas locais (scripts/local/gestor.py): só número, data, chave mascarada, valor e status. Nunca expõe CNPJ/tomador/XML/senha."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "periodo": {"type": "string", "description": "Opcional, YYYY-MM, ex.: 2026-12."},
+                "periodo": {"type": "string", "description": tr("Opcional, YYYY-MM, ex.: 2026-12.")},
             },
         },
         "annotations": {"readOnlyHint": True, "destructiveHint": False,
@@ -232,11 +262,11 @@ TOOLS = [
     },
     {
         "name": "auditar_local",
-        "description": "Auditoria local (scripts/local/auditar.py): assinatura, protocolo, PL 010h, IBS/CBS janeiro/2027. Gera relatório redigido em vault/saida/. Sem segredos.",
+        "description": tr("Auditoria local (scripts/local/auditar.py): assinatura, protocolo, PL 010h, IBS/CBS janeiro/2027. Gera relatório redigido em vault/saida/. Sem segredos."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "periodo": {"type": "string", "description": "Opcional, YYYY-MM."},
+                "periodo": {"type": "string", "description": tr("Opcional, YYYY-MM.")},
             },
         },
         "annotations": {"readOnlyHint": True, "destructiveHint": False,
@@ -245,7 +275,7 @@ TOOLS = [
     },
     {
         "name": "editor_listar_layouts",
-        "description": "Lista os layouts da empresa em vault/layouts/ (só nome, empresa e nº de campos personalizados). Via script local; o MCP não lê a vault.",
+        "description": tr("Lista os layouts da empresa em vault/layouts/ (só nome, empresa e nº de campos personalizados). Via script local; o MCP não lê a vault."),
         "inputSchema": {"type": "object", "properties": {}},
         "annotations": {"readOnlyHint": True, "destructiveHint": False,
                         "idempotentHint": True, "openWorldHint": False},
@@ -253,11 +283,11 @@ TOOLS = [
     },
     {
         "name": "editor_carregar_layout",
-        "description": "Carrega um layout da empresa (vault/layouts/<nome>.json) via script local, já validado (sem segredos). Só o nome do layout.",
+        "description": tr("Carrega um layout da empresa (vault/layouts/<nome>.json) via script local, já validado (sem segredos). Só o nome do layout."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "layout": {"type": "string", "description": "Só o nome, ex.: empresa-padrao.json. Sem caminho, sem .."},
+                "layout": {"type": "string", "description": tr("Só o nome, ex.: empresa-padrao.json. Sem caminho, sem ..")},
             },
             "required": ["layout"],
         },
@@ -267,12 +297,12 @@ TOOLS = [
     },
     {
         "name": "editor_salvar_layout",
-        "description": "Salva um layout da empresa em vault/layouts/ via script local. O JSON do layout NÃO pode conter senha, token CSC, .pfx, chave privada, nem CNPJ/CPF real (só placeholder 999... — o CNPJ real vai no editor local, fora do chat).",
+        "description": tr("Salva um layout da empresa em vault/layouts/ via script local. O JSON do layout NÃO pode conter senha, token CSC, .pfx, chave privada, nem CNPJ/CPF real (só placeholder 999... — o CNPJ real vai no editor local, fora do chat)."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "layout": {"type": "string", "description": "Só o nome, ex.: minha-empresa.json."},
-                "layout_json": {"type": "object", "description": "Objeto do layout (empresa, campos_personalizados, observacao_padrao, regime_tributario, ibs_cbs). Sem segredos."},
+                "layout": {"type": "string", "description": tr("Só o nome, ex.: minha-empresa.json.")},
+                "layout_json": {"type": "object", "description": tr("Objeto do layout (empresa, campos_personalizados, observacao_padrao, regime_tributario, ibs_cbs). Sem segredos.")},
             },
             "required": ["layout", "layout_json"],
         },
@@ -282,12 +312,12 @@ TOOLS = [
     },
     {
         "name": "editor_gerar_xml",
-        "description": "Gera o XML NF-e (DRAFT) com o layout da empresa via script local (layout_formulator.py). Só layout + arquivo de entrada em vault/entrada/. Não assina nem transmite.",
+        "description": tr("Gera o XML NF-e (DRAFT) com o layout da empresa via script local (layout_formulator.py). Só layout + arquivo de entrada em vault/entrada/. Não assina nem transmite."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "layout": {"type": "string", "description": "Nome do layout, ex.: empresa-padrao.json."},
-                "arquivo_entrada": {"type": "string", "description": "Só o nome do JSON em vault/entrada/, ex.: exemplo-nfe-layout-001.json."},
+                "layout": {"type": "string", "description": tr("Nome do layout, ex.: empresa-padrao.json.")},
+                "arquivo_entrada": {"type": "string", "description": tr("Só o nome do JSON em vault/entrada/, ex.: exemplo-nfe-layout-001.json.")},
             },
             "required": ["layout", "arquivo_entrada"],
         },
@@ -297,11 +327,11 @@ TOOLS = [
     },
     {
         "name": "editor_validar_xml",
-        "description": "Valida tags obrigatórias NF-e 4.00 (PL 010h) de um XML em vault/saida/ via script local. Só o nome do arquivo — o MCP não recebe o XML.",
+        "description": tr("Valida tags obrigatórias NF-e 4.00 (PL 010h) de um XML em vault/saida/ via script local. Só o nome do arquivo — o MCP não recebe o XML."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "arquivo": {"type": "string", "description": "Só o nome .xml em vault/saida/, ex.: 1-layout.xml."},
+                "arquivo": {"type": "string", "description": tr("Só o nome .xml em vault/saida/, ex.: 1-layout.xml.")},
             },
             "required": ["arquivo"],
         },
@@ -311,7 +341,7 @@ TOOLS = [
     },
     {
         "name": "adaptador_homologacao_status",
-        "description": "Prontidão do adaptador de homologação (scripts/local/adapter_homologacao.py): vault, endpoint de homologação, xmlsec1, layouts. Só leitura; produção é bloqueada neste adaptador.",
+        "description": tr("Prontidão do adaptador de homologação (scripts/local/adapter_homologacao.py): vault, endpoint de homologação, xmlsec1, layouts. Só leitura; produção é bloqueada neste adaptador."),
         "inputSchema": {"type": "object", "properties": {}},
         "annotations": {"readOnlyHint": True, "destructiveHint": False,
                         "idempotentHint": True, "openWorldHint": True},
@@ -319,13 +349,13 @@ TOOLS = [
     },
     {
         "name": "adaptador_homologacao_emitir",
-        "description": "Emite NF-e SOMENTE em homologação (tpAmb=2) via adaptador local: gera o XML com o layout da empresa, assina e transmite. Produção é RECUSADA. Sem vault completo, retorna 'vault incompleto'. Só uf, arquivo de entrada e layout.",
+        "description": tr("Emite NF-e SOMENTE em homologação (tpAmb=2) via adaptador local: gera o XML com o layout da empresa, assina e transmite. Produção é RECUSADA. Sem vault completo, retorna 'vault incompleto'. Só uf, arquivo de entrada e layout."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "uf": {"type": "string", "description": "UF, ex.: SP"},
-                "arquivo_entrada": {"type": "string", "description": "Só o nome do JSON em vault/entrada/."},
-                "layout": {"type": "string", "description": "Nome do layout, ex.: empresa-padrao.json. Padrão: empresa-padrao.json."},
+                "uf": {"type": "string", "description": tr("UF, ex.: SP")},
+                "arquivo_entrada": {"type": "string", "description": tr("Só o nome do JSON em vault/entrada/.")},
+                "layout": {"type": "string", "description": tr("Nome do layout, ex.: empresa-padrao.json. Padrão: empresa-padrao.json.")},
             },
             "required": ["uf", "arquivo_entrada"],
         },
@@ -335,11 +365,11 @@ TOOLS = [
     },
     {
         "name": "validar_xml_xsd",
-        "description": "Valida um XML fiscal em vault/saida/ ou vault/entrada/ contra o XSD oficial do PL_010h v1.03 (lxml, script local validate_xsd.py). Diz a origem do XSD (oficial_zip_PL_010h ou espelho) e lista erros reais com linha e mensagem. Sem XSD, faz validacao estrutural apenas e diz isso. O MCP nao recebe o XML — só o nome do arquivo. Somente leitura.",
+        "description": tr("Valida um XML fiscal em vault/saida/ ou vault/entrada/ contra o XSD oficial do PL_010h v1.03 (lxml, script local validate_xsd.py). Diz a origem do XSD (oficial_zip_PL_010h ou espelho) e lista erros reais com linha e mensagem. Sem XSD, faz validacao estrutural apenas e diz isso. O MCP nao recebe o XML — só o nome do arquivo. Somente leitura."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "arquivo": {"type": "string", "description": "Só o nome .xml em vault/saida/ ou vault/entrada/, ex.: 1-layout.xml. Sem caminho, sem .."},
+                "arquivo": {"type": "string", "description": tr("Só o nome .xml em vault/saida/ ou vault/entrada/, ex.: 1-layout.xml. Sem caminho, sem ..")},
                 "tipo": {"type": "string", "enum": ["auto", "nfe", "enviNFe", "evento", "inutilizacao", "consulta", "status"], "default": "auto"},
             },
             "required": ["arquivo"],
@@ -350,20 +380,20 @@ TOOLS = [
     },
     {
         "name": "evento_gerar_xml",
-        "description": "Gera o XML de um evento NF-e (cancelar 110111, CC-e 110110 ou inutilizar) e valida contra o XSD oficial do PL_010h — SÓ gera e valida, NAO transmite (papel implementador). Sem vault completo, retorna 'vault incompleto'. Sem xmlsec1, o XML sai DRAFT (sem Signature) e nao transmite. Só identificadores nao-sensiveis.",
+        "description": tr("Gera o XML de um evento NF-e (cancelar 110111, CC-e 110110 ou inutilizar) e valida contra o XSD oficial do PL_010h — SÓ gera e valida, NAO transmite (papel implementador). Sem vault completo, retorna 'vault incompleto'. Sem xmlsec1, o XML sai DRAFT (sem Signature) e nao transmite. Só identificadores nao-sensiveis."),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "tipo": {"type": "string", "enum": ["cancelar", "cce", "inutilizar"]},
-                "chave": {"type": "string", "description": "Chave NF-e, 44 digitos (cancelar/cce)."},
-                "nProt": {"type": "string", "description": "Protocolo de autorizacao (cancelar)."},
-                "justificativa": {"type": "string", "description": "xJust 15-255 caracteres (cancelar/inutilizar)."},
-                "correcao": {"type": "string", "description": "xCorrecao 15-1000 caracteres (cce)."},
-                "n_seq": {"type": "integer", "description": "nSeqEvento (cancelar/cce), padrao 1."},
-                "serie": {"type": "string", "description": "Serie (inutilizar)."},
-                "n_ini": {"type": "string", "description": "nNFIni (inutilizar)."},
-                "n_fim": {"type": "string", "description": "nNFFin (inutilizar)."},
-                "ano": {"type": "string", "description": "Ano da numeracao (inutilizar), ex.: 2026."},
+                "chave": {"type": "string", "description": tr("Chave NF-e, 44 digitos (cancelar/cce).")},
+                "nProt": {"type": "string", "description": tr("Protocolo de autorizacao (cancelar).")},
+                "justificativa": {"type": "string", "description": tr("xJust 15-255 caracteres (cancelar/inutilizar).")},
+                "correcao": {"type": "string", "description": tr("xCorrecao 15-1000 caracteres (cce).")},
+                "n_seq": {"type": "integer", "description": tr("nSeqEvento (cancelar/cce), padrao 1.")},
+                "serie": {"type": "string", "description": tr("Serie (inutilizar).")},
+                "n_ini": {"type": "string", "description": tr("nNFIni (inutilizar).")},
+                "n_fim": {"type": "string", "description": tr("nNFFin (inutilizar).")},
+                "ano": {"type": "string", "description": tr("Ano da numeracao (inutilizar), ex.: 2026.")},
             },
             "required": ["tipo"],
         },
@@ -373,14 +403,14 @@ TOOLS = [
     },
     {
         "name": "evento_cancelar_nfe",
-        "description": "Cancela NF-e (tpEvento 110111) via NFeRecepcaoEvento: gera, valida contra o XSD oficial, assina e transmite em HOMOLOGACAO por padrao. xJust 15-255, nProt obrigatorio, prazo 24h apos a autorizacao. Producao via MCP e BLOQUEADA (exige --producao-confirmada no terminal local). Sem vault completo ou sem xmlsec1, retorna erro honesto e NAO transmite.",
+        "description": tr("Cancela NF-e (tpEvento 110111) via NFeRecepcaoEvento: gera, valida contra o XSD oficial, assina e transmite em HOMOLOGACAO por padrao. xJust 15-255, nProt obrigatorio, prazo 24h apos a autorizacao. Producao via MCP e BLOQUEADA (exige --producao-confirmada no terminal local). Sem vault completo ou sem xmlsec1, retorna erro honesto e NAO transmite."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "chave": {"type": "string", "description": "Chave NF-e, 44 digitos."},
-                "nProt": {"type": "string", "description": "Protocolo de autorizacao."},
-                "justificativa": {"type": "string", "description": "xJust 15-255 caracteres."},
-                "n_seq": {"type": "integer", "description": "nSeqEvento, padrao 1."},
+                "chave": {"type": "string", "description": tr("Chave NF-e, 44 digitos.")},
+                "nProt": {"type": "string", "description": tr("Protocolo de autorizacao.")},
+                "justificativa": {"type": "string", "description": tr("xJust 15-255 caracteres.")},
+                "n_seq": {"type": "integer", "description": tr("nSeqEvento, padrao 1.")},
             },
             "required": ["chave", "nProt", "justificativa"],
         },
@@ -390,13 +420,13 @@ TOOLS = [
     },
     {
         "name": "evento_cce_nfe",
-        "description": "Carta de Correcao Eletronica (tpEvento 110110) via NFeRecepcaoEvento: gera, valida contra o XSD oficial, assina e transmite em HOMOLOGACAO por padrao. xCorrecao 15-1000 caracteres, max. 20 CC-e por NF-e; NAO corrige base de calculo, aliquota, quantidade, valor ou destinatario. Producao via MCP e BLOQUEADA.",
+        "description": tr("Carta de Correcao Eletronica (tpEvento 110110) via NFeRecepcaoEvento: gera, valida contra o XSD oficial, assina e transmite em HOMOLOGACAO por padrao. xCorrecao 15-1000 caracteres, max. 20 CC-e por NF-e; NAO corrige base de calculo, aliquota, quantidade, valor ou destinatario. Producao via MCP e BLOQUEADA."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "chave": {"type": "string", "description": "Chave NF-e, 44 digitos."},
-                "correcao": {"type": "string", "description": "xCorrecao 15-1000 caracteres."},
-                "n_seq": {"type": "integer", "description": "nSeqEvento, padrao 1."},
+                "chave": {"type": "string", "description": tr("Chave NF-e, 44 digitos.")},
+                "correcao": {"type": "string", "description": tr("xCorrecao 15-1000 caracteres.")},
+                "n_seq": {"type": "integer", "description": tr("nSeqEvento, padrao 1.")},
             },
             "required": ["chave", "correcao"],
         },
@@ -406,15 +436,15 @@ TOOLS = [
     },
     {
         "name": "evento_inutilizar_nfe",
-        "description": "Inutiliza numeracao de NF-e/NFC-e via servico proprio NFeInutilizacao (NAO e evento): gera, valida contra inutNFe_v4.00.xsd, assina e transmite em HOMOLOGACAO por padrao. Exige serie, faixa nIni-nFim, ano e xJust 15-255. Producao via MCP e BLOQUEADA.",
+        "description": tr("Inutiliza numeracao de NF-e/NFC-e via servico proprio NFeInutilizacao (NAO e evento): gera, valida contra inutNFe_v4.00.xsd, assina e transmite em HOMOLOGACAO por padrao. Exige serie, faixa nIni-nFim, ano e xJust 15-255. Producao via MCP e BLOQUEADA."),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "serie": {"type": "string", "description": "Serie."},
+                "serie": {"type": "string", "description": tr("Serie.")},
                 "n_ini": {"type": "string", "description": "nNFIni."},
                 "n_fim": {"type": "string", "description": "nNFFin."},
-                "ano": {"type": "string", "description": "Ano da numeracao, ex.: 2026."},
-                "justificativa": {"type": "string", "description": "xJust 15-255 caracteres."},
+                "ano": {"type": "string", "description": tr("Ano da numeracao, ex.: 2026.")},
+                "justificativa": {"type": "string", "description": tr("xJust 15-255 caracteres.")},
             },
             "required": ["serie", "n_ini", "n_fim", "ano", "justificativa"],
         },
@@ -424,7 +454,7 @@ TOOLS = [
     },
     {
         "name": "evento_codigo_exemplo",
-        "description": "Retorna esqueleto de codigo para implementar um evento NF-e (cancelar 110111, CC-e 110110, inutilizar) com sped-nfe (PHP) ou NFeWizard (TypeScript). Somente informacao; nao executa nada.",
+        "description": tr("Retorna esqueleto de codigo para implementar um evento NF-e (cancelar 110111, CC-e 110110, inutilizar) com sped-nfe (PHP) ou NFeWizard (TypeScript). Somente informacao; nao executa nada."),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -444,19 +474,19 @@ RESOURCES = [
     {
         "uri": "fiscal://endpoints.json",
         "name": "endpoints.json",
-        "description": "Consolidado de endpoints NF-e/NFC-e/NFS-e Nacional (data/endpoints.json). Somente leitura.",
+        "description": tr("Consolidado de endpoints NF-e/NFC-e/NFS-e Nacional (data/endpoints.json). Somente leitura."),
         "mimeType": "application/json",
     },
     {
         "uri": "fiscal://other-dfe.json",
         "name": "other-dfe.json",
-        "description": "Outros DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom etc.) com status de verificacao (data/other_dfe.json). Somente leitura.",
+        "description": tr("Outros DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom etc.) com status de verificacao (data/other_dfe.json). Somente leitura."),
         "mimeType": "application/json",
     },
     {
         "uri": "fiscal://doacao",
         "name": "doacao",
-        "description": "Apoie o projeto: projeto gratuito e de código aberto; chave Pix leo@venhapix.com (contribuição opcional). Somente leitura.",
+        "description": tr("Apoie o projeto: projeto gratuito e de código aberto; chave Pix leo@venhapix.com (contribuição opcional). Somente leitura."),
         "mimeType": "text/plain",
     },
 ]
@@ -464,7 +494,7 @@ RESOURCES = [
 PROMPTS = [
     {
         "name": "emitir_checklist",
-        "description": "Checklist de pre-emissao (homologacao primeiro, certificado A1, PL_010h v1.03) para o modelo pedido.",
+        "description": tr("Checklist de pre-emissao (homologacao primeiro, certificado A1, PL_010h v1.03) para o modelo pedido."),
         "arguments": [
             {"name": "modelo", "description": "55 = NF-e, 65 = NFC-e, nfse = NFS-e Nacional", "required": False},
         ],
@@ -497,7 +527,7 @@ LOCAL_SCRIPTS = ROOT / "scripts" / "local"
 
 
 def reject_sensitive_args(args):
-    """Recusa qualquer argumento sensível — sem logar o valor."""
+    tr("""Recusa qualquer argumento sensível — sem logar o valor.""")
     def walk(obj):
         if isinstance(obj, dict):
             for k, v in obj.items():
@@ -525,13 +555,13 @@ def reject_sensitive_args(args):
 
 def validate_entrada_name(name):
     if not name or "/" in name or "\\" in name or ".." in name or not name.endswith(".json"):
-        raise ValueError("arquivo_entrada invalido: use só o nome em vault/entrada/, ex.: exemplo-nfe-001.json")
+        raise ValueError(tr("arquivo_entrada invalido: use só o nome em vault/entrada/, ex.: exemplo-nfe-001.json"))
     return name
 
 
 def run_local_script(script, argv, timeout=120):
-    """Chama script local por subprocesso, sem passar segredo em argv.
-    Devolve o JSON redigido do script (ou erro honesto)."""
+    tr("""Chama script local por subprocesso, sem passar segredo em argv.
+    Devolve o JSON redigido do script (ou erro honesto).""")
     import subprocess
     path = LOCAL_SCRIPTS / script
     if not path.exists():
@@ -546,10 +576,10 @@ def run_local_script(script, argv, timeout=120):
             # Nunca devolver stdout bruto (poderia conter dado sensível
             # se um script futuro vazar) — só status + aviso.
             return {"status": "erro",
-                    "erro": "script local devolveu saida nao-JSON; nada foi exposto",
+                    "erro": tr("script local devolveu saida nao-JSON; nada foi exposto"),
                     "codigo_saida": proc.returncode}
     except subprocess.TimeoutExpired:
-        return {"status": "erro", "erro": "script local excedeu o timeout"}
+        return {"status": "erro", "erro": tr("script local excedeu o timeout")}
     except Exception as exc:
         return {"status": "erro", "erro": f"falha ao chamar script local: {exc}"}
 
@@ -562,12 +592,12 @@ def tool_emitir_nfe_local(_data, args):
         return {"status": "erro", "etapa": "assinatura", "detalhe": sign.get("erro"), "modo": sign.get("modo")}
     if sign.get("modo") != "assinado":
         return {"status": "erro", "etapa": "assinatura",
-                "detalhe": sign.get("aviso") or "XML nao assinado (DRAFT); assine com sped-nfe/NFeWizard antes de transmitir.",
+                "detalhe": sign.get("aviso") or tr("XML nao assinado (DRAFT); assine com sped-nfe/NFeWizard antes de transmitir."),
                 "modo": sign.get("modo"), "arquivo": sign.get("arquivo")}
     # 2) Transmite o XML assinado via script local (mTLS com o vault).
     xml_name = sign.get("arquivo")
     if not xml_name:
-        return {"status": "erro", "etapa": "transmissao", "detalhe": "XML assinado sem nome de arquivo."}
+        return {"status": "erro", "etapa": "transmissao", "detalhe": tr("XML assinado sem nome de arquivo.")}
     return run_local_script("send_nfe.py",
                             ["--xml", xml_name, "--entrada", args["arquivo_entrada"], "--json"])
 
@@ -581,7 +611,7 @@ def tool_emitir_nfse_local(_data, args):
 def tool_consultar_nota_local(_data, args):
     chave = str(args.get("chave", "")).strip()
     if not chave.isdigit() or len(chave) not in (44, 50):
-        raise ValueError("chave invalida: use 44 digitos (NF-e) ou 50 (NFS-e), só dígitos.")
+        raise ValueError(tr("chave invalida: use 44 digitos (NF-e) ou 50 (NFS-e), só dígitos."))
     # Consulta local redigida: gestor lista por chave mascarada.
     res = run_local_script("gestor.py", ["--json"])
     notas = res.get("notas", []) if isinstance(res, dict) else []
@@ -589,14 +619,14 @@ def tool_consultar_nota_local(_data, args):
     found = [n for n in notas if n.get("chave_mascarada") == alvo]
     return {"status": "ok", "chave_mascarada": alvo,
             "encontrada_localmente": bool(found), "notas": found,
-            "aviso": "Consulta na SEFAZ exige certificado local (send/consulta via script local). Aqui só o acervo local."}
+            "aviso": tr("Consulta na SEFAZ exige certificado local (send/consulta via script local). Aqui só o acervo local.")}
 
 
 def tool_gestor_resumo(_data, args):
     argv = ["--json"]
     if args.get("periodo"):
         if not __import__("re").fullmatch(r"\d{4}-\d{2}", str(args["periodo"])):
-            raise ValueError("periodo invalido: use YYYY-MM")
+            raise ValueError(tr("periodo invalido: use YYYY-MM"))
         argv += ["--periodo", str(args["periodo"])]
     return run_local_script("gestor.py", argv)
 
@@ -605,19 +635,19 @@ def tool_auditar_local(_data, args):
     argv = ["--json"]
     if args.get("periodo"):
         if not __import__("re").fullmatch(r"\d{4}-\d{2}", str(args["periodo"])):
-            raise ValueError("periodo invalido: use YYYY-MM")
+            raise ValueError(tr("periodo invalido: use YYYY-MM"))
         argv += ["--periodo", str(args["periodo"])]
     return run_local_script("auditar.py", argv)
 
 
 def validate_layout_name(name):
     if not name or "/" in name or "\\" in name or ".." in name or not name.endswith(".json"):
-        raise ValueError("layout invalido: use só o nome em vault/layouts/, ex.: empresa-padrao.json")
+        raise ValueError(tr("layout invalido: use só o nome em vault/layouts/, ex.: empresa-padrao.json"))
     return name
 
 
 def run_local_script_stdin(script, argv, stdin_text, timeout=120):
-    """Como run_local_script, mas o JSON vai via stdin (nunca em argv/log)."""
+    tr("""Como run_local_script, mas o JSON vai via stdin (nunca em argv/log).""")
     import subprocess
     path = LOCAL_SCRIPTS / script
     if not path.exists():
@@ -631,10 +661,10 @@ def run_local_script_stdin(script, argv, stdin_text, timeout=120):
             return json.loads(out)
         except Exception:
             return {"status": "erro",
-                    "erro": "script local devolveu saida nao-JSON; nada foi exposto",
+                    "erro": tr("script local devolveu saida nao-JSON; nada foi exposto"),
                     "codigo_saida": proc.returncode}
     except subprocess.TimeoutExpired:
-        return {"status": "erro", "erro": "script local excedeu o timeout"}
+        return {"status": "erro", "erro": tr("script local excedeu o timeout")}
     except Exception as exc:
         return {"status": "erro", "erro": f"falha ao chamar script local: {exc}"}
 
@@ -654,7 +684,7 @@ def tool_editor_salvar_layout(_data, args):
     validate_layout_name(args.get("layout", ""))
     layout_json = args.get("layout_json")
     if not isinstance(layout_json, dict):
-        raise ValueError("layout_json deve ser um objeto JSON de layout")
+        raise ValueError(tr("layout_json deve ser um objeto JSON de layout"))
     # CNPJ/CPF real não passa pelo MCP (só placeholder 999...).
     empresa = layout_json.get("empresa", {}) or {}
     for campo in ("cnpj", "cpf"):
@@ -681,7 +711,7 @@ def tool_editor_validar_xml(_data, args):
     arquivo = str(args.get("arquivo", ""))
     if not arquivo or "/" in arquivo or "\\" in arquivo or ".." in arquivo \
             or not arquivo.endswith(".xml"):
-        raise ValueError("arquivo invalido: use só o nome .xml em vault/saida/, ex.: 1-layout.xml")
+        raise ValueError(tr("arquivo invalido: use só o nome .xml em vault/saida/, ex.: 1-layout.xml"))
     return run_local_script("validate_xsd.py",
                             ["--xml", arquivo, "--tipo", "auto", "--json"])
 
@@ -690,36 +720,36 @@ def tool_validar_xml_xsd(_data, args):
     arquivo = str(args.get("arquivo", ""))
     if not arquivo or "/" in arquivo or "\\" in arquivo or ".." in arquivo \
             or not arquivo.endswith(".xml"):
-        raise ValueError("arquivo invalido: use só o nome .xml em vault/saida/ ou vault/entrada/, ex.: 1-layout.xml")
+        raise ValueError(tr("arquivo invalido: use só o nome .xml em vault/saida/ ou vault/entrada/, ex.: 1-layout.xml"))
     tipo = str(args.get("tipo") or "auto")
     if tipo not in ("auto", "nfe", "enviNFe", "evento", "inutilizacao", "consulta", "status"):
-        raise ValueError("tipo invalido: use auto|nfe|enviNFe|evento|inutilizacao|consulta|status")
+        raise ValueError(tr("tipo invalido: use auto|nfe|enviNFe|evento|inutilizacao|consulta|status"))
     return run_local_script("validate_xsd.py",
                             ["--xml", arquivo, "--tipo", tipo, "--json"])
 
 
 def _argv_evento(args, transmitir):
-    """Monta argv de eventos_nfe.py a partir dos args MCP (sem segredos,
-    sem --producao-confirmada: via MCP a producao e bloqueada)."""
+    tr("""Monta argv de eventos_nfe.py a partir dos args MCP (sem segredos,
+    sem --producao-confirmada: via MCP a producao e bloqueada).""")
     tipo = args["tipo"]
     argv = ["--gerar" if not transmitir else "--transmitir", "--tipo", tipo, "--json"]
     if tipo in ("cancelar", "cce"):
         chave = str(args.get("chave", "")).strip()
         if not chave.isdigit() or len(chave) != 44:
-            raise ValueError("chave invalida: use 44 digitos")
+            raise ValueError(tr("chave invalida: use 44 digitos"))
         argv += ["--chave", chave]
         if args.get("n_seq") is not None:
             argv += ["--n-seq", str(int(args["n_seq"]))]
         if tipo == "cancelar":
             if not args.get("nProt"):
-                raise ValueError("nProt e obrigatorio para cancelamento")
+                raise ValueError(tr("nProt e obrigatorio para cancelamento"))
             argv += ["--nprot", str(args["nProt"])]
             if not args.get("justificativa"):
-                raise ValueError("justificativa (xJust 15-255) e obrigatoria para cancelamento")
+                raise ValueError(tr("justificativa (xJust 15-255) e obrigatoria para cancelamento"))
             argv += ["--justificativa", str(args["justificativa"])]
         else:
             if not args.get("correcao"):
-                raise ValueError("correcao (xCorrecao 15-1000) e obrigatoria para CC-e")
+                raise ValueError(tr("correcao (xCorrecao 15-1000) e obrigatoria para CC-e"))
             argv += ["--correcao", str(args["correcao"])]
     else:
         for campo in ("serie", "n_ini", "n_fim", "ano", "justificativa"):
@@ -734,7 +764,7 @@ def _argv_evento(args, transmitir):
 def tool_evento_gerar_xml(_data, args):
     tipo = args.get("tipo")
     if tipo not in ("cancelar", "cce", "inutilizar"):
-        raise ValueError("tipo invalido: use cancelar|cce|inutilizar")
+        raise ValueError(tr("tipo invalido: use cancelar|cce|inutilizar"))
     return run_local_script("eventos_nfe.py", _argv_evento(args, transmitir=False))
 
 
@@ -754,7 +784,7 @@ def tool_evento_inutilizar_nfe(_data, args):
 
 
 EXEMPLOS_EVENTO = {
-    ("cancelar", "php"): """<?php
+    ("cancelar", "php"): tr("""<?php
 // Cancelamento NF-e (tpEvento 110111) — sped-nfe (PHP).
 // xJust 15-255, nProt obrigatorio, prazo 24h apos a autorizacao.
 // Homologacao primeiro (tpAmb=2). Certificado lido LOCALMENTE.
@@ -766,8 +796,8 @@ $nProt = 'PROTOCOLO-DE-AUTORIZACAO';
 $xJust = 'Cancelamento por erro de digitacao no valor';
 $resp = $tools->sefazCancela($chNFe, $nProt, $xJust);
 // $resp: XML de retorno (retEnvEvento). Confira cStat=135 (evento registrado).
-""",
-    ("cancelar", "ts"): """// Cancelamento NF-e (tpEvento 110111) — NFeWizard (TypeScript).
+"""),
+    ("cancelar", "ts"): tr("""// Cancelamento NF-e (tpEvento 110111) — NFeWizard (TypeScript).
 // xJust 15-255, nProt obrigatorio, prazo 24h apos a autorizacao.
 import NFeWizard from 'nfewizard-io';
 const nfeWizard = new NFeWizard();
@@ -779,8 +809,8 @@ const resp = await nfeWizard.NFE_RecepcaoEvento({
   xJust: 'Cancelamento por erro de digitacao no valor',
 });
 // Confira cStat=135 (evento registrado) no retorno.
-""",
-    ("cce", "php"): """<?php
+"""),
+    ("cce", "php"): tr("""<?php
 // Carta de Correcao (tpEvento 110110) — sped-nfe (PHP).
 // xCorrecao 15-1000, max. 20 CC-e por NF-e. NAO corrige base/aliquota/
 // quantidade/valor/destinatario. xCondUso e texto fixo do leiaute.
@@ -791,8 +821,8 @@ $chNFe = 'CHAVE-DE-44-DIGITOS';
 $xCorrecao = 'Correcao do endereco do destinatario, sem alterar valores fiscais.';
 $resp = $tools->sefazCCe($chNFe, $xCorrecao);
 // Confira cStat=135 (evento registrado).
-""",
-    ("cce", "ts"): """// Carta de Correcao (tpEvento 110110) — NFeWizard (TypeScript).
+"""),
+    ("cce", "ts"): tr("""// Carta de Correcao (tpEvento 110110) — NFeWizard (TypeScript).
 // xCorrecao 15-1000, max. 20 CC-e por NF-e. NAO corrige base/aliquota/
 // quantidade/valor/destinatario.
 import NFeWizard from 'nfewizard-io';
@@ -804,8 +834,8 @@ const resp = await nfeWizard.NFE_RecepcaoEvento({
   xCorrecao: 'Correcao do endereco do destinatario, sem alterar valores fiscais.',
 });
 // Confira cStat=135 (evento registrado) no retorno.
-""",
-    ("inutilizar", "php"): """<?php
+"""),
+    ("inutilizar", "php"): tr("""<?php
 // Inutilizacao de numeracao — servico proprio NFeInutilizacao (NAO e evento).
 // nSerie, nIni, nFin, xJust 15-255, ano. Homologacao primeiro (tpAmb=2).
 require 'vendor/autoload.php';
@@ -819,8 +849,8 @@ $resp = $tools->sefazInutiliza(
   2026  // ano
 );
 // Confira cStat=102 (inutilizacao homologada) no retorno.
-""",
-    ("inutilizar", "ts"): """// Inutilizacao de numeracao — servico proprio NFeInutilizacao (NAO e evento).
+"""),
+    ("inutilizar", "ts"): tr("""// Inutilizacao de numeracao — servico proprio NFeInutilizacao (NAO e evento).
 // nSerie, nIni, nFin, xJust 15-255, ano. Homologacao primeiro (ambiente: 2).
 import NFeWizard from 'nfewizard-io';
 const nfeWizard = new NFeWizard();
@@ -830,7 +860,7 @@ await nfeWizard.NFE_LoadEnvironment({ config: { /* certificado local, ambiente: 
 // Parametros: nSerie=1, nNFIni=10, nNFFin=12, ano=2026,
 // xJust='Numeracao nao utilizada em homologacao, sem valor fiscal'.
 // Confira cStat=102 (inutilizacao homologada) no retorno.
-""",
+"""),
 }
 
 
@@ -839,9 +869,9 @@ def tool_evento_codigo_exemplo(_data, args):
     linguagem = args.get("linguagem")
     codigo = EXEMPLOS_EVENTO.get((tipo, linguagem))
     if codigo is None:
-        raise ValueError("tipo invalido (cancelar|cce|inutilizar) ou linguagem invalida (php|ts)")
+        raise ValueError(tr("tipo invalido (cancelar|cce|inutilizar) ou linguagem invalida (php|ts)"))
     return {"tipo": tipo, "linguagem": linguagem, "codigo": codigo,
-            "aviso": "Esqueleto de referencia — complete certificado/config localmente e teste em homologacao (tpAmb=2) antes de qualquer uso em producao."}
+            "aviso": tr("Esqueleto de referencia — complete certificado/config localmente e teste em homologacao (tpAmb=2) antes de qualquer uso em producao.")}
 
 
 def tool_adaptador_homologacao_status(_data, _args):
@@ -850,7 +880,7 @@ def tool_adaptador_homologacao_status(_data, _args):
 
 def tool_adaptador_homologacao_emitir(_data, args):
     if str(args.get("ambiente", "")).lower() == "producao":
-        raise ValueError("producao bloqueada neste adaptador: o adaptador de homologacao só emite com tpAmb=2")
+        raise ValueError(tr("producao bloqueada neste adaptador: o adaptador de homologacao só emite com tpAmb=2"))
     validate_entrada_name(args.get("arquivo_entrada", ""))
     layout = args.get("layout") or "empresa-padrao.json"
     validate_layout_name(layout)
@@ -860,7 +890,7 @@ def tool_adaptador_homologacao_emitir(_data, args):
 
 
 def autorizador_para(data, modelo, uf):
-    """Resolve UF -> autorizador (ex.: CE -> SVRS no modelo 55)."""
+    tr("""Resolve UF -> autorizador (ex.: CE -> SVRS no modelo 55).""")
     key = "nfe" if modelo == "55" else "nfce"
     mapa = data[key].get("uf_para_autorizador", {})
     uf = uf.upper()
@@ -956,25 +986,25 @@ def tool_nfse_endpoints(data, args):
 def tool_emitir_checklist(data, args):
     modelo = args.get("modelo", "55")
     base = [
-        "1. Homologacao primeiro (tpAmb=2): emita em homologacao e confira o retorno antes de qualquer nota em producao.",
-        "2. Certificado digital ICP-Brasil A1 valido (NF-e/NFC-e/NFS-e). A3 nao e suportado diretamente pelas libs — exige middleware do token.",
-        "3. Schemas no Pacote de Liberacao Nº 010h v1.03 (13/11/2026) — versao corrente confirmada.",
-        "4. Manual de Orientacao do Contribuinte (26/06/2025) e NTs aplicaveis ao seu caso.",
-        "5. Resolver o endpoint certo por UF + ambiente + modelo (tool resolve_endpoint) — nao fixar URL na mao.",
-        "6. Assinar o XML (XMLDSig) e guardar XML autorizado + protocolo.",
-        "7. Alertas: SVC-AN em producao descontinuada em 11/02/2025 (usar SVAN); DANFSe via API suspenso em 03/08/2026 (gerar localmente); NT 2023.002 anuncia o fim de NFeRetAutorizacao e NFeInutilizacao.",
+        tr("1. Homologacao primeiro (tpAmb=2): emita em homologacao e confira o retorno antes de qualquer nota em producao."),
+        tr("2. Certificado digital ICP-Brasil A1 valido (NF-e/NFC-e/NFS-e). A3 nao e suportado diretamente pelas libs — exige middleware do token."),
+        tr("3. Schemas no Pacote de Liberacao Nº 010h v1.03 (13/11/2026) — versao corrente confirmada."),
+        tr("4. Manual de Orientacao do Contribuinte (26/06/2025) e NTs aplicaveis ao seu caso."),
+        tr("5. Resolver o endpoint certo por UF + ambiente + modelo (tool resolve_endpoint) — nao fixar URL na mao."),
+        tr("6. Assinar o XML (XMLDSig) e guardar XML autorizado + protocolo."),
+        tr("7. Alertas: SVC-AN em producao descontinuada em 11/02/2025 (usar SVAN); DANFSe via API suspenso em 03/08/2026 (gerar localmente); NT 2023.002 anuncia o fim de NFeRetAutorizacao e NFeInutilizacao."),
     ]
     if modelo == "nfse":
         base += [
-            "8. NFS-e: montar a DPS, assinar, compactar em GZip + Base64 e enviar com POST /nfse a SEFIN Nacional (producao restrita primeiro).",
-            "9. NFS-e: consultar com GET /nfse/{chaveAcesso}; eventos com POST /nfse/{chaveAcesso}/eventos (cancelamento 101101).",
-            "10. NFS-e: desde 01/11/2026, ME/EPP do Simples Nacional emitem pelo Emissor Nacional (Res. CGSN 191/2026).",
+            tr("8. NFS-e: montar a DPS, assinar, compactar em GZip + Base64 e enviar com POST /nfse a SEFIN Nacional (producao restrita primeiro)."),
+            tr("9. NFS-e: consultar com GET /nfse/{chaveAcesso}; eventos com POST /nfse/{chaveAcesso}/eventos (cancelamento 101101)."),
+            tr("10. NFS-e: desde 01/11/2026, ME/EPP do Simples Nacional emitem pelo Emissor Nacional (Res. CGSN 191/2026)."),
         ]
     elif modelo == "65":
-        base += ["8. NFC-e: CSC/token cadastrado na SEFAZ; QR Code conforme leiaute."]
+        base += [tr("8. NFC-e: CSC/token cadastrado na SEFAZ; QR Code conforme leiaute.")]
     else:
-        base += ["8. NF-e: lote com indSinc conforme o fluxo; consultar recibo com NFeRetAutorizacao quando assincrono.",
-                 "9. NF-e: eventos (cancelamento 110111, CC-e 110110) via NFeRecepcaoEvento."]
+        base += [tr("8. NF-e: lote com indSinc conforme o fluxo; consultar recibo com NFeRetAutorizacao quando assincrono."),
+                 tr("9. NF-e: eventos (cancelamento 110111, CC-e 110110) via NFeRecepcaoEvento.")]
     return {"modelo": modelo, "checklist": base, "alertas": data.get("alertas", [])}
 
 
@@ -994,10 +1024,10 @@ def tool_list_other_dfe(_data, args):
 
 
 def tool_check_updates(data, args):
-    """Versao MCP do check: roda scripts/local/monitorar.py (P1, hash SHA-256
+    tr("""Versao MCP do check: roda scripts/local/monitorar.py (P1, hash SHA-256
     das fontes oficiais, snapshots.json + changes.json) e devolve o check.
     live=false le apenas o ultimo check gravado. Interface mantida:
-    {data, nivel, pl_local, pl_visto, paginas, sinais, recomendacao}."""
+    {data, nivel, pl_local, pl_visto, paginas, sinais, recomendacao}.""")
     live = args.get("live", True)
     if live:
         res = run_local_script("monitorar.py", ["--json"], timeout=180)
@@ -1019,7 +1049,7 @@ def tool_check_updates(data, args):
             pass
         return check
     return {"status": "erro",
-            "erro": "Sem check anterior gravado e live=false. Rode com live=true ou scripts/local/monitorar.py.",
+            "erro": tr("Sem check anterior gravado e live=false. Rode com live=true ou scripts/local/monitorar.py."),
             "nivel": "UNKNOWN"}
 
 
@@ -1095,9 +1125,9 @@ def handle(message):
                     "error": {"code": -32602, "message": f"prompt desconhecido: {params.get('name')}"}}
         modelo = (params.get("arguments", {}) or {}).get("modelo", "55")
         return {"jsonrpc": "2.0", "id": msg_id, "result": {
-            "description": "Checklist de pre-emissao para o modelo pedido.",
+            "description": tr("Checklist de pre-emissao para o modelo pedido."),
             "messages": [{"role": "user", "content": {"type": "text", "text":
-                "Antes de emitir (modelo " + str(modelo) + "): rode a tool "
+                tr("Antes de emitir (modelo ") + str(modelo) + "): rode a tool "
                 "emitir_checklist com modelo=" + str(modelo) + ", confira "
                 "homologacao (tpAmb=2) primeiro, certificado A1 valido e "
                 "schemas PL_010h v1.03. Este pacote nao transmite nota.\n\n"

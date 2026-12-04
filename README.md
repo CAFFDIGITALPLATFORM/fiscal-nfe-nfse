@@ -1,5 +1,7 @@
 # fiscal-nfe-nfse — Endpoints NF-e / NFC-e / NFS-e Nacional
 
+> **Idioma / Language:** este pacote é bilíngue (PT/EN). Você está lendo a versão em português — [read the English version](README.en.md). A documentação em inglês está em [`docs/en/`](docs/en/) e a Skill em inglês em [`skills/nfe-nfse-emissao/SKILL.en.md`](skills/nfe-nfse-emissao/SKILL.en.md). No CLI, use `fiscal-nfe-nfse --lang en`; no MCP, `FISCAL_LANG=en`. O site de documentação tem um seletor PT/EN.
+
 Pacote de dados + ferramentas (somente leitura) com **todos os endpoints
 oficiais para emitir NF-e (modelo 55), NFC-e (modelo 65) e NFS-e Nacional**,
 coletados do portal da NF-e, do `sped-nfe`, do `NFeWizard` e do

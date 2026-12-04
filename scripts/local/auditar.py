@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""auditar.py — auditor local, SEM segredos.
+from _i18n import tr  # noqa: E402
+tr("""auditar.py — auditor local, SEM segredos.
 
 Confere XMLs em vault/saida/ e vault/notas/: assinatura presente,
 protocolo, PL 010h, campos IBS/CBS (janeiro/2027). Gera relatório
@@ -8,7 +9,7 @@ erros — sem copiar CNPJ, XML ou dados sensíveis.
 
 Uso:
     python3 scripts/local/auditar.py [--periodo YYYY-MM] [--dry-run] [--json]
-"""
+""")
 import argparse
 import json
 import sys
@@ -20,8 +21,8 @@ from _vault_common import SAIDA, NOTAS, print_json, result_ok
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Auditoria local de notas (redigida, sem segredos).")
-    ap.add_argument("--periodo", default="", help="Filtrar por YYYY-MM (opcional).")
+    ap = argparse.ArgumentParser(description=tr("Auditoria local de notas (redigida, sem segredos)."))
+    ap.add_argument("--periodo", default="", help=tr("Filtrar por YYYY-MM (opcional)."))
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
@@ -61,7 +62,7 @@ def main():
            f"- Com protocolo: {com_protocolo}\n- Com campos IBS/CBS: {com_ibscbs}\n"
            f"- Erros/avisos: {len(erros)}\n\n"
            + "".join(f"- {e}\n" for e in erros[:50]) +
-           "\nNenhum dado sensivel foi copiado para este relatorio.\n")
+           tr("\nNenhum dado sensivel foi copiado para este relatorio.\n"))
     SAIDA.mkdir(parents=True, exist_ok=True)
     (SAIDA / f"auditoria-{hoje}.md").write_text(rel, encoding="utf-8")
     print_json(result_ok(modo="auditoria", total_xml=total,

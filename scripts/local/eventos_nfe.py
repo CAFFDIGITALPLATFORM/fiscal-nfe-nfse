@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""eventos_nfe.py — eventos NF-e (cancelar / CC-e / inutilizar), LOCAL.
+from _i18n import tr  # noqa: E402
+tr("""eventos_nfe.py — eventos NF-e (cancelar / CC-e / inutilizar), LOCAL.
 
 Só este script (e os demais em scripts/local/) lê vault/. A IA/MCP nunca
 veem senha, .pfx, token CSC ou conteúdo da vault: o MCP passa só chave,
@@ -34,7 +35,7 @@ Uso:
     python3 scripts/local/eventos_nfe.py --transmitir --tipo cancelar --chave ... --nprot ... --justificativa "..." [--json]
     # produção, só no terminal local, com vault em producao:
     python3 scripts/local/eventos_nfe.py --transmitir --tipo cancelar ... --producao-confirmada
-"""
+""")
 import argparse
 import json
 import os
@@ -79,7 +80,7 @@ UF_CODIGO = {
 def validar_chave(chave):
     chave = re.sub(r"\D", "", str(chave or ""))
     if len(chave) != 44:
-        raise ValueError("chave invalida: use 44 digitos")
+        raise ValueError(tr("chave invalida: use 44 digitos"))
     return chave
 
 
@@ -97,22 +98,22 @@ def _el(parent, tag, text):
 
 
 def dh_evento():
-    """dhEvento no formato do XSD: YYYY-MM-DDTHH:MM:SS-03:00 (sem microssegundos)."""
+    tr("""dhEvento no formato do XSD: YYYY-MM-DDTHH:MM:SS-03:00 (sem microssegundos).""")
     return datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%dT%H:%M:%S-03:00")
 
 
 def ano_2digitos(ano):
-    """<ano> e o Id da inutilização usam ano com 2 dígitos (ex.: 26)."""
+    tr("""<ano> e o Id da inutilização usam ano com 2 dígitos (ex.: 26).""")
     a = re.sub(r"\D", "", str(ano or ""))
     if len(a) == 4:
         a = a[2:]
     if len(a) != 2:
-        raise ValueError("ano invalido: use 2026 ou 26")
+        raise ValueError(tr("ano invalido: use 2026 ou 26"))
     return a
 
 
 def build_env_evento(cfg, tipo, chave, nprot, texto, n_seq=1):
-    """envEvento v1.00 com cancelamento (110111) ou CC-e (110110)."""
+    tr("""envEvento v1.00 com cancelamento (110111) ou CC-e (110110).""")
     tp = "110111" if tipo == "cancelar" else "110110"
     desc = "Cancelamento" if tipo == "cancelar" else "Carta de Correcao"
     uf = str(cfg.get("uf", "SP")).upper()
@@ -174,11 +175,11 @@ def validar_xml_texto(xml_text, nome_tmp, tipo_xsd):
     try:
         return json.loads((proc.stdout or "").strip()), tmp
     except Exception:
-        return {"status": "erro", "valido": False, "erros": [{"mensagem": "validate_xsd.py devolveu saida nao-JSON"}]}, tmp
+        return {"status": "erro", "valido": False, "erros": [{"mensagem": tr("validate_xsd.py devolveu saida nao-JSON")}]}, tmp
 
 
 def assinar(xml_path):
-    """Assina com xmlsec1 se disponível; senão, DRAFT. Devolve (path_assinado|None, modo)."""
+    tr("""Assina com xmlsec1 se disponível; senão, DRAFT. Devolve (path_assinado|None, modo).""")
     if not shutil.which("xmlsec1"):
         return None, "DRAFT"
     assinado = xml_path.with_name(xml_path.name.replace(".xml", "-assinado.xml"))
@@ -203,7 +204,7 @@ def resolve_endpoint(cfg, servico):
 
 
 def transmitir_soap(url, xml_text, soap_action_ns, cfg):
-    """Transmite SOAP 1.2 com mTLS local (.pfx -> PEM 600 temporário)."""
+    tr("""Transmite SOAP 1.2 com mTLS local (.pfx -> PEM 600 temporário).""")
     import ssl
     senha = cfg.get("certificado_senha", "")
     envelope = ('<?xml version="1.0"?><soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">'
@@ -215,7 +216,7 @@ def transmitir_soap(url, xml_text, soap_action_ns, cfg):
                                "-out", str(pem), "-nodes", "-passin", "stdin"],
                               input=(senha + "\n").encode(), capture_output=True, timeout=30)
         if proc.returncode != 0 or not pem.exists():
-            raise RuntimeError("nao foi possivel converter o certificado (senha incorreta ou .pfx invalido)")
+            raise RuntimeError(tr("nao foi possivel converter o certificado (senha incorreta ou .pfx invalido)"))
         os.chmod(pem, 0o600)
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         ctx.load_cert_chain(str(pem))
@@ -241,12 +242,12 @@ def transmitir_soap(url, xml_text, soap_action_ns, cfg):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Eventos NF-e: cancelar / CC-e / inutilizar (local, sem segredos em log).")
-    ap.add_argument("--gerar", action="store_true", help="Só gera + valida XSD, não transmite (implementador).")
-    ap.add_argument("--transmitir", action="store_true", help="Gera, valida, assina e transmite (emissor).")
+    ap = argparse.ArgumentParser(description=tr("Eventos NF-e: cancelar / CC-e / inutilizar (local, sem segredos em log)."))
+    ap.add_argument("--gerar", action="store_true", help=tr("Só gera + valida XSD, não transmite (implementador)."))
+    ap.add_argument("--transmitir", action="store_true", help=tr("Gera, valida, assina e transmite (emissor)."))
     ap.add_argument("--tipo", required=True, choices=["cancelar", "cce", "inutilizar"])
     ap.add_argument("--chave", help="Chave NF-e, 44 digitos (cancelar/cce).")
-    ap.add_argument("--nprot", help="Protocolo de autorizacao (cancelar).")
+    ap.add_argument("--nprot", help=tr("Protocolo de autorizacao (cancelar)."))
     ap.add_argument("--justificativa", help="xJust 15-255 (cancelar/inutilizar).")
     ap.add_argument("--correcao", help="xCorrecao 15-1000 (cce).")
     ap.add_argument("--n-seq", type=int, default=1, help="nSeqEvento (cce/cancelar), padrao 1.")
@@ -255,7 +256,7 @@ def main():
     ap.add_argument("--n-fim", help="nNFFin (inutilizar).")
     ap.add_argument("--ano", help="Ano da numeracao (inutilizar), ex.: 2026.")
     ap.add_argument("--producao-confirmada", action="store_true",
-                    help="Só no terminal local, com vault em producao. O MCP nunca passa esta flag.")
+                    help=tr("Só no terminal local, com vault em producao. O MCP nunca passa esta flag."))
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -263,12 +264,12 @@ def main():
     ambiente = str(cfg.get("ambiente", "homologacao")).lower()
     # Produção: exige vault em produção + flag local. Sem flag, bloqueia.
     if ambiente == "producao" and args.transmitir and not args.producao_confirmada:
-        print_json(result_erro("producao exige --producao-confirmada no terminal local",
-                               detalhe="Vault em producao, mas a flag de confirmacao nao foi passada. Via MCP a producao e bloqueada por desenho."))
+        print_json(result_erro(tr("producao exige --producao-confirmada no terminal local"),
+                               detalhe=tr("Vault em producao, mas a flag de confirmacao nao foi passada. Via MCP a producao e bloqueada por desenho.")))
         return 2
     if not vault_completo():
         # Gerar em dry-run ainda exige vault (CNPJ/UF vêm dele). Erro honesto.
-        print_json(result_erro("vault incompleto", faltando=vault_status()["faltando"]))
+        print_json(result_erro(tr("vault incompleto"), faltando=vault_status()["faltando"]))
         return 2
 
     tipo = args.tipo
@@ -277,7 +278,7 @@ def main():
             chave = validar_chave(args.chave)
             if tipo == "cancelar":
                 if not args.nprot:
-                    raise ValueError("--nprot é obrigatório para cancelamento")
+                    raise ValueError(tr("--nprot é obrigatório para cancelamento"))
                 texto = validar_justificativa(args.justificativa, 15, 255, "xJust")
             else:
                 texto = validar_justificativa(args.correcao, 15, 1000, "xCorrecao")
@@ -287,9 +288,9 @@ def main():
             servico, soap_ns = "NFeRecepcaoEvento", "http://www.portalfiscal.inf.br/nfe/wsdl/NFeRecepcaoEvento4"
         else:
             if not all([args.serie, args.n_ini, args.n_fim, args.ano, args.justificativa]):
-                raise ValueError("inutilizar exige --serie --n-ini --n-fim --ano --justificativa")
+                raise ValueError(tr("inutilizar exige --serie --n-ini --n-fim --ano --justificativa"))
             if int(args.n_ini) > int(args.n_fim):
-                raise ValueError("n-ini nao pode ser maior que n-fim")
+                raise ValueError(tr("n-ini nao pode ser maior que n-fim"))
             texto = validar_justificativa(args.justificativa, 15, 255, "xJust")
             xml_text = build_inut(cfg, args.serie, args.n_ini, args.n_fim, args.ano, texto)
             chave = ""
@@ -309,12 +310,12 @@ def main():
     erros_nao_assinatura = [e for e in validacao.get("erros", [])
                             if "Signature" not in e.get("mensagem", "")]
     if not validacao.get("valido") and erros_nao_assinatura:
-        print_json(result_erro("XML do evento INVALIDO contra o XSD — nao transmite",
+        print_json(result_erro(tr("XML do evento INVALIDO contra o XSD — nao transmite"),
                                validacao=validacao, arquivo=nome))
         return 2
     if not validacao.get("valido"):
         validacao.setdefault("avisos", []).append(
-            "XML nao assinado (DRAFT): o XSD exige <Signature>. Assine com xmlsec1/sped-nfe/NFeWizard antes de transmitir.")
+            tr("XML nao assinado (DRAFT): o XSD exige <Signature>. Assine com xmlsec1/sped-nfe/NFeWizard antes de transmitir."))
     xml_path = EVENTOS_DIR / nome
     xml_path.write_text(xml_text, encoding="utf-8")
     try:
@@ -326,17 +327,17 @@ def main():
             "ambiente": ambiente, "validacao_xsd": validacao}
     if args.gerar or not args.transmitir:
         print_json(result_ok(modo="gerado+validado", **base,
-                             aviso="XML gerado e validado contra o XSD. Para transmitir, use --transmitir (homologacao por padrao)."))
+                             aviso=tr("XML gerado e validado contra o XSD. Para transmitir, use --transmitir (homologacao por padrao).")))
         return 0
     # Transmitir: assinar primeiro; DRAFT nunca transmite.
     assinado, modo = assinar(xml_path)
     if modo != "assinado":
-        print_json(result_erro("XML nao assinado (DRAFT): xmlsec1 nao encontrado",
-                               detalhe="Assine com xmlsec1, sped-nfe ou NFeWizard antes de transmitir.", **base))
+        print_json(result_erro(tr("XML nao assinado (DRAFT): xmlsec1 nao encontrado"),
+                               detalhe=tr("Assine com xmlsec1, sped-nfe ou NFeWizard antes de transmitir."), **base))
         return 2
     auth, url = resolve_endpoint(cfg, servico)
     if not url:
-        print_json(result_erro("endpoint nao resolvido para UF/ambiente/servico", **base))
+        print_json(result_erro(tr("endpoint nao resolvido para UF/ambiente/servico"), **base))
         return 2
     # P3 — gate + allowlist ANTES de qualquer rede (o servico aqui ja e
     # o correto: RecepcaoEvento p/ cancelar/CC-e, Inutilizacao p/ inutilizar).
@@ -348,7 +349,7 @@ def main():
     try:
         resp = transmitir_soap(url, assinado.read_text(encoding="utf-8"), soap_ns, cfg)
     except Exception:
-        print_json(result_erro("falha na transmissao (verifique vault, rede e endpoint; detalhe omitido por seguranca)", **base))
+        print_json(result_erro(tr("falha na transmissao (verifique vault, rede e endpoint; detalhe omitido por seguranca)"), **base))
         return 3
     resumo = {"numero": chave[-4:] if chave else f"{args.serie}-{args.n_ini}-{args.n_fim}",
               "ambiente": ambiente, "protocolo": resp.get("nProt", ""), "cStat": resp.get("cStat", ""),

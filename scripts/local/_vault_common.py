@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Helpers comuns dos scripts locais — NUNCA imprimem segredos.
+from _i18n import tr  # noqa: E402
+tr("""Helpers comuns dos scripts locais — NUNCA imprimem segredos.
 
 Regra de ouro: nenhuma função aqui devolve, imprime ou registra
 senha, token CSC, conteúdo de .pfx/.p12, chave privada, CNPJ/CPF
 completo ou XML assinado. Só valores mascarados / contagens.
 Stdlib only.
-"""
+""")
 import json
 import re
 from pathlib import Path
@@ -27,7 +28,7 @@ SENSITIVE_KEYS = {
 
 
 def mask_chave(chave):
-    """Chave de acesso: só os últimos 4 dígitos."""
+    tr("""Chave de acesso: só os últimos 4 dígitos.""")
     s = str(chave or "")
     return "***" + s[-4:] if len(s) >= 4 else "***"
 
@@ -38,19 +39,19 @@ def mask_cnpj(cnpj):
 
 
 def mask_subject(subject):
-    """Mascarar CNPJ/CPF dentro de um subject de certificado."""
+    tr("""Mascarar CNPJ/CPF dentro de um subject de certificado.""")
     return re.sub(r"\d{11,14}", "***", str(subject or ""))
 
 
 def is_sensitive_text(text):
-    """Detecta texto que parece segredo — para recusar antes de logar."""
+    tr("""Detecta texto que parece segredo — para recusar antes de logar.""")
     s = str(text or "").lower()
     return any(k in s for k in ("senha", "password", "token", "csc",
                                 ".pfx", ".p12", "chave_privada", "private key"))
 
 
 def load_vault_yaml():
-    """Parser mínimo de YAML plano (chave: valor). Sem PyYAML (stdlib)."""
+    tr("""Parser mínimo de YAML plano (chave: valor). Sem PyYAML (stdlib).""")
     if not VAULT_YAML.exists():
         return {}
     out = {}
@@ -67,7 +68,7 @@ def load_vault_yaml():
 
 
 def vault_status():
-    """Só contagens / presença — nunca valores."""
+    tr("""Só contagens / presença — nunca valores.""")
     cfg = load_vault_yaml()
     cert_ok = CERT.exists() and CERT.stat().st_size > 0
     return {
@@ -98,14 +99,14 @@ def vault_completo():
 
 
 def safe_entrada_name(name):
-    """Valida nome de arquivo dentro de vault/entrada/ — anti path traversal."""
+    tr("""Valida nome de arquivo dentro de vault/entrada/ — anti path traversal.""")
     if not name or "/" in name or "\\" in name or ".." in name:
-        raise ValueError("arquivo_entrada invalido: use só o nome, ex.: exemplo-nfe-001.json")
+        raise ValueError(tr("arquivo_entrada invalido: use só o nome, ex.: exemplo-nfe-001.json"))
     if not name.endswith(".json"):
-        raise ValueError("arquivo_entrada deve terminar em .json")
+        raise ValueError(tr("arquivo_entrada deve terminar em .json"))
     path = (ENTRADA / name).resolve()
     if path.parent != ENTRADA.resolve():
-        raise ValueError("arquivo_entrada fora de vault/entrada/")
+        raise ValueError(tr("arquivo_entrada fora de vault/entrada/"))
     return path
 
 

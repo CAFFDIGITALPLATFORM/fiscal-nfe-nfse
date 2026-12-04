@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""send_nfe.py — transmite NF-e assinada via SOAP + mTLS, LOCALMENTE.
+from _i18n import tr  # noqa: E402
+tr("""send_nfe.py — transmite NF-e assinada via SOAP + mTLS, LOCALMENTE.
 
 Só este script lê vault.yaml + certificado.pfx. A IA/MCP nunca veem
 senha, .pfx ou XML assinado. Devolve SÓ {status, chave_mascarada,
@@ -12,7 +13,7 @@ arquivo 600 em tempdir, apagado no finally.
 
 Uso:
     python3 scripts/local/send_nfe.py --xml 1-assinado.xml --entrada exemplo-nfe-001.json [--dry-run] [--json]
-"""
+""")
 import argparse
 import json
 import os
@@ -48,33 +49,33 @@ def resolve_url(cfg, entrada):
 
 
 def pfx_to_pem(senha, tmpdir):
-    """Converte .pfx para PEM temporário (600). Senha via stdin, nunca em argv."""
+    tr("""Converte .pfx para PEM temporário (600). Senha via stdin, nunca em argv.""")
     pem = Path(tmpdir) / "cert.pem"
     proc = subprocess.run(
         ["openssl", "pkcs12", "-in", str(VAULT / "certificado.pfx"),
          "-out", str(pem), "-nodes", "-passin", "stdin"],
         input=(senha + "\n").encode(), capture_output=True, timeout=30)
     if proc.returncode != 0 or not pem.exists():
-        raise RuntimeError("nao foi possivel converter o certificado (senha incorreta ou .pfx invalido)")
+        raise RuntimeError(tr("nao foi possivel converter o certificado (senha incorreta ou .pfx invalido)"))
     os.chmod(pem, 0o600)
     return pem
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Transmite NF-e assinada (local, mTLS, sem segredos em log).")
-    ap.add_argument("--xml", required=True, help="Nome do XML em vault/saida/, ex.: 1-assinado.xml")
-    ap.add_argument("--entrada", required=True, help="Nome do JSON em vault/entrada/")
-    ap.add_argument("--dry-run", action="store_true", help="Só valida, não transmite.")
+    ap = argparse.ArgumentParser(description=tr("Transmite NF-e assinada (local, mTLS, sem segredos em log)."))
+    ap.add_argument("--xml", required=True, help=tr("Nome do XML em vault/saida/, ex.: 1-assinado.xml"))
+    ap.add_argument("--entrada", required=True, help=tr("Nome do JSON em vault/entrada/"))
+    ap.add_argument("--dry-run", action="store_true", help=tr("Só valida, não transmite."))
     ap.add_argument("--producao-confirmada", action="store_true",
-                    help="Só no terminal local, com vault em producao. O MCP nunca passa esta flag.")
+                    help=tr("Só no terminal local, com vault em producao. O MCP nunca passa esta flag."))
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
     if not vault_completo():
-        print_json(result_erro("vault incompleto", faltando=vault_status()["faltando"]))
+        print_json(result_erro(tr("vault incompleto"), faltando=vault_status()["faltando"]))
         return 2
     if "-draft" in args.xml:
-        print_json(result_erro("XML DRAFT nao pode ser transmitido: assine antes com sign_nfe.py / sped-nfe / NFeWizard"))
+        print_json(result_erro(tr("XML DRAFT nao pode ser transmitido: assine antes com sign_nfe.py / sped-nfe / NFeWizard")))
         return 2
     try:
         xml_path = safe_vault_rel(f"saida/{args.xml}")
@@ -82,7 +83,7 @@ def main():
         print_json(result_erro(str(exc)))
         return 2
     if not xml_path.exists():
-        print_json(result_erro("XML nao encontrado em vault/saida/"))
+        print_json(result_erro(tr("XML nao encontrado em vault/saida/")))
         return 2
     try:
         entrada, _ = load_entrada(args.entrada)
@@ -92,7 +93,7 @@ def main():
     cfg = load_vault_yaml()
     url = resolve_url(cfg, entrada)
     if not url:
-        print_json(result_erro("endpoint nao resolvido para UF/ambiente/modelo"))
+        print_json(result_erro(tr("endpoint nao resolvido para UF/ambiente/modelo")))
         return 2
     if args.dry_run:
         print_json(result_ok(modo="dry-run", endpoint=url,
@@ -137,16 +138,16 @@ def main():
             pass
         numero = entrada.get("numero")
         resumo = {"numero": numero, "ambiente": entrada.get("ambiente") or cfg.get("ambiente"),
-                  "protocolo": protocolo or "nao informado pela SEFAZ",
-                  "valor": entrada.get("valor"), "status_sefaz": "resposta recebida"}
+                  "protocolo": protocolo or tr("nao informado pela SEFAZ"),
+                  "valor": entrada.get("valor"), "status_sefaz": tr("resposta recebida")}
         (SAIDA / f"{numero}-resposta.json").write_text(
             json.dumps(resumo, ensure_ascii=False, indent=2), encoding="utf-8")
-        print_json(result_ok(modo="transmitido", protocolo=protocolo or "nao informado",
+        print_json(result_ok(modo="transmitido", protocolo=protocolo or tr("nao informado"),
                              ambiente=resumo["ambiente"], numero=numero))
         return 0
     except Exception as exc:
         # Nunca vazar detalhe sensível do erro (ex.: conteúdo do XML/cert).
-        print_json(result_erro("falha na transmissao (verifique vault, rede e endpoint; detalhe omitido por seguranca)"))
+        print_json(result_erro(tr("falha na transmissao (verifique vault, rede e endpoint; detalhe omitido por seguranca)")))
         return 3
 
 

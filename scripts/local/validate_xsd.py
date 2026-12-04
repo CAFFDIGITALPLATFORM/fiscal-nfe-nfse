@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""validate_xsd.py — validação de XML fiscal contra XSDs oficiais (LOCAL).
+from _i18n import tr  # noqa: E402
+tr("""validate_xsd.py — validação de XML fiscal contra XSDs oficiais (LOCAL).
 
 Só este script (e os demais em scripts/local/) lê vault/. A IA/MCP nunca
 veem senha, .pfx, token CSC ou conteúdo da vault: o MCP passa só o nome
@@ -29,7 +30,7 @@ avisos[], estrutural:{...}}. Nunca imprime CNPJ/senha.
 Uso:
     python3 scripts/local/validate_xsd.py --xml 1-layout.xml [--tipo auto|nfe|enviNFe|evento|inutilizacao] [--json] [--dry-run]
     --xml aceita só o nome .xml em vault/saida/ ou vault/entrada/.
-"""
+""")
 import argparse
 import json
 import re
@@ -84,7 +85,7 @@ XSD_DET_EVENTO = {
 
 
 def origem_xsd(nome):
-    """Origem de um XSD segundo o MANIFEST.json (oficial ou espelho)."""
+    tr("""Origem de um XSD segundo o MANIFEST.json (oficial ou espelho).""")
     try:
         manifest = json.loads((SCHEMA_DIR / "MANIFEST.json").read_text(encoding="utf-8"))
         return manifest.get("arquivos", {}).get(nome, {}).get("origem", "desconhecida")
@@ -95,7 +96,7 @@ REQUIRED_TAGS_NFE = ["ide", "emit", "dest", "det", "total", "transp", "pag"]
 
 def safe_xml_name(name):
     if not name or "/" in name or "\\" in name or ".." in name or not name.endswith(".xml"):
-        raise ValueError("xml invalido: use só o nome .xml em vault/saida/ ou vault/entrada/")
+        raise ValueError(tr("xml invalido: use só o nome .xml em vault/saida/ ou vault/entrada/"))
     for base in (SAIDA, ENTRADA):
         p = (base / name).resolve()
         if p.parent == base.resolve() and p.exists():
@@ -104,7 +105,7 @@ def safe_xml_name(name):
 
 
 def dv_chave(chave43):
-    """DV da chave de acesso (mod-11, pesos 2..9 da direita para a esquerda)."""
+    tr("""DV da chave de acesso (mod-11, pesos 2..9 da direita para a esquerda).""")
     soma, peso = 0, 2
     for dig in reversed(chave43):
         soma += int(dig) * peso
@@ -115,7 +116,7 @@ def dv_chave(chave43):
 
 
 def checagem_estrutural(root, tipo):
-    """Checagens PL 010h independentes do XSD. Devolve (erros, avisos, info)."""
+    tr("""Checagens PL 010h independentes do XSD. Devolve (erros, avisos, info).""")
     erros, avisos, info = [], [], {}
     tag = root.tag.replace(NS, "").replace("{http://www.w3.org/2001/XMLSchema}", "")
     info["raiz"] = tag
@@ -129,7 +130,7 @@ def checagem_estrutural(root, tipo):
             erros.append({"campo": "infNFe/@versao", "mensagem": f"versao {inf.get('versao')} (esperado 4.00)"})
         faltando = [t for t in REQUIRED_TAGS_NFE if inf.find(f"{NS}{t}") is None]
         if faltando:
-            erros.append({"campo": "tags_obrigatorias", "mensagem": "faltam tags obrigatorias: " + ", ".join(faltando)})
+            erros.append({"campo": "tags_obrigatorias", "mensagem": tr("faltam tags obrigatorias: ") + ", ".join(faltando)})
         info["tags_faltando"] = faltando
         ide = inf.find(f"{NS}ide")
         if ide is not None:
@@ -138,14 +139,14 @@ def checagem_estrutural(root, tipo):
             if tp not in ("1", "2"):
                 erros.append({"campo": "ide/tpAmb", "mensagem": f"tpAmb invalido: {tp}"})
             elif tp == "1":
-                avisos.append("tpAmb=1 (producao) — este pacote valida, mas só transmite em producao pelo fluxo de producao.")
+                avisos.append(tr("tpAmb=1 (producao) — este pacote valida, mas só transmite em producao pelo fluxo de producao."))
         chave = (inf.get("Id") or "")[3:] if inf.get("Id", "").startswith("NFe") else ""
         info["chave_mascarada"] = "***" + chave[-4:] if len(chave) >= 4 else "***"
         if chave:
             if not re.fullmatch(r"\d{44}", chave):
-                erros.append({"campo": "infNFe/@Id", "mensagem": "chave de acesso deve ter 44 digitos"})
+                erros.append({"campo": "infNFe/@Id", "mensagem": tr("chave de acesso deve ter 44 digitos")})
             elif dv_chave(chave[:43]) != int(chave[43]):
-                erros.append({"campo": "infNFe/@Id", "mensagem": "DV da chave de acesso invalido (mod-11)"})
+                erros.append({"campo": "infNFe/@Id", "mensagem": tr("DV da chave de acesso invalido (mod-11)")})
         # Totais: vNF deve ser a soma de vProd.
         soma = 0.0
         for det in inf.findall(f"{NS}det"):
@@ -172,9 +173,9 @@ def checagem_estrutural(root, tipo):
         n_ibs = len(inf.findall(f".//{NS}IBSCBS"))
         info["itens_com_ibscbs"] = n_ibs
         if n_ibs == 0:
-            avisos.append("sem grupo IBSCBS — obrigatorio para jan/2027 (NT 2025.002 / PL 010h).")
+            avisos.append(tr("sem grupo IBSCBS — obrigatorio para jan/2027 (NT 2025.002 / PL 010h)."))
         if root.find(f".//{DS_NS}Signature") is None:
-            avisos.append("XML nao assinado (DRAFT) — assine com xmlsec1/sped-nfe/NFeWizard antes de transmitir.")
+            avisos.append(tr("XML nao assinado (DRAFT) — assine com xmlsec1/sped-nfe/NFeWizard antes de transmitir."))
             info["assinado"] = False
         else:
             info["assinado"] = True
@@ -185,11 +186,11 @@ def checagem_estrutural(root, tipo):
             if tp not in ("110110", "110111", "110140", "210200", "210210", "210220", "210240", "110300", "412140"):
                 avisos.append(f"tpEvento {tp} nao esta na lista conhecida deste pacote — conferir no MOC.")
         if root.find(f".//{DS_NS}Signature") is None:
-            avisos.append("evento nao assinado (DRAFT) — assine antes de transmitir.")
+            avisos.append(tr("evento nao assinado (DRAFT) — assine antes de transmitir."))
     elif tag == "inutNFe":
         inf = root.find(f"{NS}infInut")
         if inf is None:
-            erros.append({"campo": "infInut", "mensagem": "falta <infInut>"})
+            erros.append({"campo": "infInut", "mensagem": tr("falta <infInut>")})
         else:
             for campo in ("tpAmb", "xServ", "cUF", "ano", "mod", "serie", "nNFIni", "nNFFin", "xJust"):
                 if inf.find(f"{NS}{campo}") is None:
@@ -201,7 +202,7 @@ def validar(path, tipo="auto"):
     try:
         from lxml import etree
     except ImportError:
-        return result_erro("lxml nao instalado no ambiente local")
+        return result_erro(tr("lxml nao instalado no ambiente local"))
     try:
         doc = etree.parse(str(path))
     except Exception as exc:
@@ -266,7 +267,7 @@ def validar(path, tipo="auto"):
             det_path = SCHEMA_DIR / det_xsd
             if not det_path.exists():
                 det_info = {"tpEvento": tp, "xsd": det_xsd, "valido": None,
-                            "erros": [{"mensagem": "XSD do detEvento ausente"}]}
+                            "erros": [{"mensagem": tr("XSD do detEvento ausente")}]}
                 continue
             try:
                 det_schema = etree.XMLSchema(etree.parse(str(det_path)))
@@ -294,11 +295,11 @@ def validar(path, tipo="auto"):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Valida XML fiscal contra XSDs oficiais (local, sem segredos em log).")
-    ap.add_argument("--xml", required=True, help="Nome do .xml em vault/saida/ ou vault/entrada/")
+    ap = argparse.ArgumentParser(description=tr("Valida XML fiscal contra XSDs oficiais (local, sem segredos em log)."))
+    ap.add_argument("--xml", required=True, help=tr("Nome do .xml em vault/saida/ ou vault/entrada/"))
     ap.add_argument("--tipo", default="auto", help="auto|nfe|enviNFe|evento|inutilizacao|consulta|status")
-    ap.add_argument("--json", action="store_true", help="Saída em JSON redigido.")
-    ap.add_argument("--dry-run", action="store_true", help="Só lista o XSD que seria usado, sem validar.")
+    ap.add_argument("--json", action="store_true", help=tr("Saída em JSON redigido."))
+    ap.add_argument("--dry-run", action="store_true", help=tr("Só lista o XSD que seria usado, sem validar."))
     args = ap.parse_args()
     try:
         path = safe_xml_name(args.xml)
@@ -308,7 +309,7 @@ def main():
     if args.dry_run:
         print_json(result_ok(modo="dry-run", arquivo=args.xml, tipo=args.tipo,
                              xsd_dir=str(SCHEMA_DIR), xsd_existe=SCHEMA_DIR.exists(),
-                             aviso="Dry-run: XSDs do PL_010h v1.03 presentes em data/schemas/PL_010h_v1.03/ (9 oficiais do ZIP + 22 de espelho verificado, ver MANIFEST.json)."))
+                             aviso=tr("Dry-run: XSDs do PL_010h v1.03 presentes em data/schemas/PL_010h_v1.03/ (9 oficiais do ZIP + 22 de espelho verificado, ver MANIFEST.json).")))
         return 0
     print_json(validar(path, args.tipo))
     return 0

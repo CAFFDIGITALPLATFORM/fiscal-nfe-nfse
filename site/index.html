@@ -36,9 +36,17 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 th{background:#F6EAD9}
 footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 .note{background:#FFF3D6;border:1px solid #F0D48A;border-radius:8px;padding:14px 16px}
+
+.langbar{background:var(--ink);color:#fff;padding:10px 20px;border-bottom:1px solid #334444}
+.langbar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.langbar span{font-size:14px;color:#C9D6D6}
+.lang-btn{background:transparent;border:2px solid #fff;color:#fff;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.lang-btn[aria-pressed="true"]{background:var(--orange2);border-color:var(--orange2)}
 </style>
 </head>
 <body>
+<div class="langbar"><div class="wrap"><span>Idioma / Language:</span><button type="button" class="lang-btn" id="btn-pt" aria-pressed="true" onclick="setLang('pt')">Português</button><button type="button" class="lang-btn" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button></div></div>
+<div id="lang-pt">
 <header>
 <div class="wrap">
 <span class="badge">MCP v1.4.0</span><span class="badge orange">PL 010h v1.03</span><span class="badge">Gratuito e open source</span>
@@ -199,5 +207,189 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <p>Repositório: <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse">github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse</a></p>
 </div>
 </footer>
+</div>
+<div id="lang-en" hidden>
+<header>
+<div class="wrap">
+<span class="badge">MCP v1.4.0</span><span class="badge orange">PL 010h v1.03</span><span class="badge">Free and open source</span>
+<h1>fiscal-nfe-nfse</h1>
+<p>MCP and Skills with the official Receita Federal / SEFAZ endpoints for issuing NF-e (model 55), NFC-e (model 65) and National NFS-e — with official XSD validation, NF-e events, homologation first and update warnings.</p>
+<a class="btn" href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/archive/refs/heads/main.zip">Download the project (.zip)</a>
+<a class="btn ghost" href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse">View on GitHub</a>
+</div>
+</header>
+
+<main class="wrap">
+
+<section>
+<h2>What it is</h2>
+<p>A data + tools package for anyone who needs to integrate with SEFAZ / SEFIN Nacional without rediscovering the endpoints on every project. It <strong>resolves endpoints, documents the step-by-step and warns when there is an update</strong>. Real issuance requires the issuer's digital certificate and is done by the chosen library (sped-nfe in PHP, NFeWizard in TypeScript or nfse-emissor-go), always <strong>homologation first</strong>.</p>
+<ul>
+<li><strong>394 URLs</strong> NF-e/NFC-e (224 model 55 + 170 model 65, 323 unique, 15 authorizers)</li>
+<li><strong>13 REST endpoints</strong> of the National NFS-e (SEFIN + ADN)</li>
+<li><strong>31 PL 010h v1.03 XSDs</strong> — 9 official from the portal ZIP + 22 from verified mirrors</li>
+<li><strong>25 MCP tools</strong> (spec 2025-11-25) + complete Skill with PHP/TS/Go examples</li>
+<li><strong>NF-e events:</strong> cancellation (110111), CC-e (110110) and voiding</li>
+<li><strong>Hash monitoring</strong> of 29 official sources (SHA-256)</li>
+<li><strong>January/2027:</strong> IBS/CBS, NTs 2026.005–008, Split Payment</li>
+</ul>
+<div class="note"><strong>Honesty:</strong> this package <strong>does not issue a note in production on its own</strong>. It delivers the addressing, validation and flow — signing and transmission require the issuer's A1 certificate, placed by you in the local vault (<code>vault/</code>), which the AI and MCP never read.</div>
+</section>
+
+<section>
+<h2>Step by step</h2>
+
+<div class="step"><div class="n">1</div><div>
+<h3>Download the project</h3>
+<p>Download the ZIP via the button at the top of this page or clone the repository:</p>
+<pre><code>git clone https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse.git
+cd fiscal-nfe-nfse</code></pre>
+<p>Direct download: <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/archive/refs/heads/main.zip">fiscal-nfe-nfse — main.zip</a></p>
+</div></div>
+
+<div class="step"><div class="n">2</div><div>
+<h3>Install the MCP and the Skill</h3>
+<p>The MCP is a Python server (stdlib only, no dependencies) over stdio. Point your MCP client at it:</p>
+<pre><code>{
+  "mcpServers": {
+    "fiscal-nfe-nfse": {
+      "command": "python3",
+      "args": ["/caminho/para/fiscal-nfe-nfse/mcp/server.py"]
+    }
+  }
+}</code></pre>
+<p>Copy the Skill to your skills directory: <code>skills/nfe-nfse-emissao/SKILL.md</code> from the repository. Test the installation:</p>
+<pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python3 mcp/server.py</code></pre>
+<p>You should see the <strong>25 tools</strong> listed. The complete Skill is at <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/skills/nfe-nfse-emissao/SKILL.md">skills/nfe-nfse-emissao/SKILL.md</a>.</p>
+</div></div>
+
+<div class="step"><div class="n">3</div><div>
+<h3>Configuration wizard + vault + A1 certificate</h3>
+<p>Run the configuration wizard (it shows the project support message at the start and end, without blocking anything):</p>
+<pre><code>python3 scripts/local/vault_setup.py</code></pre>
+<p>Then, <strong>outside chat</strong>, in your terminal:</p>
+<pre><code>cp ~/Downloads/certificado.pfx vault/certificado.pfx
+cp vault/vault.yaml.EXAMPLE vault/vault.yaml
+# edit vault/vault.yaml in the local editor: uf, cnpj, certificado_senha, csc_id, csc_token</code></pre>
+<p>Verify (only masked holder and validity, never the password):</p>
+<pre><code>python3 scripts/local/vault_setup.py --json</code></pre>
+<p>The <code>vault/</code> folder has 700 permissions and <strong>never</strong> goes to the repository nor is read by the AI or the MCP — only the local scripts, on your machine, read the vault. Details at <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/VAULT-E-SEGREDOS.md">docs/VAULT-E-SEGREDOS.md</a>.</p>
+</div></div>
+
+<div class="step"><div class="n">4</div><div>
+<h3>Homologation first (tpAmb=2)</h3>
+<p>Golden rule: no note goes to production without first passing homologation. A note in homologation has no fiscal value.</p>
+<pre><code>python3 scripts/local/adapter_homologacao.py --status --json
+python3 scripts/local/adapter_homologacao.py --emitir \
+  --entrada exemplo-nfe-layout-001.json --layout empresa-padrao.json</code></pre>
+<p>The adapter <strong>blocks production by design</strong>. To actually transmit in homologation, export <code>FISCAL_ALLOW_TRANSMISSION=1</code> in the local terminal — without that variable, nothing transmits. See <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/ADAPTADOR-HOMOLOGACAO.md">docs/ADAPTADOR-HOMOLOGACAO.md</a>.</p>
+</div></div>
+
+<div class="step"><div class="n">5</div><div>
+<h3>Issue the note</h3>
+<p>Create the entry in <code>vault/entrada/&lt;nota&gt;.json</code> (examples in <code>vault/entrada/</code>), generate the XML with your company layout and issue in homologation:</p>
+<pre><code>python3 scripts/local/layout_formulator.py --layout minha-empresa.json \
+  --entrada exemplo-nfe-layout-001.json
+python3 scripts/local/sign_nfe.py --entrada exemplo-nfe-001.json
+python3 scripts/local/send_nfe.py --xml 1-assinado.xml \
+  --entrada exemplo-nfe-001.json --dry-run</code></pre>
+<p>Or edit the XML visually in <code>editor/editor.html</code> (local file, no network): Form, Tree, Code and XSD Validation tabs. To issue in production, use the chosen library (sped-nfe / NFeWizard) with the certificate — the step-by-step is at <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/IMPLEMENTAR-EMISSOR.md">docs/IMPLEMENTAR-EMISSOR.md</a>.</p>
+</div></div>
+
+<div class="step"><div class="n">6</div><div>
+<h3>Events: cancel, correct and void</h3>
+<p>Cancellation (110111, xJust 15–255, nProt, 24h deadline), Correction Letter (110110, xCorrecao 15–1000, max. 20 per NF-e — does not correct base, rate, value or recipient) and voiding (dedicated <code>NFeInutilizacao</code> service):</p>
+<pre><code>python3 scripts/local/eventos_nfe.py --gerar --tipo cancelar \
+  --chave &lt;44 digitos&gt; --nprot &lt;protocol&gt; \
+  --justification "Cancellation por erro de digitacao no valor" --json
+
+python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
+  --chave &lt;44 digitos&gt; --correcao "Correcao do endereco do destinatario." --json</code></pre>
+<p>Via MCP: <code>evento_gerar_xml</code> (only generates + validates), <code>evento_cancelar_nfe</code>, <code>evento_cce_nfe</code>, <code>evento_inutilizar_nfe</code> and <code>evento_codigo_exemplo</code>. Production via MCP is blocked. Details at <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EVENTOS-NFE.md">docs/EVENTOS-NFE.md</a>.</p>
+</div></div>
+
+<div class="step"><div class="n">7</div><div>
+<h3>Validate the XML against the official XSD</h3>
+<pre><code>python3 scripts/local/validate_xsd.py --xml 1-layout.xml --json</code></pre>
+<p>Validates with <code>lxml</code> against the PL 010h v1.03 XSDs and states the origin of each XSD (official from the portal ZIP or verified mirror). An unsigned DRAFT only fails on <code>&lt;Signature&gt;</code> — the rest must conform to the official layout. Via MCP: the <code>validar_xml_xsd</code> tool and the <code>fiscal://doacao</code> resource to support the project. See <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/VALIDACAO-XSD.md">docs/VALIDACAO-XSD.md</a>.</p>
+</div></div>
+
+<div class="step"><div class="n">8</div><div>
+<h3>Update monitoring</h3>
+<p>Before issuing with a new layout, check whether there is a newer PL, NT or URL:</p>
+<pre><code>python3 scripts/local/monitorar.py
+# ou, no MCP, a tool check_updates (live: true roda o monitor;
+# live: false reads the last recorded check)</code></pre>
+<p>The monitor downloads 29 official sources, calculates the SHA-256 of the stable content and records changes in <code>data/changes.json</code>. The Fazenda portal blocks direct HTTP, so the check may return <code>UNKNOWN</code> — in that case, check the schemas page in the browser. Run weekly (e.g.: every Monday at 09:00).</p>
+</div></div>
+</section>
+
+<section>
+<h2>Proving nothing breaks: the simulation</h2>
+<p>Without the real A1 certificate, run the whole wizard with a fake test certificate, in a separate folder, without touching your <code>vault/</code> and without transmitting anything:</p>
+<pre><code>python3 scripts/local/simular_wizard.py --modo all
+# Result on 03/12/2026: 19/19 PASS — APPROVED</code></pre>
+<p>The only step that depends on the real A1 is actually signing/transmitting. Details at <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/SIMULACAO.md">docs/SIMULACAO.md</a>.</p>
+</section>
+
+<section>
+<h2>Complete documentation</h2>
+<table>
+<tr><th>Document</th><th>What it covers</th></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/ENDPOINTS.md">docs/ENDPOINTS.md</a></td><td>Complete tables by authorizer × environment × service</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/JANEIRO-2027.md">docs/JANEIRO-2027.md</a></td><td>IBS/CBS 2027 schedule (LC 214/2025, Acts 4 and 7/2026, NTs 2026.005–008)</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/VALIDACAO-XSD.md">docs/VALIDACAO-XSD.md</a></td><td>Official PL 010h XSD validation</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EVENTOS-NFE.md">docs/EVENTOS-NFE.md</a></td><td>Cancellation, CC-e and voiding</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/ADAPTADOR-HOMOLOGACAO.md">docs/ADAPTADOR-HOMOLOGACAO.md</a></td><td>Homologation adapter (tpAmb=2)</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EDITOR-XML.md">docs/EDITOR-XML.md</a></td><td>Visual XML editor</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/VAULT-E-SEGREDOS.md">docs/VAULT-E-SEGREDOS.md</a></td><td>Secrets boundary, vault and transmission gate</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/OTHER-DFE.md">docs/OTHER-DFE.md</a></td><td>Other DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom…)</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/SIMULACAO.md">docs/SIMULACAO.md</a></td><td>Wizard simulation (19/19 PASS)</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/AUDIT.md">docs/AUDIT.md</a></td><td>Honest audit: what the package does and does not do</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/IMPLEMENTAR-EMISSOR.md">docs/IMPLEMENTAR-EMISSOR.md</a></td><td>PHP (sped-nfe) and TS (NFeWizard) skeletons</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/UPDATES.md">docs/UPDATES.md</a></td><td>Last update check</td></tr>
+</table>
+</section>
+
+<section>
+<div class="doacao">
+<h2 style="margin-top:0">Support the project</h2>
+<p>This is a free and open-source project. If it helped you and you can contribute improvements, our Pix key is:</p>
+<p class="pix">leo@venhapix.com</p>
+<p>Any amount is welcome and helps keep the project up to date. Contributing is entirely optional.</p>
+<p><a class="btn teal" href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse">View the project on GitHub</a></p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<p>fiscal-nfe-nfse — MCP v1.4.0, spec 2025-11-25, Release Package No. 010h v1.03 (13/11/2026). MIT License. This project is not affiliated with Receita Federal or the SEFAZ — the endpoints and schemas are public and official, cited with their sources in <code>data/endpoints.json</code>.</p>
+<p>Repository: <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse">github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse</a></p>
+</div>
+</footer>
+</div>
+<script>
+var TITLES={pt:"fiscal-nfe-nfse — MCP e Skills para NF-e, NFC-e e NFS-e Nacional",en:"fiscal-nfe-nfse — MCP and Skills for NF-e, NFC-e and National NFS-e"};
+var DESCS={pt:"MCP e Skills gratuitos e de código aberto com todos os endpoints oficiais da Receita Federal / SEFAZ para emitir NF-e, NFC-e e NFS-e Nacional. PL 010h v1.03, validação XSD oficial, eventos NF-e e monitoramento de atualizações.",en:"Free and open-source MCP and Skills with all official Receita Federal / SEFAZ endpoints for issuing NF-e, NFC-e and National NFS-e. PL 010h v1.03, official XSD validation, NF-e events and update monitoring."};
+function setLang(lang){
+  if(lang!=="pt"&&lang!=="en"){lang="pt";}
+  document.getElementById("lang-pt").hidden=(lang!=="pt");
+  document.getElementById("lang-en").hidden=(lang!=="en");
+  document.documentElement.lang=(lang==="pt")?"pt-BR":"en";
+  document.title=TITLES[lang];
+  var meta=document.querySelector('meta[name="description"]');
+  if(meta){meta.setAttribute("content",DESCS[lang]);}
+  document.getElementById("btn-pt").setAttribute("aria-pressed",lang==="pt"?"true":"false");
+  document.getElementById("btn-en").setAttribute("aria-pressed",lang==="en"?"true":"false");
+  try{localStorage.setItem("fiscal-lang",lang);}catch(e){}
+}
+(function(){
+  var stored=null;
+  try{stored=localStorage.getItem("fiscal-lang");}catch(e){}
+  setLang(stored==="en"?"en":"pt");
+})();
+</script>
 </body>
 </html>

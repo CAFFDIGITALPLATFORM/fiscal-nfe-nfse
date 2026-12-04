@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""send_nfse.py — emite NFS-e Nacional via SEFIN, LOCALMENTE.
+from _i18n import tr  # noqa: E402
+tr("""send_nfse.py — emite NFS-e Nacional via SEFIN, LOCALMENTE.
 
 Monta DPS mínima, assina se xmlsec1 existir (senão DRAFT, sem transmitir),
 compacta GZip+Base64 e faz POST /nfse com mTLS local.
@@ -9,7 +10,7 @@ Uso:
     python3 scripts/local/send_nfse.py --entrada exemplo-nfse-001.json [--dry-run] [--json]
     (entrada JSON em vault/entrada/; crie um com descricao/valor/tomador mascarado no nome)
 Sem vault completo: retorna "vault incompleto".
-"""
+""")
 import argparse
 import base64
 import gzip
@@ -35,14 +36,14 @@ SEFIN = {
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Emite NFS-e Nacional (local, mTLS, sem segredos em log).")
-    ap.add_argument("--entrada", required=True, help="JSON em vault/entrada/ com descricao/valor")
+    ap = argparse.ArgumentParser(description=tr("Emite NFS-e Nacional (local, mTLS, sem segredos em log)."))
+    ap.add_argument("--entrada", required=True, help=tr("JSON em vault/entrada/ com descricao/valor"))
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
     if not vault_completo():
-        print_json(result_erro("vault incompleto", faltando=vault_status()["faltando"]))
+        print_json(result_erro(tr("vault incompleto"), faltando=vault_status()["faltando"]))
         return 2
     try:
         entrada, _ = load_entrada(args.entrada)
@@ -62,7 +63,7 @@ def main():
     # implementada, ela tera de passar por verificar_url_transmissao(),
     # que exige FISCAL_ALLOW_TRANSMISSION=1.)
     if not endpoint_permitido(base + "/nfse", amb):
-        print_json(result_erro("endpoint SEFIN fora da allowlist de transmissao",
+        print_json(result_erro(tr("endpoint SEFIN fora da allowlist de transmissao"),
                                endpoint=base + "/nfse", ambiente=amb))
         return 2
     # DPS mínima — leiaute completo v1.01 deve ser validado pela lib antes de transmitir.
@@ -72,7 +73,7 @@ def main():
            f'<serv><cServ><cTribNac>010701</cTribNac>'
            f'<xDescServ>{entrada.get("descricao","Servico")}</xDescServ></cServ></serv>'
            f'</infDPS></DPS>')
-    print_json(result_erro("DPS minima gerada, mas transmissao real exige DPS completa validada contra XSD v1.01 + assinatura XMLDSig (use nfse-emissor-go / lib). Nada foi transmitido.",
+    print_json(result_erro(tr("DPS minima gerada, mas transmissao real exige DPS completa validada contra XSD v1.01 + assinatura XMLDSig (use nfse-emissor-go / lib). Nada foi transmitido."),
                            modo="DRAFT", endpoint=base + "/nfse", ambiente=amb))
     return 2
 

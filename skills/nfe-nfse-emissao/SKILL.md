@@ -1,5 +1,7 @@
 # Skill: Emissão de NF-e / NFC-e / NFS-e Nacional
 
+> **Idioma / Language:** esta Skill é bilíngue (PT/EN). A versão em inglês está em [`SKILL.en.md`](SKILL.en.md). Documentação em inglês: [`docs/en/`](../../docs/en/) e [`README.en.md`](../../README.en.md). Para responder em inglês, rode o MCP com `FISCAL_LANG=en` e o CLI com `--lang en` — as descrições das tools, as mensagens e o catálogo de endpoints passam a sair em inglês (o padrão é português; valores de máquina — chaves JSON, códigos de status, nomes de campos SEFAZ, URLs e flags de CLI — não mudam de idioma).
+>
 > Use esta skill quando o usuário pedir para emitir, consultar, cancelar,
 > corrigir (CC-e), inutilizar ou manifestar-se sobre NF-e (modelo 55),
 > NFC-e (modelo 65) ou NFS-e Nacional — ou quando pedir endpoints, WSDLs,

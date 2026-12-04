@@ -1,0 +1,349 @@
+{
+  "aviso": "Information only. No document in this list is issued by this package. Documents with status 'parcial' or 'nao_verificado' do NOT have a verified authorization endpoint here — do not invent a URL; check the indicated portal before integrating.",
+  "documentos": [
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "PR",
+        "SP/SVSP",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://cte-homologacao.svrs.rs.gov.br/ws/CTeRecepcaoSincV4/CTeRecepcaoSincV4.asmx",
+      "exemplo_producao": "https://cte.svrs.rs.gov.br/ws/CTeRecepcaoSincV4/CTeRecepcaoSincV4.asmx",
+      "modelo": "57",
+      "nome": "Electronic Transport Document",
+      "obs": "Synchronous reception, one CT-e per call. Other UFs authorize via SVRS or SVSP. MOC: moc.sped.fazenda.pr.gov.br/CTe/.",
+      "portal": "https://www.cte.fazenda.gov.br",
+      "protocolo": "SOAP 1.2 + mTLS ICP-Brasil",
+      "servicos": [
+        "CTeRecepcaoSincV4 (cteRecepcao)",
+        "CTeRecepcaoOSV4",
+        "CTeRecepcaoGTVeV4",
+        "CTeRecepcaoSimpV4",
+        "CTeConsultaV4 (cteConsultaCT)",
+        "CTeStatusServicoV4",
+        "CTeRecepcaoEventoV4"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Cte/Servicos",
+      "sigla": "CTe",
+      "status": "completo",
+      "versao": "4.00"
+    },
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "PR",
+        "SP/SVSP",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://cte-homologacao.svrs.rs.gov.br/ws/CTeRecepcaoOSV4/CTeRecepcaoOSV4.asmx",
+      "exemplo_producao": "https://cte.svrs.rs.gov.br/ws/CTeRecepcaoOSV4/CTeRecepcaoOSV4.asmx",
+      "modelo": "67",
+      "nome": "Electronic Transport Document for Other Services",
+      "obs": "Same portal and authorizers as CT-e 57; dedicated OS reception service.",
+      "portal": "https://www.cte.fazenda.gov.br",
+      "protocolo": "SOAP 1.2 + mTLS ICP-Brasil",
+      "servicos": [
+        "CTeRecepcaoOSV4"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Cte/Servicos",
+      "sigla": "CTeOS",
+      "status": "completo",
+      "versao": "4.00"
+    },
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "PR",
+        "SP/SVSP",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://cte-homologacao.svrs.rs.gov.br/ws/CTeRecepcaoGTVeV4/CTeRecepcaoGTVeV4.asmx",
+      "exemplo_producao": "https://cte.svrs.rs.gov.br/ws/CTeRecepcaoGTVeV4/CTeRecepcaoGTVeV4.asmx",
+      "modelo": "64",
+      "nome": "Electronic Transport of Values Guide",
+      "obs": "GTV-e is received by the GTV-e service inside the CT-e environment.",
+      "portal": "https://www.cte.fazenda.gov.br",
+      "protocolo": "SOAP 1.2 + mTLS ICP-Brasil",
+      "servicos": [
+        "CTeRecepcaoGTVeV4"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Cte/Servicos",
+      "sigla": "GTVe",
+      "status": "completo",
+      "versao": "4.00"
+    },
+    {
+      "autorizadores": [
+        "SVRS (Ambiente Nacional)"
+      ],
+      "exemplo_homologacao": "https://mdfe-homologacao.svrs.rs.gov.br/ws/MDFeRecepcaoSinc/MDFeRecepcaoSinc.asmx",
+      "exemplo_producao": "https://mdfe.svrs.rs.gov.br/ws/MDFeRecepcaoSinc/MDFeRecepcaoSinc.asmx",
+      "modelo": "58",
+      "nome": "Electronic Manifest of Fiscal Documents",
+      "obs": "Single national authorizer (SVRS). MOC 3.00b. Public query by key at dfe-portal.svrs.rs.gov.br/Mdfe.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Mdfe",
+      "protocolo": "SOAP 1.2 + mTLS ICP-Brasil",
+      "servicos": [
+        "MDFeRecepcaoSinc (synchronous; asynchronous batch disabled on 30/06/2024, NT 2024.001)",
+        "MDFeConsulta (mdfeConsultaMDF)",
+        "MDFeStatusServico",
+        "MDFeConsNaoEnc",
+        "MDFeDistribuicaoDFe (mdfeDistDFeInteresse, 1.00)",
+        "MDFeRecepcaoEvento"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Mdfe/Servicos",
+      "sigla": "MDFe",
+      "status": "completo",
+      "versao": "3.00"
+    },
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "PR",
+        "SP",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://bpe-homologacao.svrs.rs.gov.br/ws/bpeRecepcao/bpeRecepcao.asmx",
+      "exemplo_producao": "https://bpe.svrs.rs.gov.br/ws/bpeRecepcao/bpeRecepcao.asmx",
+      "modelo": "63",
+      "nome": "Electronic Passenger Ticket",
+      "obs": "BPeTA (air) released in production at SVRS for all UFs. NT 2026.002 of the Tax Reform implemented at SVRS for BPe.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Bpe",
+      "protocolo": "SOAP + mTLS ICP-Brasil",
+      "servicos": [
+        "BPeRecepcao",
+        "BPeConsulta",
+        "BPeStatusServico",
+        "BPeRecepcaoEvento",
+        "BPeRecepcaoTM (transporte metropolitano)",
+        "BPeRecepcaoTA (air transport, SVRS)"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Bpe/Servicos",
+      "sigla": "BPe",
+      "status": "completo",
+      "versao": "1.00"
+    },
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "PR",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://nf3e-homologacao.svrs.rs.gov.br/ws/nf3eRecepcaoSinc/nf3eRecepcaoSinc.asmx",
+      "exemplo_producao": "https://nf3e.svrs.rs.gov.br/ws/nf3eRecepcaoSinc/nf3eRecepcaoSinc.asmx",
+      "modelo": "66",
+      "nome": "Electronic Electricity Invoice",
+      "obs": "Issued by electricity distributors, not by commerce/services in general. NT 2026.004 (net value) in production on 14/12/2026. Servicos/Documentos/Avisos pages hash-monitored (monitorar.py, P1/P2); a change only warns, the endpoint remains as described.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Nf3e",
+      "protocolo": "SOAP + mTLS ICP-Brasil",
+      "servicos": [
+        "NF3eRecepcaoSinc (nf3eRecepcao)",
+        "NF3eConsulta (nf3eConsultaNF)",
+        "NF3eStatusServico",
+        "NF3eRecepcaoEvento"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Servicos",
+      "sigla": "NF3e",
+      "status": "completo",
+      "versao": "1.00",
+      "fontes_monitoradas": [
+        "https://dfe-portal.svrs.rs.gov.br/Nf3e/Servicos",
+        "https://dfe-portal.svrs.rs.gov.br/Nf3e/Documentos",
+        "https://dfe-portal.svrs.rs.gov.br/Nf3e/Avisos"
+      ]
+    },
+    {
+      "autorizadores": [
+        "MG",
+        "MS",
+        "MT",
+        "SVRS"
+      ],
+      "exemplo_homologacao": "https://nfcom-homologacao.svrs.rs.gov.br/WS/NFComRecepcao/NFComRecepcao.asmx",
+      "exemplo_producao": "https://nfcom.svrs.rs.gov.br/WS/NFComRecepcao/NFComRecepcao.asmx",
+      "modelo": "62",
+      "nome": "Electronic Communication Services Invoice",
+      "obs": "For communication/telecom providers. IBS/CBS mandatory since 01/10/2026 (Act 4/2026). Servicos/Documentos/Avisos pages hash-monitored (monitorar.py, P1/P2); a change only warns, the endpoint remains as described.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Nfcom",
+      "protocolo": "SOAP + mTLS ICP-Brasil",
+      "servicos": [
+        "NFComRecepcao",
+        "NFComConsulta",
+        "NFComStatusServico",
+        "NFComRecepcaoEvento"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Nfcom/Servicos",
+      "sigla": "NFCom",
+      "status": "completo",
+      "versao": "1.00",
+      "fontes_monitoradas": [
+        "https://dfe-portal.svrs.rs.gov.br/Nfcom/Servicos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfcom/Documentos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfcom/Avisos"
+      ]
+    },
+    {
+      "autorizadores": [
+        "Not verified"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": "99",
+      "nome": "Electronic Content Declaration",
+      "obs": "The DCe portal exists on the SVRS hub. IBS/CBS mandatory since 03/08/2026 (Act 4/2026). Authorization endpoints NOT verified — check the services page before integrating.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Dce",
+      "protocolo": "Not verified",
+      "servicos": [
+        "Not verified — services page not read in this session"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Dce/Servicos",
+      "sigla": "DCe",
+      "status": "parcial",
+      "versao": null
+    },
+    {
+      "autorizadores": [
+        "SVRS (cited in NTs 2026.002/2026.004)"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": "75",
+      "nome": "Electronic Water and Sanitation Invoice",
+      "obs": "New Tax Reform document. NT 2026.004 (net value) in production on 14/12/2026; IBS/CBS mandatory from 01/01/2027 (Act 7/2026 postponed from 01/12/2026). Endpoints NOT verified. Servicos/Documentos/Avisos pages hash-monitored (monitorar.py, P1/P2); a change only warns, the endpoint remains as described.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Nfag",
+      "protocolo": "Not verified",
+      "servicos": [
+        "Not verified — services page not read in this session"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Nfag/Servicos",
+      "sigla": "NFAg",
+      "status": "parcial",
+      "versao": null,
+      "fontes_monitoradas": [
+        "https://dfe-portal.svrs.rs.gov.br/Nfag/Servicos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfag/Documentos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfag/Avisos"
+      ]
+    },
+    {
+      "autorizadores": [
+        "SVRS (cited in NTs 2026.002/2026.004)"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": "76",
+      "nome": "Electronic Gas Invoice",
+      "obs": "New Tax Reform document. NT 2026.004 in production on 14/12/2026; IBS/CBS mandatory from 01/01/2027 (Act 7/2026). Endpoints NOT verified. Servicos/Documentos/Avisos pages hash-monitored (monitorar.py, P1/P2); a change only warns, the endpoint remains as described.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Nfgas",
+      "protocolo": "Not verified",
+      "servicos": [
+        "Not verified — services page not read in this session"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Servicos",
+      "sigla": "NFGas",
+      "status": "parcial",
+      "versao": null,
+      "fontes_monitoradas": [
+        "https://dfe-portal.svrs.rs.gov.br/Nfgas/Servicos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfgas/Documentos",
+        "https://dfe-portal.svrs.rs.gov.br/Nfgas/Avisos"
+      ]
+    },
+    {
+      "autorizadores": [
+        "Not verified"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": "77",
+      "nome": "Electronic Real Estate Sale Invoice",
+      "obs": "NT 2026.001 v1.00 with production deployment on 14/12/2026; code table in Technical Report 2026.003 v1.00 (30/10/2026). IBS/CBS mandatory from 01/03/2027 (Act 7/2026). Endpoints NOT verified.",
+      "portal": "https://dfe-portal.svrs.rs.gov.br/Nfabi",
+      "protocolo": "Not verified",
+      "servicos": [
+        "Not verified — services page not read in this session"
+      ],
+      "servicos_pagina": "https://dfe-portal.svrs.rs.gov.br/Nfabi/Servicos",
+      "sigla": "NFABI",
+      "status": "parcial",
+      "versao": null
+    },
+    {
+      "autorizadores": [
+        "Not verified"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": null,
+      "nome": "Electronic Road Operation Service Invoice",
+      "obs": "Listed in Joint Act 1/2025 (adopted by the IBS/CBS regulations) and in Act 4/2026 (since 03/08/2026). No authorization portal or public endpoint verified in this session.",
+      "portal": "https://www.gov.br/nfse",
+      "protocolo": "Not verified",
+      "servicos": [
+        "Not verified"
+      ],
+      "servicos_pagina": null,
+      "sigla": "NFSeVia",
+      "status": "nao_verificado",
+      "versao": null
+    },
+    {
+      "autorizadores": [
+        "Not verified"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": null,
+      "nome": "Declaration of Specific Regimes",
+      "obs": "It is not a SOAP authorization DF-e: it is a declaration (financial sectors, health plans, prize draws) with technical documentation published by CGIBS/RFB. No submission endpoint verified in this session.",
+      "portal": "https://www.cgibs.gov.br",
+      "protocolo": "Not verified",
+      "servicos": [
+        "Taxpayer Table Events (since 01/10/2026); Monthly Periodic Events (since 15/11/2026, first delivery with October/2026 data); other events since 01/01/2027"
+      ],
+      "servicos_pagina": null,
+      "sigla": "DeRE",
+      "status": "nao_verificado",
+      "versao": null
+    },
+    {
+      "autorizadores": [
+        "Not verified"
+      ],
+      "exemplo_homologacao": null,
+      "exemplo_producao": null,
+      "modelo": null,
+      "nome": "Import Shipment Declaration / Single Import Declaration",
+      "obs": "Import documents (Portal Unico Siscomex), not from the SEFAZ/SVRS environment. DIR since 01/10/2026 and Duimp since 01/01/2027 on the IBS/CBS schedule (Act 4/2026). Out of this package's scope; endpoints not verified.",
+      "portal": "https://www.gov.br/receitafederal",
+      "protocolo": "Not verified",
+      "servicos": [
+        "Not verified"
+      ],
+      "servicos_pagina": null,
+      "sigla": "DIR/Duimp",
+      "status": "nao_verificado",
+      "versao": null
+    }
+  ],
+  "fonte": "SVRS Portal (dfe-portal.svrs.rs.gov.br) — Web Services List pages read on 03/12/2026 + Joint Act RFB/CGIBS 1/2025 and 4/2026 (IBS/CBS schedule) + MOC Online (moc.sped.fazenda.pr.gov.br)",
+  "gerado_em": "2026-12-03",
+  "pacote": "fiscal-nfe-nfse",
+  "resumo": {
+    "completo": 7,
+    "nao_verificado": 3,
+    "parcial": 4,
+    "total": 14
+  }
+}

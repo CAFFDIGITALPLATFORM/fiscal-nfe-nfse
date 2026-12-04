@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""sign_nfe.py — monta XML NF-e 55 a partir de vault/entrada/*.json.
+from _i18n import tr  # noqa: E402
+tr("""sign_nfe.py — monta XML NF-e 55 a partir de vault/entrada/*.json.
 
 Lê vault.yaml + certificado.pfx LOCALMENTE (fora do contexto da IA).
 Nunca imprime senha, token, .pfx ou CNPJ completo — só chave mascarada.
@@ -14,7 +15,7 @@ Uso:
     python3 scripts/local/sign_nfe.py --entrada exemplo-nfe-001.json [--dry-run] [--json]
 Saída: vault/saida/<numero>-draft.xml  ou  vault/saida/<numero>-assinado.xml
        + JSON redigido no stdout.
-"""
+""")
 import argparse
 import hashlib
 import json
@@ -33,8 +34,8 @@ from _vault_common import (  # noqa: E402
 
 
 def _layout_para_entrada(cfg, entrada):
-    """Layout da empresa para gerar o XML: empresa-padrao.json se existir,
-    senao um layout padrao montado a partir de vault.yaml (placeholders)."""
+    tr("""Layout da empresa para gerar o XML: empresa-padrao.json se existir,
+    senao um layout padrao montado a partir de vault.yaml (placeholders).""")
     try:
         from layout_formulator import load_layout, validate_layout  # noqa
         layout, _ = load_layout("empresa-padrao.json")
@@ -55,15 +56,15 @@ def _layout_para_entrada(cfg, entrada):
             "crt": "1",
         },
         "campos_personalizados": [],
-        "observacao_padrao": "Nota emitida em homologacao - sem valor fiscal.",
+        "observacao_padrao": tr("Nota emitida em homologacao - sem valor fiscal."),
         "regime_tributario": {"crt": "1"},
         "ibs_cbs": {"pIBS": 0.1, "pCBS": 0.9, "CST": "000", "cClassTrib": "000001"},
     }
 
 
 def _normalizar_entrada(entrada):
-    """Entrada simples (produto/valor) -> formato do layout_formulator
-    (destinatario + itens), com placeholders 999... quando ausentes."""
+    tr("""Entrada simples (produto/valor) -> formato do layout_formulator
+    (destinatario + itens), com placeholders 999... quando ausentes.""")
     ent = dict(entrada)
     if not ent.get("destinatario"):
         ent["destinatario"] = {"nome": "CLIENTE EXEMPLO LTDA",
@@ -79,14 +80,14 @@ def _normalizar_entrada(entrada):
 
 
 def build_xml(cfg, entrada):
-    """XML NF-e 4.00 conforme o leiaute oficial do PL_010h v1.03.
+    tr("""XML NF-e 4.00 conforme o leiaute oficial do PL_010h v1.03.
 
     Delega para layout_formulator.build_xml (o mesmo codigo usado pelo
     editor/adaptador): cNF, cEAN, gIBSCBS, ICMSTot completo, dhEmi no
     formato do XSD e cDV mod-11. O XML sai DRAFT (sem <Signature>) —
     assine antes de transmitir. O unico erro esperado contra o XSD
     oficial e a falta de <Signature>.
-    """
+    """)
     from layout_formulator import build_xml as _build_layout_xml
     layout = _layout_para_entrada(cfg, entrada)
     xml_text, chave, _resumo, _total = _build_layout_xml(
@@ -95,10 +96,10 @@ def build_xml(cfg, entrada):
 
 
 def _build_xml_minimo_legado(cfg, entrada):
-    """LEGADO — XML minimo, estrutural, NAO conforme o PL_010h.
+    tr("""LEGADO — XML minimo, estrutural, NAO conforme o PL_010h.
     Mantido apenas como referencia; build_xml() nao o usa mais.
     Nao transmitir XML gerado por esta funcao: o XSD oficial o rejeita
-    (faltam cNF, cEAN, imposto, transp, pag, ICMSTot completo)."""
+    (faltam cNF, cEAN, imposto, transp, pag, ICMSTot completo).""")
     numero = int(entrada.get("numero", 1))
     serie = int(entrada.get("serie", 1))
     uf = entrada.get("uf") or cfg.get("uf", "SP")
@@ -140,14 +141,14 @@ def _build_xml_minimo_legado(cfg, entrada):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Monta XML NF-e a partir de vault/entrada/*.json (local, sem segredos em log).")
-    ap.add_argument("--entrada", required=True, help="Nome do JSON em vault/entrada/, ex.: exemplo-nfe-001.json")
-    ap.add_argument("--dry-run", action="store_true", help="Só valida vault+entrada, não grava XML.")
-    ap.add_argument("--json", action="store_true", help="Saída em JSON redigido.")
+    ap = argparse.ArgumentParser(description=tr("Monta XML NF-e a partir de vault/entrada/*.json (local, sem segredos em log)."))
+    ap.add_argument("--entrada", required=True, help=tr("Nome do JSON em vault/entrada/, ex.: exemplo-nfe-001.json"))
+    ap.add_argument("--dry-run", action="store_true", help=tr("Só valida vault+entrada, não grava XML."))
+    ap.add_argument("--json", action="store_true", help=tr("Saída em JSON redigido."))
     args = ap.parse_args()
 
     if not vault_completo():
-        print_json(result_erro("vault incompleto", faltando=vault_status()["faltando"]))
+        print_json(result_erro(tr("vault incompleto"), faltando=vault_status()["faltando"]))
         return 2
     try:
         entrada, _ = load_entrada(args.entrada)
@@ -183,7 +184,7 @@ def main():
         arquivo=str(out_file.name),
         chave_mascarada=mask_chave(chave),
         cnpj_mascarado=mask_cnpj(cfg.get("cnpj", "")),
-        aviso=None if signed else "XML NAO ASSINADO (DRAFT): xmlsec1 nao encontrado. Assine com sped-nfe/NFeWizard antes de transmitir. Nao transmita DRAFT."))
+        aviso=None if signed else tr("XML NAO ASSINADO (DRAFT): xmlsec1 nao encontrado. Assine com sped-nfe/NFeWizard antes de transmitir. Nao transmita DRAFT.")))
     return 0
 
 

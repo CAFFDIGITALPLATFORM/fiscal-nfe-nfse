@@ -1,5 +1,7 @@
 # Atualizacoes — ultimo check (monitoramento por hash)
 
+> **Idioma:** o resumo gerado pelo monitoramento (`resumo`, `sinais`, `recomendacao` em `data/last_check.json` e `data/changes.json`) é registrado sempre em português, qualquer que seja o idioma escolhido — é o registro histórico do check. As mensagens do próprio `monitorar.py` e do MCP seguem o idioma escolhido (`FISCAL_LANG`).
+
 Data do check: 2026-12-03
 Status: **UNKNOWN**
 PL local: 010h v1.03 (13/11/2026)

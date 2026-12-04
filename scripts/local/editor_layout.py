@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""editor_layout.py — operações do editor XML visual sobre vault/layouts/ e vault/saida/ (LOCAL).
+from _i18n import tr  # noqa: E402
+tr("""editor_layout.py — operações do editor XML visual sobre vault/layouts/ e vault/saida/ (LOCAL).
 
 Só este script (e os demais em scripts/local/) lê/escreve vault/.
 A IA/MCP nunca veem senha, .pfx, token CSC ou conteúdo da vault: o MCP
@@ -13,7 +14,7 @@ Subcomandos:
     --validar-xml <nome.xml>  valida tags obrigatórias NF-e 4.00 (PL 010h)
                               de um XML em vault/saida/
     --json  saída em JSON redigido.
-"""
+""")
 import argparse
 import json
 import re
@@ -45,7 +46,7 @@ def listar():
                 "campos_personalizados": len(data.get("campos_personalizados", []) or []),
             })
         except Exception:
-            layouts.append({"nome": path.name, "erro": "layout invalido (JSON quebrado)"})
+            layouts.append({"nome": path.name, "erro": tr("layout invalido (JSON quebrado)")})
     return result_ok(layouts=layouts, total=len(layouts))
 
 
@@ -77,9 +78,9 @@ def salvar(nome):
     try:
         layout = json.loads(raw)
     except Exception:
-        return result_erro("stdin nao e um JSON valido de layout")
+        return result_erro(tr("stdin nao e um JSON valido de layout"))
     if not isinstance(layout, dict):
-        return result_erro("layout deve ser um objeto JSON")
+        return result_erro(tr("layout deve ser um objeto JSON"))
     # Rejeita CNPJ/CPF reais (só placeholder 999... é aceito) e segredos.
     empresa = layout.get("empresa", {}) or {}
     for campo in ("cnpj", "cpf"):
@@ -101,7 +102,7 @@ def salvar(nome):
 
 def validar_xml(nome):
     if not nome or "/" in nome or "\\" in nome or ".." in nome or not nome.endswith(".xml"):
-        return result_erro("arquivo invalido: use só o nome .xml em vault/saida/")
+        return result_erro(tr("arquivo invalido: use só o nome .xml em vault/saida/"))
     path = (SAIDA / nome).resolve()
     if path.parent != SAIDA.resolve() or not path.exists():
         return result_erro(f"XML nao encontrado em vault/saida/: {nome}")
@@ -127,16 +128,16 @@ def validar_xml(nome):
                      tags_presentes=presentes, tags_faltando=faltando,
                      itens=len(det), itens_com_ibscbs=len(ibscbs),
                      assinado=tem_assinatura,
-                     aviso=None if ok else "XML incompleto: valide contra o XSD do PL_010h antes de transmitir.",
-                     observacao="DRAFT nao-assinado nao pode ser transmitido." if not tem_assinatura else "")
+                     aviso=None if ok else tr("XML incompleto: valide contra o XSD do PL_010h antes de transmitir."),
+                     observacao=tr("DRAFT nao-assinado nao pode ser transmitido.") if not tem_assinatura else "")
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Editor XML visual — operacoes locais sobre layouts e XMLs (sem segredos).")
+    ap = argparse.ArgumentParser(description=tr("Editor XML visual — operacoes locais sobre layouts e XMLs (sem segredos)."))
     ap.add_argument("--listar", action="store_true")
-    ap.add_argument("--carregar", help="Nome do layout em vault/layouts/")
-    ap.add_argument("--salvar", help="Nome do layout a gravar (JSON via stdin)")
-    ap.add_argument("--validar-xml", help="Nome do XML em vault/saida/")
+    ap.add_argument("--carregar", help=tr("Nome do layout em vault/layouts/"))
+    ap.add_argument("--salvar", help=tr("Nome do layout a gravar (JSON via stdin)"))
+    ap.add_argument("--validar-xml", help=tr("Nome do XML em vault/saida/"))
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     if args.listar:

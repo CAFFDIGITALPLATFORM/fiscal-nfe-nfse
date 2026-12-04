@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""layout_formulator.py — formulador de layout de notas da empresa (LOCAL).
+from _i18n import tr  # noqa: E402
+tr("""layout_formulator.py — formulador de layout de notas da empresa (LOCAL).
 
 Só este script (e os demais em scripts/local/) lê vault/. A IA/MCP nunca
 veem senha, .pfx, token CSC ou conteúdo da vault. O MCP só passa nomes
@@ -25,7 +26,7 @@ Uso:
     python3 scripts/local/layout_formulator.py --layout empresa-padrao.json \
         --entrada exemplo-nfe-001.json [--saida 1-layout.xml] [--dry-run] [--json]
     python3 scripts/local/layout_formulator.py --gerar-esqueleto [--layout empresa-padrao.json]
-"""
+""")
 import argparse
 import hashlib
 import json
@@ -75,14 +76,14 @@ UF_CODIGO = {
 
 
 def safe_layout_name(name):
-    """Nome de layout: só basename .json dentro de vault/layouts/."""
+    tr("""Nome de layout: só basename .json dentro de vault/layouts/.""")
     if not name or "/" in name or "\\" in name or ".." in name:
-        raise ValueError("layout invalido: use só o nome, ex.: empresa-padrao.json")
+        raise ValueError(tr("layout invalido: use só o nome, ex.: empresa-padrao.json"))
     if not name.endswith(".json"):
-        raise ValueError("layout deve terminar em .json")
+        raise ValueError(tr("layout deve terminar em .json"))
     path = (LAYOUTS / name).resolve()
     if path.parent != LAYOUTS.resolve():
-        raise ValueError("layout fora de vault/layouts/")
+        raise ValueError(tr("layout fora de vault/layouts/"))
     return path
 
 
@@ -92,12 +93,12 @@ def load_layout(name):
         raise FileNotFoundError(f"layout nao encontrado em vault/layouts/: {name}")
     layout = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(layout, dict):
-        raise ValueError("layout deve ser um objeto JSON")
+        raise ValueError(tr("layout deve ser um objeto JSON"))
     return layout, path
 
 
 def validate_layout(layout):
-    """Rejeita layout com segredo ou com campo personalizado proibido."""
+    tr("""Rejeita layout com segredo ou com campo personalizado proibido.""")
     for key in layout:
         if str(key).lower() in SENSITIVE_LAYOUT_KEYS:
             raise ValueError(f"layout rejeitado: chave sensivel '{key}' nao pode estar no layout")
@@ -123,7 +124,7 @@ def validate_layout(layout):
     _scan(layout)
     campos = layout.get("campos_personalizados", [])
     if not isinstance(campos, list):
-        raise ValueError("campos_personalizados deve ser uma lista")
+        raise ValueError(tr("campos_personalizados deve ser uma lista"))
     for i, campo in enumerate(campos):
         if not isinstance(campo, dict):
             raise ValueError(f"campos_personalizados[{i}] deve ser um objeto")
@@ -143,7 +144,7 @@ def validate_layout(layout):
 
 
 def validate_entrada(entrada):
-    """Campos obrigatórios NF-e 4.00 (PL 010h) na entrada da nota."""
+    tr("""Campos obrigatórios NF-e 4.00 (PL 010h) na entrada da nota.""")
     faltando = []
     for campo in ("numero", "serie", "uf", "modelo"):
         if entrada.get(campo) in (None, ""):
@@ -166,7 +167,7 @@ def validate_entrada(entrada):
     if entrada.get("valor") in (None, "") and not itens:
         faltando.append("valor")
     if faltando:
-        raise ValueError("entrada incompleta — faltam campos obrigatorios NF-e 4.00: " + ", ".join(faltando))
+        raise ValueError(tr("entrada incompleta — faltam campos obrigatorios NF-e 4.00: ") + ", ".join(faltando))
     return True
 
 
@@ -182,7 +183,7 @@ def normalizar_itens(entrada):
 
 
 def dv_chave_mod11(chave43):
-    """DV da chave de acesso (mod-11, pesos 2..9 da direita para a esquerda)."""
+    tr("""DV da chave de acesso (mod-11, pesos 2..9 da direita para a esquerda).""")
     soma, peso = 0, 2
     for dig in reversed(chave43):
         soma += int(dig) * peso
@@ -193,26 +194,26 @@ def dv_chave_mod11(chave43):
 
 
 def dh_brasil():
-    """Data-hora no formato TDateTimeUTC do XSD: YYYY-MM-DDTHH:MM:SS-03:00
-    (sem microssegundos; o XSD rejeita fração de segundo e +00:00)."""
+    tr("""Data-hora no formato TDateTimeUTC do XSD: YYYY-MM-DDTHH:MM:SS-03:00
+    (sem microssegundos; o XSD rejeita fração de segundo e +00:00).""")
     from datetime import timedelta
     return datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%dT%H:%M:%S-03:00")
 
 
 def sanitizar_texto_livre(texto):
-    """TString do XSD só aceita caracteres até U+00FF: troca travessão
-    por hífen e remove o que estiver fora do intervalo."""
+    tr("""TString do XSD só aceita caracteres até U+00FF: troca travessão
+    por hífen e remove o que estiver fora do intervalo.""")
     return "".join(c if ord(c) <= 0xFF else "-" for c in str(texto)).replace("—", "-").replace("–", "-")
 
 
 def build_xml(layout, entrada, cfg):
-    """XML NF-e 4.00 conforme o leiaute oficial do PL_010h v1.03.
+    tr("""XML NF-e 4.00 conforme o leiaute oficial do PL_010h v1.03.
 
     Ordem dos elementos e grupos seguem leiauteNFe_v4.00.xsd oficial
     (ZIP enviado por Leonardo, 03/12/2026). A chave é estrutural
     (hash), mas o cDV é calculado por mod-11 e o cNF é derivado dela.
     O XML sai DRAFT (sem <Signature>) — assine antes de transmitir.
-    """
+    """)
     empresa = layout.get("empresa", {})
     numero = int(entrada.get("numero", 1))
     serie = int(entrada.get("serie", 1))
@@ -453,14 +454,14 @@ def build_xml(layout, entrada, cfg):
                    "vIBS": round(total_valor * p_ibs / 100, 2),
                    "vCBS": round(total_valor * p_cbs / 100, 2)},
         "ibs_cbs": {"pIBS": p_ibs, "pCBS": p_cbs,
-                    "nota": "Aliquotas de teste 2026 (IBS 0,1% + CBS 0,9%). CBS 2027 a confirmar pelo Senado ate 15/12/2026."},
+                    "nota": tr("Aliquotas de teste 2026 (IBS 0,1% + CBS 0,9%). CBS 2027 a confirmar pelo Senado ate 15/12/2026.")},
         "campos_personalizados_aplicados": aplicados,
         "observacao_padrao": layout.get("observacao_padrao", ""),
     }
     return xml_text, chave, resumo, total_valor
 
 
-ESQUELETO_PHP = """<?php
+ESQUELETO_PHP = tr("""<?php
 // Esqueleto gerado por layout_formulator.py --gerar-esqueleto
 // Emissor NF-e com o layout '{layout}' (empresa) + sped-nfe.
 // NÃO transmite sozinho: complete os dados, valide o XSD do PL_010h
@@ -488,9 +489,9 @@ echo $tools->sefazStatus(); // status do servico antes de emitir
 //    em vault/saida/<numero>-layout.xml) e valide:
 //    $tools->signNFe($xml); $tools->sefazEnviaLote([$xmlAssinado], '1', 1);
 // 3. Guarde XML autorizado + protocolo. Eventos: sefazCancela / sefazCCe.
-"""
+""")
 
-ESQUELETO_TS = """// Esqueleto gerado por layout_formulator.py --gerar-esqueleto
+ESQUELETO_TS = tr("""// Esqueleto gerado por layout_formulator.py --gerar-esqueleto
 // Emissor NF-e com o layout '{layout}' (empresa) + NFeWizard (TypeScript).
 // Rode SEMPRE em homologacao (ambiente: 2) primeiro.
 import NFeWizard from 'nfewizard-io';
@@ -511,7 +512,7 @@ await nfeWizard.NFE_ConsultaStatusServico();
 //   await nfeWizard.NFE_SchemaValidate(xmlEnviNFe, 'NFEAutorizacao');
 //   await nfeWizard.NFE_Autorizacao(xmlEnviNFe);
 // Guarde o XML autorizado + protocolo.
-"""
+""")
 
 
 def gerar_esqueleto(layout_nome, layout):
@@ -587,13 +588,13 @@ oficial via `validar_xml_xsd`). O editor não carrega vault, .pfx ou senha.
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Formulador de layout NF-e da empresa (local, sem segredos em log).")
-    ap.add_argument("--layout", default="empresa-padrao.json", help="Nome do layout em vault/layouts/")
-    ap.add_argument("--entrada", help="Nome do JSON em vault/entrada/")
-    ap.add_argument("--saida", help="Nome do XML em vault/saida/ (padrao: <numero>-layout.xml)")
-    ap.add_argument("--dry-run", action="store_true", help="Só valida layout+entrada, não grava XML.")
-    ap.add_argument("--json", action="store_true", help="Saída em JSON redigido.")
-    ap.add_argument("--gerar-esqueleto", action="store_true", help="Gera docs/IMPLEMENTAR-EMISSOR.md e sai.")
+    ap = argparse.ArgumentParser(description=tr("Formulador de layout NF-e da empresa (local, sem segredos em log)."))
+    ap.add_argument("--layout", default="empresa-padrao.json", help=tr("Nome do layout em vault/layouts/"))
+    ap.add_argument("--entrada", help=tr("Nome do JSON em vault/entrada/"))
+    ap.add_argument("--saida", help=tr("Nome do XML em vault/saida/ (padrao: <numero>-layout.xml)"))
+    ap.add_argument("--dry-run", action="store_true", help=tr("Só valida layout+entrada, não grava XML."))
+    ap.add_argument("--json", action="store_true", help=tr("Saída em JSON redigido."))
+    ap.add_argument("--gerar-esqueleto", action="store_true", help=tr("Gera docs/IMPLEMENTAR-EMISSOR.md e sai."))
     args = ap.parse_args()
 
     try:
@@ -609,7 +610,7 @@ def main():
         return 0
 
     if not args.entrada:
-        print_json(result_erro("--entrada é obrigatório (nome do JSON em vault/entrada/)"))
+        print_json(result_erro(tr("--entrada é obrigatório (nome do JSON em vault/entrada/)")))
         return 2
     try:
         entrada, _ = load_entrada(args.entrada)
@@ -634,10 +635,10 @@ def main():
     SAIDA.mkdir(parents=True, exist_ok=True)
     out_name = args.saida or f"{entrada.get('numero', 1)}-layout.xml"
     if "/" in out_name or ".." in out_name or not out_name.endswith(".xml"):
-        print_json(result_erro("saida invalida: use só o nome .xml em vault/saida/"))
+        print_json(result_erro(tr("saida invalida: use só o nome .xml em vault/saida/")))
         return 2
     out_path = SAIDA / out_name
-    out_path.write_text("<!-- DRAFT — XML NAO ASSINADO. Assine com xmlsec1/sped-nfe/NFeWizard antes de transmitir. -->\n" + xml_text, encoding="utf-8")
+    out_path.write_text(tr("<!-- DRAFT — XML NAO ASSINADO. Assine com xmlsec1/sped-nfe/NFeWizard antes de transmitir. -->\n") + xml_text, encoding="utf-8")
     # Validacao XSD oficial (PL_010h) do XML gerado — melhor esforco:
     # nunca impede a geracao, mas o resultado vai no JSON.
     validacao = None
@@ -648,11 +649,11 @@ def main():
                        capture_output=True, text=True, timeout=60)
         validacao = json.loads((proc.stdout or "").strip())
     except Exception:
-        validacao = {"status": "erro", "erro": "validate_xsd.py nao executou"}
+        validacao = {"status": "erro", "erro": tr("validate_xsd.py nao executou")}
     print_json(result_ok(modo="DRAFT", layout=args.layout, entrada=args.entrada,
                          arquivo=out_name, chave_mascarada=mask_chave(chave),
                          valor_total=total, resumo=resumo, validacao_xsd=validacao,
-                         aviso="XML NAO ASSINADO (DRAFT). Valide contra o XSD do PL_010h e assine antes de transmitir."))
+                         aviso=tr("XML NAO ASSINADO (DRAFT). Valide contra o XSD do PL_010h e assine antes de transmitir.")))
     return 0
 
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""monitorar.py — monitoramento por hash das fontes fiscais oficiais (P1).
+from _i18n import tr  # noqa: E402
+tr("""monitorar.py — monitoramento por hash das fontes fiscais oficiais (P1).
 
 Mecanismo adaptado do catalog.py do pacote externo (GET + SHA-256 do
 conteudo normalizado + snapshots.json + changes.json), SEM copiar os
@@ -19,7 +20,7 @@ Uso:
 Grava: data/snapshots.json, data/changes.json, data/last_check.json,
 docs/UPDATES.md. Somente leitura publica; nunca transmite nota, nunca
 le vault/, nunca usa certificado. Stdlib only.
-"""
+""")
 import argparse
 import hashlib
 import json
@@ -49,92 +50,92 @@ USER_AGENT = "fiscal-nfe-nfse-monitor/1.0 (leitura publica; sem certificado)"
 FONTES = [
     {"id": "nfe-schemas", "familia": "NF-e/NFC-e", "kind": "schemas_pl",
      "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=BMPFMBoln3w=",
-     "nota": "Pagina de Schemas XML do portal NF-e (PL corrente 010h v1.03)."},
+     "nota": tr("Pagina de Schemas XML do portal NF-e (PL corrente 010h v1.03).")},
     {"id": "nfe-webservices", "familia": "NF-e/NFC-e", "kind": "official_catalog",
      "url": "https://www.nfe.fazenda.gov.br/portal/webservices.aspx",
-     "nota": "Relacao de Servicos Web (so producao, 15 autorizadores)."},
+     "nota": tr("Relacao de Servicos Web (so producao, 15 autorizadores).")},
     {"id": "nfe-homologacao-portal", "familia": "NF-e/NFC-e", "kind": "official_catalog",
      "url": "https://hom.nfe.fazenda.gov.br/portal/webServices.aspx?tipoConteudo=OUC/YVNWZfo=",
-     "nota": "Portal de homologacao NF-e (pagina de servicos). Fonte do pacote externo."},
+     "nota": tr("Portal de homologacao NF-e (pagina de servicos). Fonte do pacote externo.")},
     {"id": "nfe-docs", "familia": "NF-e/NFC-e", "kind": "official_docs",
      "url": "https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=ndIjl+iEFdE=",
-     "nota": "Lista de Manuais do portal NF-e."},
+     "nota": tr("Lista de Manuais do portal NF-e.")},
     {"id": "nfe-notes", "familia": "NF-e/NFC-e", "kind": "official_news",
      "url": "https://www.nfe.fazenda.gov.br/portal/informe.aspx?ehCTG=false&page=0&pagesize=30",
-     "nota": "Informes do portal NF-e. Fonte do pacote externo."},
+     "nota": tr("Informes do portal NF-e. Fonte do pacote externo.")},
     {"id": "svrs-nfe-servicos", "familia": "NF-e/NFC-e", "kind": "official_catalog",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nfe/Servicos",
-     "nota": "Portal SVRS NF-e: producao + homologacao, 160 linhas."},
+     "nota": tr("Portal SVRS NF-e: producao + homologacao, 160 linhas.")},
     {"id": "cte-svrs", "familia": "CT-e", "kind": "official_catalog",
      "url": "https://dfe-portal.svrs.rs.gov.br/Cte/Servicos",
-     "nota": "Portal SVRS CT-e (servicos)."},
+     "nota": tr("Portal SVRS CT-e (servicos).")},
     {"id": "mdfe-svrs", "familia": "MDF-e", "kind": "official_catalog",
      "url": "https://dfe-portal.svrs.rs.gov.br/Mdfe/Servicos",
-     "nota": "Portal SVRS MDF-e (servicos)."},
+     "nota": tr("Portal SVRS MDF-e (servicos).")},
     {"id": "bpe-svrs", "familia": "BP-e", "kind": "official_catalog",
      "url": "https://dfe-portal.svrs.rs.gov.br/Bpe/Servicos",
-     "nota": "Portal SVRS BP-e (servicos)."},
+     "nota": tr("Portal SVRS BP-e (servicos).")},
     {"id": "nfse-docs", "familia": "NFS-e nacional", "kind": "official_docs",
      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
-     "nota": "Documentacao tecnica NFS-e (gov.br). Fonte do pacote externo."},
+     "nota": tr("Documentacao tecnica NFS-e (gov.br). Fonte do pacote externo.")},
     {"id": "nfse-api-matrix", "familia": "NFS-e nacional", "kind": "official_catalog",
      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/apis-prod-restrita-e-producao",
-     "nota": "Matriz de APIs NFS-e (prod. restrita e producao). Fonte do pacote externo."},
+     "nota": tr("Matriz de APIs NFS-e (prod. restrita e producao). Fonte do pacote externo.")},
     {"id": "sefin-docs", "familia": "NFS-e nacional", "kind": "openapi_index",
      "url": "https://sefin.nfse.gov.br/SefinNacional/docs/index",
-     "nota": "Swagger SEFIN Nacional (producao)."},
+     "nota": tr("Swagger SEFIN Nacional (producao).")},
     {"id": "sefin-docs-restrita", "familia": "NFS-e nacional", "kind": "openapi_index",
      "url": "https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/docs/index",
-     "nota": "Swagger SEFIN Nacional (producao restrita / testes)."},
+     "nota": tr("Swagger SEFIN Nacional (producao restrita / testes).")},
     {"id": "adn-docs", "familia": "NFS-e nacional", "kind": "openapi_index",
      "url": "https://adn.nfse.gov.br/docs/index.html",
-     "nota": "Swagger ADN (producao). Fonte do pacote externo."},
+     "nota": tr("Swagger ADN (producao). Fonte do pacote externo.")},
     {"id": "adn-docs-restrita", "familia": "NFS-e nacional", "kind": "openapi_index",
      "url": "https://adn.producaorestrita.nfse.gov.br/docs/index.html",
-     "nota": "Swagger ADN (producao restrita). Fonte do pacote externo."},
+     "nota": tr("Swagger ADN (producao restrita). Fonte do pacote externo.")},
     {"id": "receita-rtc", "familia": "Reforma Tributaria", "kind": "official_news",
      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/julho/receita-federal-e-comite-gestor-do-ibs-publicam-o-cronograma-de-implementacao-dos-documentos-fiscais-eletronicos-da-reforma-tributaria-do-consumo",
-     "nota": "Cronograma RTC (Receita/CGIBS). Fonte do pacote externo."},
+     "nota": tr("Cronograma RTC (Receita/CGIBS). Fonte do pacote externo.")},
     {"id": "cte-notes", "familia": "CT-e", "kind": "official_docs",
      "url": "https://www.cte.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=Y0nErnoZpsg=",
-     "nota": "Notas tecnicas CT-e. Fonte do pacote externo."},
+     "nota": tr("Notas tecnicas CT-e. Fonte do pacote externo.")},
     # P2 — NFCom / NF3e / NFAg / NFGas (SVRS: Servicos, Documentos, Avisos).
     {"id": "nfcom-services", "familia": "NFCom", "kind": "official_catalog",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nfcom/Servicos",
-     "nota": "P2: portal SVRS NFCom — servicos."},
+     "nota": tr("P2: portal SVRS NFCom — servicos.")},
     {"id": "nfcom-docs", "familia": "NFCom", "kind": "official_docs",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nfcom/Documentos",
-     "nota": "P2: portal SVRS NFCom — documentos."},
+     "nota": tr("P2: portal SVRS NFCom — documentos.")},
     {"id": "nfcom-avisos", "familia": "NFCom", "kind": "official_news",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nfcom/Avisos",
-     "nota": "P2: portal SVRS NFCom — avisos."},
+     "nota": tr("P2: portal SVRS NFCom — avisos.")},
     {"id": "nf3e-services", "familia": "NF3e", "kind": "official_catalog",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Servicos",
-     "nota": "P2: portal SVRS NF3e — servicos."},
+     "nota": tr("P2: portal SVRS NF3e — servicos.")},
     {"id": "nf3e-docs", "familia": "NF3e", "kind": "official_docs",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Documentos",
-     "nota": "P2: portal SVRS NF3e — documentos."},
+     "nota": tr("P2: portal SVRS NF3e — documentos.")},
     {"id": "nf3e-avisos", "familia": "NF3e", "kind": "official_news",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Avisos",
-     "nota": "P2: portal SVRS NF3e — avisos."},
+     "nota": tr("P2: portal SVRS NF3e — avisos.")},
     {"id": "nfag-services", "familia": "NFAg", "kind": "official_catalog",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Servicos",
-     "nota": "P2: portal SVRS NFAg — servicos."},
+     "nota": tr("P2: portal SVRS NFAg — servicos.")},
     {"id": "nfag-docs", "familia": "NFAg", "kind": "official_docs",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Documentos",
-     "nota": "P2: portal SVRS NFAg — documentos."},
+     "nota": tr("P2: portal SVRS NFAg — documentos.")},
     {"id": "nfag-avisos", "familia": "NFAg", "kind": "official_news",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Avisos",
-     "nota": "P2: portal SVRS NFAg — avisos."},
+     "nota": tr("P2: portal SVRS NFAg — avisos.")},
     {"id": "nfgas-services", "familia": "NFGas", "kind": "official_catalog",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Servicos",
-     "nota": "P2: portal SVRS NFGas — servicos."},
+     "nota": tr("P2: portal SVRS NFGas — servicos.")},
     {"id": "nfgas-docs", "familia": "NFGas", "kind": "official_docs",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Documentos",
-     "nota": "P2: portal SVRS NFGas — documentos."},
+     "nota": tr("P2: portal SVRS NFGas — documentos.")},
     {"id": "nfgas-avisos", "familia": "NFGas", "kind": "official_news",
      "url": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Avisos",
-     "nota": "P2: portal SVRS NFGas — avisos."},
+     "nota": tr("P2: portal SVRS NFGas — avisos.")},
 ]
 
 
@@ -155,7 +156,7 @@ def _normalizar(texto):
 
 
 def _conteudo_estavel(html):
-    """Conteudo estavel de uma pagina para hash.
+    tr("""Conteudo estavel de uma pagina para hash.
 
     O HTML cru muda a cada requisicao sem mudar nada de fiscal
     (ex.: comentario `<!-- SRVPRO963 -->` rotativo no rodape do SVRS,
@@ -164,7 +165,7 @@ def _conteudo_estavel(html):
     servico (hrefs com .asmx, /ws/, /Servicos, /Documentos, /Avisos ou
     host fiscal) — mudanca de endpoint ou de texto continua detectada,
     ruido de servidor nao.
-    """
+    """)
     from html.parser import HTMLParser
 
     class _Parser(HTMLParser):
@@ -208,12 +209,12 @@ def _hash_estavel(texto):
 
 
 def fetch_fonte(fonte, timeout=20, tentativas=2):
-    """GET publico de uma fonte. Falha NAO gera sha256 (fica None).
+    tr("""GET publico de uma fonte. Falha NAO gera sha256 (fica None).
 
     Uma nova tentativa apos 5s em 503/429/timeout: o SVRS limita
     requisicoes em rajada (observado em 03/12/2026: HTTP 503 nas
     paginas NF3e/NFAg/NFGas apos 3 rodadas em ~2 min).
-    """
+    """)
     ultimo = None
     for tentativa in range(tentativas):
         inicio = time.time()
@@ -250,14 +251,14 @@ def fetch_fonte(fonte, timeout=20, tentativas=2):
 
 
 def _detectar_pl(texto):
-    """PLs mencionados na pagina de schemas + NTs citadas."""
+    tr("""PLs mencionados na pagina de schemas + NTs citadas.""")
     pls = sorted(set(re.findall(r"0(10|11)[a-z]", texto, flags=re.IGNORECASE)))
     nts = sorted(set(re.findall(r"NT\s*20\d\d\.\d{3}", texto)))
     return pls, nts
 
 
 def rodar(online=True, fonte_id=None, timeout=20, delay=1.0):
-    """Roda o monitoramento. Devolve o dict do check (serializavel)."""
+    tr("""Roda o monitoramento. Devolve o dict do check (serializavel).""")
     agora = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     hoje = date.today().isoformat()
     snapshots = _load_json(SNAPSHOTS_FILE, {})
@@ -403,7 +404,7 @@ def rodar(online=True, fonte_id=None, timeout=20, delay=1.0):
 
 
 def render_updates_md(check):
-    linhas = ["# Atualizacoes — ultimo check (monitoramento por hash)",
+    linhas = [tr("# Atualizacoes — ultimo check (monitoramento por hash)"),
               "",
               f"Data do check: {check['data']}",
               f"Status: **{check['nivel']}**",
@@ -415,30 +416,30 @@ def render_updates_md(check):
               ""]
     mud = check.get("mudancas_detectadas") or []
     if mud:
-        linhas.append("## Mudancas detectadas nesta rodada")
+        linhas.append(tr("## Mudancas detectadas nesta rodada"))
         for m in mud:
             linhas.append(f"- **{m['source_id']}** ({m['kind']}, {m['detected_at']}): "
                           f"{m['resumo']}")
         linhas.append("")
     ultimas = check.get("ultimas_mudancas") or []
     if ultimas:
-        linhas.append("## Ultimas mudancas registradas (data/changes.json)")
+        linhas.append(tr("## Ultimas mudancas registradas (data/changes.json)"))
         for m in ultimas[-10:]:
             linhas.append(f"- {m['detected_at']} — **{m['source_id']}** "
                           f"({m['kind']}): {m['resumo']}")
         linhas.append("")
-    linhas.append("## Sinais")
+    linhas.append(tr("## Sinais"))
     for s in check.get("sinais", []):
         linhas.append(f"- {s}")
     linhas += ["",
-               "## Como funciona",
+               tr("## Como funciona"),
                "",
                "Cada fonte e baixada (GET publico), normalizada (espacos) e o "
                "SHA-256 do conteudo e comparado com `data/snapshots.json`. "
                "Mudanca de conteudo vira entrada em `data/changes.json` "
                "(ate 1000, com hash anterior/novo e data). Fonte que falha "
                "nao gera mudanca falsa e nao apaga o ultimo snapshot valido.",
-               "Rode semanalmente:",
+               tr("Rode semanalmente:"),
                "",
                "    python3 scripts/local/monitorar.py",
                "",
@@ -450,15 +451,15 @@ def render_updates_md(check):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Monitora fontes fiscais oficiais por hash SHA-256.")
+        description=tr("Monitora fontes fiscais oficiais por hash SHA-256."))
     ap.add_argument("--online", action="store_true", default=True,
-                    help="Consulta as fontes agora (padrao).")
+                    help=tr("Consulta as fontes agora (padrao)."))
     ap.add_argument("--offline", action="store_true",
-                    help="So le snapshots/changes, sem rede.")
-    ap.add_argument("--fonte", default=None, help="Monitorar so uma fonte (id).")
-    ap.add_argument("--json", action="store_true", help="Imprime o check em JSON.")
-    ap.add_argument("--timeout", type=int, default=20, help="Timeout por fonte (s).")
-    ap.add_argument("--delay", type=float, default=1.0, help="Pausa entre fontes (s).")
+                    help=tr("So le snapshots/changes, sem rede."))
+    ap.add_argument("--fonte", default=None, help=tr("Monitorar so uma fonte (id)."))
+    ap.add_argument("--json", action="store_true", help=tr("Imprime o check em JSON."))
+    ap.add_argument("--timeout", type=int, default=20, help=tr("Timeout por fonte (s)."))
+    ap.add_argument("--delay", type=float, default=1.0, help=tr("Pausa entre fontes (s)."))
     args = ap.parse_args(argv)
     check = rodar(online=not args.offline, fonte_id=args.fonte, timeout=args.timeout,
                   delay=args.delay)

@@ -39,6 +39,15 @@
   `emitir_checklist` (inclui a seção de doação), `outputSchema` e `readOnlyHint` nas tools de
   leitura; transporte stdio — Streamable HTTP, o transporte remoto
   atual, não está implementado)
+- Pacote npm `fiscal-nfe-nfse` v1.4.0 (arquivos em
+  `~/workspace/fiscal-nfe-nfse/npm/` — `package.json`, `bin/fiscal-nfe-nfse.js`,
+  `README.md`; licença MIT em `~/workspace/fiscal-nfe-nfse/LICENSE`):
+  `npm install -g fiscal-nfe-nfse`, `fiscal-nfe-nfse --check` (25 tools),
+  `fiscal-nfe-nfse --simulate` (19/19). O `prepack` sincroniza
+  `mcp/`, `scripts/`, `data/`, `docs/`, `editor/`, `site/`, `skills/` e o
+  `LICENSE` para dentro de `npm/` antes do `npm pack`/`publish`; o
+  `postpack` limpa as cópias. Publicação no npm exige `npm login`
+  (não feita — sem autenticação no ambiente).
   (tools de leitura: `list_endpoints`, `resolve_endpoint`, `nfe_servicos`,
   `nfse_endpoints`, `emitir_checklist`, `check_updates`,
   `list_other_dfe`; tools locais via subprocesso, sem segredos:

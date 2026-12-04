@@ -21,6 +21,20 @@ Contribuir é totalmente opcional.
 - Site de documentação: https://caffdigitalplatform.github.io/fiscal-nfe-nfse/
 - Repositório: https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse
 - Download (ZIP): https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/archive/refs/heads/main.zip
+- **Licença:** [MIT](LICENSE) — Copyright (c) 2026 CAFF DIGITAL (Leonardo Lima Borges). Uso livre, veja o arquivo `LICENSE`.
+
+## Instalar via npm
+
+> Pacote `fiscal-nfe-nfse` v1.4.0 — requer Node.js 18+ e Python 3.10+ (o MCP é Python stdlib).
+
+```bash
+npm install -g fiscal-nfe-nfse
+fiscal-nfe-nfse --check     # lista as 25 tools do MCP
+fiscal-nfe-nfse --simulate  # simulação do wizard, 19 passos, sem A1 real
+# ou sem instalar: npx fiscal-nfe-nfse --check
+```
+
+Configuração MCP (Claude Desktop): `command: fiscal-nfe-nfse`, sem argumentos. Os arquivos do pacote npm estão em `npm/` (`package.json`, `bin/fiscal-nfe-nfse.js`, `README.md`). Para publicar uma nova versão no npm, depois de `npm login`: `cd npm && npm publish` (o `prepack` sincroniza `mcp/`, `scripts/`, `data/`, `docs/`, `editor/`, `site/`, `skills/` e o `LICENSE` do repo para dentro do pacote).
 
 ## Arquivos
 

@@ -49,10 +49,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <div id="lang-pt">
 <header>
 <div class="wrap">
-<span class="badge">MCP v1.5.0</span><span class="badge orange">PL 010h v1.03</span><span class="badge">Gratuito e open source</span>
+<span class="badge">MCP v1.5.1</span><span class="badge orange">PL 010h v1.03</span><span class="badge">Gratuito e open source</span>
 <h1>fiscal-nfe-nfse</h1>
 <p>MCP e Skills com os endpoints oficiais da Receita Federal / SEFAZ para emitir NF-e (modelo 55), NFC-e (modelo 65) e NFS-e Nacional — com validação XSD oficial, eventos NF-e, homologação primeiro e aviso de atualização.</p>
-<a class="btn" href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/archive/refs/heads/main.zip">Baixar o projeto (.zip)</a>
+<pre><code>npm install -g fiscal-nfe-nfse</code></pre>
 <a class="btn ghost" href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse">Ver no GitHub</a>
 </div>
 </header>
@@ -69,7 +69,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <li><strong>25 tools MCP</strong> (spec 2025-11-25) + Skill completa com exemplos PHP/TS/Go</li>
 <li><strong>Eventos NF-e:</strong> cancelamento (110111), CC-e (110110) e inutilização</li>
 <li><strong>Monitoramento por hash</strong> de 29 fontes oficiais (SHA-256)</li>
-<li><strong>Janeiro/2027:</strong> IBS/CBS, NTs 2026.005–008, Split Payment</li>
+<li><strong>Janeiro/2027:</strong> IBS/CBS, NTs 2026.002, 2026.005–008, Split Payment</li>
 </ul>
 <div class="note"><strong>Honestidade:</strong> este pacote <strong>é um emissor completo</strong> — o MCP orquestra e os scripts locais assinam (com o seu A1) e transmitem via SEFAZ/SEFIN. A assinatura exige o certificado A1 do emitente, colocado por você no cofre local (<code>vault/</code>), que a IA e o MCP nunca leem. Homologação (tpAmb=2) é o padrão; produção exige confirmação explícita. Sem <code>xmlsec1</code>, o XML sai DRAFT e não transmite.</div>
 </section>
@@ -78,11 +78,13 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <h2>Passo a passo</h2>
 
 <div class="step"><div class="n">1</div><div>
-<h3>Baixar o projeto</h3>
-<p>Baixe o ZIP pelo botão no topo desta página ou clone o repositório:</p>
+<h3>Instalar o pacote</h3>
+<p>Instale pelo npm (requer Node.js 18+ e Python 3.10+):</p>
+<pre><code>npm install -g fiscal-nfe-nfse
+fiscal-nfe-nfse --check</code></pre>
+<p>Para desenvolver ou auditar o código, clone o repositório:</p>
 <pre><code>git clone https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse.git
 cd fiscal-nfe-nfse</code></pre>
-<p>Download direto: <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/archive/refs/heads/main.zip">fiscal-nfe-nfse — main.zip</a></p>
 </div></div>
 
 <div class="step"><div class="n">2</div><div>
@@ -175,7 +177,7 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <table>
 <tr><th>Documento</th><th>O que cobre</th></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/ENDPOINTS.md">docs/ENDPOINTS.md</a></td><td>Tabelas completas por autorizador × ambiente × serviço</td></tr>
-<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/JANEIRO-2027.md">docs/JANEIRO-2027.md</a></td><td>Cronograma IBS/CBS 2027 (LC 214/2025, Atos 4 e 7/2026, NTs 2026.005–008)</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/JANEIRO-2027.md">docs/JANEIRO-2027.md</a></td><td>Cronograma IBS/CBS 2027 (LC 214/2025, Atos 4 e 7/2026, NTs 2026.002, 2026.005–008)</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/VALIDACAO-XSD.md">docs/VALIDACAO-XSD.md</a></td><td>Validação XSD oficial do PL 010h</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EVENTOS-NFE.md">docs/EVENTOS-NFE.md</a></td><td>Cancelamento, CC-e e inutilização</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/ADAPTADOR-HOMOLOGACAO.md">docs/ADAPTADOR-HOMOLOGACAO.md</a></td><td>Adaptador de homologação (tpAmb=2)</td></tr>
@@ -212,10 +214,10 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <div id="lang-en" hidden>
 <header>
 <div class="wrap">
-<span class="badge">MCP v1.5.0</span><span class="badge orange">PL 010h v1.03</span><span class="badge">Free and open source</span>
+<span class="badge">MCP v1.5.1</span><span class="badge orange">PL 010h v1.03</span><span class="badge">Free and open source</span>
 <h1>fiscal-nfe-nfse</h1>
 <p>MCP and Skills with the official Receita Federal / SEFAZ endpoints for issuing NF-e (model 55), NFC-e (model 65) and National NFS-e — with official XSD validation, NF-e events, homologation first and update warnings.</p>
-<a class="btn" href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/archive/refs/heads/main.zip">Download the project (.zip)</a>
+<pre><code>npm install -g fiscal-nfe-nfse</code></pre>
 <a class="btn ghost" href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse">View on GitHub</a>
 </div>
 </header>
@@ -232,7 +234,7 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <li><strong>25 MCP tools</strong> (spec 2025-11-25) + complete Skill with PHP/TS/Go examples</li>
 <li><strong>NF-e events:</strong> cancellation (110111), CC-e (110110) and voiding</li>
 <li><strong>Hash monitoring</strong> of 29 official sources (SHA-256)</li>
-<li><strong>January/2027:</strong> IBS/CBS, NTs 2026.005–008, Split Payment</li>
+<li><strong>January/2027:</strong> IBS/CBS, NTs 2026.002, 2026.005–008, Split Payment</li>
 </ul>
 <div class="note"><strong>Honesty:</strong> this package <strong>is a complete issuer</strong> — the MCP orchestrates and the local scripts sign (with your A1) and transmit via SEFAZ/SEFIN. Signing requires the issuer's A1 certificate, placed by you in the local vault (<code>vault/</code>), which the AI and MCP never read. Homologation (tpAmb=2) is the default; production requires explicit confirmation. Without <code>xmlsec1</code>, the XML comes out DRAFT and is not transmitted.</div>
 </section>
@@ -241,11 +243,13 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <h2>Step by step</h2>
 
 <div class="step"><div class="n">1</div><div>
-<h3>Download the project</h3>
-<p>Download the ZIP via the button at the top of this page or clone the repository:</p>
+<h3>Install the package</h3>
+<p>Install from npm (requires Node.js 18+ and Python 3.10+):</p>
+<pre><code>npm install -g fiscal-nfe-nfse
+fiscal-nfe-nfse --check</code></pre>
+<p>To develop or audit the code, clone the repository:</p>
 <pre><code>git clone https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse.git
 cd fiscal-nfe-nfse</code></pre>
-<p>Direct download: <a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/archive/refs/heads/main.zip">fiscal-nfe-nfse — main.zip</a></p>
 </div></div>
 
 <div class="step"><div class="n">2</div><div>
@@ -338,7 +342,7 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <table>
 <tr><th>Document</th><th>What it covers</th></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/ENDPOINTS.md">docs/ENDPOINTS.md</a></td><td>Complete tables by authorizer × environment × service</td></tr>
-<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/JANEIRO-2027.md">docs/JANEIRO-2027.md</a></td><td>IBS/CBS 2027 schedule (LC 214/2025, Acts 4 and 7/2026, NTs 2026.005–008)</td></tr>
+<tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/JANEIRO-2027.md">docs/JANEIRO-2027.md</a></td><td>IBS/CBS 2027 schedule (LC 214/2025, Acts 4 and 7/2026, NTs 2026.002, 2026.005–008)</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/VALIDACAO-XSD.md">docs/VALIDACAO-XSD.md</a></td><td>Official PL 010h XSD validation</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/EVENTOS-NFE.md">docs/EVENTOS-NFE.md</a></td><td>Cancellation, CC-e and voiding</td></tr>
 <tr><td><a href="https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/docs/ADAPTADOR-HOMOLOGACAO.md">docs/ADAPTADOR-HOMOLOGACAO.md</a></td><td>Homologation adapter (tpAmb=2)</td></tr>

@@ -39,14 +39,14 @@
 - Consolidado: `~/workspace/fiscal-nfe-nfse/data/endpoints.json`
   (gerado por `python3 scripts/collect_endpoints.py --offline`)
 - Tabelas: `~/workspace/fiscal-nfe-nfse/docs/ENDPOINTS.md`
-- MCP: `~/workspace/fiscal-nfe-nfse/mcp/server.py` **v1.5.0, spec MCP
+- MCP: `~/workspace/fiscal-nfe-nfse/mcp/server.py` **v1.5.1, spec MCP
   2025-11-25** (negociação de `protocolVersion`, resources
   `fiscal://endpoints.json`, `fiscal://other-dfe.json` e
   `fiscal://doacao` (Pix leo@venhapix.com), prompt
   `emitir_checklist` (inclui a seção de doação), `outputSchema` e `readOnlyHint` nas tools de
   leitura; transporte stdio — Streamable HTTP, o transporte remoto
   atual, não está implementado)
-- Pacote npm `fiscal-nfe-nfse` v1.5.0 (arquivos em
+- Pacote npm `fiscal-nfe-nfse` v1.5.1 (arquivos em
   `~/workspace/fiscal-nfe-nfse/npm/` — `package.json`, `bin/fiscal-nfe-nfse.js`,
   `README.md`; licença MIT em `~/workspace/fiscal-nfe-nfse/LICENSE`):
   `npm install -g fiscal-nfe-nfse`, `fiscal-nfe-nfse --check` (25 tools),

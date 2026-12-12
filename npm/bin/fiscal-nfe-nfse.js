@@ -9,7 +9,7 @@
 // Usage:
 //   fiscal-nfe-nfse               start the MCP server (stdio)
 //   fiscal-nfe-nfse --help        show help
-//   fiscal-nfe-nfse --version     print the version (1.5.0)
+//   fiscal-nfe-nfse --version     print the version (1.5.1)
 //   fiscal-nfe-nfse --check       run tools/list and print the 25 tools
 //   fiscal-nfe-nfse --simulate    run the end-to-end wizard simulation
 //   fiscal-nfe-nfse --lang pt|en  message language (default: pt)
@@ -19,7 +19,7 @@ const { spawn, spawnSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
-const VERSION = "1.5.0";
+const VERSION = "1.5.1";
 const PKG_ROOT = path.resolve(__dirname, "..");
 const LANGS = ["pt", "en"];
 

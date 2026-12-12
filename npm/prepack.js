@@ -88,6 +88,15 @@ function main() {
       console.warn("[prepack] aviso: SKILL.md não encontrada, seguindo sem ela");
     }
   }
+  // English Skill (bilingual package, v1.5.0): always from the repo.
+  const repoSkillEn = path.join(ROOT, "skills", "nfe-nfse-emissao", "SKILL.en.md");
+  if (fs.existsSync(repoSkillEn)) {
+    fs.mkdirSync(skillDest, { recursive: true });
+    fs.copyFileSync(repoSkillEn, path.join(skillDest, "SKILL.en.md"));
+    copied.push("skills/nfe-nfse-emissao/SKILL.en.md");
+  } else {
+    console.warn("[prepack] aviso: SKILL.en.md não encontrada, seguindo sem ela");
+  }
   // LICENSE (root of the repo is the source of truth).
   const lic = path.join(ROOT, "LICENSE");
   if (fs.existsSync(lic)) {

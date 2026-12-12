@@ -1,0 +1,6 @@
+# VAULT — NUNCA versionar, NUNCA enviar, NUNCA colar no chat.
+# Tudo dentro desta pasta é segredo local do usuário.
+*
+!.gitignore
+!README-VAULT.md
+!vault.yaml.EXAMPLE

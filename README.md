@@ -32,7 +32,7 @@ Contribuir é totalmente opcional.
 
 ## Instalar via npm
 
-> Pacote `fiscal-nfe-nfse` v1.4.0 — requer Node.js 18+ e Python 3.10+ (o MCP é Python stdlib).
+> Pacote `fiscal-nfe-nfse` v1.5.0 — requer Node.js 18+ e Python 3.10+ (o MCP é Python stdlib).
 
 ```bash
 npm install -g fiscal-nfe-nfse
@@ -42,6 +42,12 @@ fiscal-nfe-nfse --simulate  # simulação do wizard, 19 passos, sem A1 real
 ```
 
 Configuração MCP (Claude Desktop): `command: fiscal-nfe-nfse`, sem argumentos. Os arquivos do pacote npm estão em `npm/` (`package.json`, `bin/fiscal-nfe-nfse.js`, `README.md`). Para publicar uma nova versão no npm, depois de `npm login`: `cd npm && npm publish` (o `prepack` sincroniza `mcp/`, `scripts/`, `data/`, `docs/`, `editor/`, `site/`, `skills/` e o `LICENSE` do repo para dentro do pacote).
+
+## Novidades da v1.5.0
+
+- **Pacote bilíngue PT/EN com escolha de idioma:** o português continua o padrão; a versão em inglês está em `README.en.md`, `docs/en/` (14 docs), `skills/nfe-nfse-emissao/SKILL.en.md` e `editor/editor.en.html`. No CLI, `fiscal-nfe-nfse --lang en`; no MCP, `FISCAL_LANG=en`; o site de documentação tem um seletor PT/EN. Nomes de campos SEFAZ, URLs, chaves JSON e flags de CLI não mudam de idioma.
+- **Modo emissor localhost:** `scripts/local/servidor_emissor.py` (só stdlib Python) serve a interface em HTML em http://127.0.0.1:8765 — listar/carregar layouts, receber upload de arquivos em `vault/entrada/` e gerar + validar o XML em homologação (DRAFT, dry-run, sem transmitir). Ver `docs/EMISSOR-LOCALHOST.md`.
+- **Posicionamento corrigido:** o pacote **é um emissor completo** — o MCP orquestra a emissão e os scripts locais geram, assinam e transmitem a nota (os docs antigos diziam que ele não emitia; ver `docs/AUDIT.md`, §8). A emissão real continua exigindo o certificado A1 do usuário no `vault/`, guiado pelo wizard.
 
 ## Arquivos
 
@@ -57,7 +63,7 @@ Configuração MCP (Claude Desktop): `command: fiscal-nfe-nfse`, sem argumentos.
 | `docs/EMISSOR-LOCALHOST.md` | Emissor localhost (servidor `scripts/local/servidor_emissor.py`, porta 8765): interface em HTML + `vault/entrada/` — o modo recomendado de emitir |
 | `docs/AUDIT.md` | Auditoria honesta: o que o pacote faz e o que NÃO faz (ler antes de abrir o PL 010h) |
 | `docs/OTHER-DFE.md` | Outros DF-e: tabela, serviços verificados no SVRS e o que falta integrar |
-| `mcp/server.py` | Servidor MCP stdio v1.4.0, spec **2025-11-25** (negociação de versão, resources, prompts, `outputSchema`, anotações): 19 tools + 6 novas (validação XSD + eventos NF-e) = **25 tools** — ver “Servidor MCP” |
+| `mcp/server.py` | Servidor MCP stdio v1.5.0, spec **2025-11-25** (negociação de versão, resources, prompts, `outputSchema`, anotações): 19 tools + 6 novas (validação XSD + eventos NF-e) = **25 tools** — ver “Servidor MCP” |
 | `scripts/local/validate_xsd.py` | Validação de XML contra os XSDs oficiais do PL_010h v1.03 (lxml) + checagem estrutural; diz a origem de cada XSD (oficial do ZIP ou espelho) |
 | `scripts/local/simular_wizard.py` | **Simulação de ponta a ponta do wizard, sem A1 real**: staging + vault simulado (cert. de teste), wizard completo, mock de transmissão (cStat 100 SIMULADO) e as 25 tools do MCP via stdio — ver `docs/SIMULACAO.md` (19/19 PASS em 03/12/2026) |
 | `scripts/local/eventos_nfe.py` | Eventos NF-e: cancelamento (110111), CC-e (110110) e inutilização (serviço próprio); valida XSD, assina com xmlsec1, transmite em homologação por padrão |
@@ -142,7 +148,7 @@ em `scripts/local/`, que geram o XML, assinam com o A1 do `vault/` e
 transmitem via SEFAZ/SEFIN — o adaptador só emite em homologação
 (produção bloqueada nele por desenho). O servidor nunca pede certificado.
 
-**Padrão MCP (auditoria 03/12/2026):** servidor v1.4.0 na spec
+**Padrão MCP (auditoria 03/12/2026):** servidor v1.5.0 na spec
 **2025-11-25** — `initialize` negocia a versão (aceita 2024-11-05,
 2025-03-26, 2025-06-18 e 2025-11-25; versão desconhecida cai para
 2025-11-25), capabilities `tools` + `resources` + `prompts`, resources
@@ -406,7 +412,7 @@ python3 scripts/local/gestor.py --json
 python3 scripts/local/auditar.py --json
 ```
 
-MCP v1.4.0 (spec 2025-11-25): 12 tools (só leitura + emissão local) + 7 novas
+MCP v1.5.0 (spec 2025-11-25): 12 tools (só leitura + emissão local) + 7 novas
 — `editor_listar_layouts`, `editor_carregar_layout`,
 `editor_salvar_layout`, `editor_gerar_xml`, `editor_validar_xml`,
 `adaptador_homologacao_status`, `adaptador_homologacao_emitir` + 6 novas

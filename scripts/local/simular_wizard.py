@@ -526,7 +526,7 @@ def main():
         "simulacao": tr("wizard NF-e/NFC-e/NFS-e — ponta a ponta, sem A1 real, sem SEFAZ real"),
         "data": datetime.now(timezone.utc).isoformat(),
         "modo": args.modo,
-        "mcp_versao": "1.4.0",
+        "mcp_versao": "1.5.0",
         "pl": "010h v1.03",
         "total_passos": total, "pass": passes, "fail": total - passes,
         "aprovado": passes == total,

@@ -140,15 +140,76 @@ function checkPython() {
   return (r.stdout || r.stderr || "").trim();
 }
 
-function printHelp() {
-  if (lang === "en") {
-    console.log(`fiscal-nfe-nfse ${VERSION} — MCP and Skills for NF-e, NFC-e and NFS-e Nacional
-Free and open-source project (MIT license).
-Repo: https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse
-Docs: https://caffdigitalplatform.github.io/fiscal-nfe-nfse/
-Pix (optional donation): leo@venhapix.com
 
-Usage:
+// Welcome screen: who created the project, the two usage modes
+// (issuer vs implementer) and how to contribute. Printed to stderr when
+// the MCP server starts (stdout is the MCP stdio transport and must stay
+// clean) and to stdout as part of --help.
+function printWelcome(stream) {
+  const box = lang === "en"
+    ? [
+        `fiscal-nfe-nfse v${VERSION} — welcome!`,
+        "Complete issuer + implementer for NF-e / NFC-e / NFS-e Nacional",
+        "",
+        "Created by Leonardo Lima Borges",
+        "CAFF DIGITAL PLATFORM",
+      ]
+    : [
+        `fiscal-nfe-nfse v${VERSION} — bem-vindo!`,
+        "Emissor completo + implementador NF-e / NFC-e / NFS-e Nacional",
+        "",
+        "Criado por Leonardo Lima Borges",
+        "CAFF DIGITAL PLATFORM",
+      ];
+  const width = Math.max(...box.map((l) => [...l].length));
+  const bar = "═".repeat(width + 2);
+  const lines = [`╔${bar}╗`];
+  for (const l of box) lines.push(`║ ${l.padEnd(width)} ║`);
+  lines.push(`╚${bar}╝`, "");
+  if (lang === "en") {
+    lines.push(
+      "Two ways to use it:",
+      "  1) ISSUER — this package issues for you: the MCP orchestrates and",
+      "     the local scripts generate, sign (with your A1 certificate) and",
+      "     transmit via SEFAZ/SEFIN. Localhost issuer: http://127.0.0.1:8765",
+      "  2) IMPLEMENTER — you build your own issuer, in your system, in",
+      "     whatever programming language you want (PHP, TypeScript, Go,",
+      "     Python, Java, C#...). The MCP and the Skill guide the",
+      "     implementation with official endpoints, layouts and rules —",
+      "     Python is not required.",
+      "",
+      "Free and open-source project (MIT license).",
+      "Contribute to improvements — Pix: leo@venhapix.com",
+      "Repo: https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse",
+      "Docs: https://caffdigitalplatform.github.io/fiscal-nfe-nfse/",
+      ""
+    );
+  } else {
+    lines.push(
+      "Dois modos de uso:",
+      "  1) EMISSOR — este pacote emite por você: o MCP orquestra e os",
+      "     scripts locais geram, assinam (com o seu A1) e transmitem via",
+      "     SEFAZ/SEFIN. Emissor localhost: http://127.0.0.1:8765",
+      "  2) IMPLEMENTADOR — você constrói o seu próprio emissor, no seu",
+      "     sistema, na linguagem de programação que quiser (PHP,",
+      "     TypeScript, Go, Python, Java, C#...). O MCP e a Skill guiam a",
+      "     implementação com endpoints, leiautes e regras oficiais —",
+      "     sem obrigar Python.",
+      "",
+      "Projeto gratuito e open source (licença MIT).",
+      "Contribua com melhorias — Pix: leo@venhapix.com",
+      "Repo: https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse",
+      "Docs: https://caffdigitalplatform.github.io/fiscal-nfe-nfse/",
+      ""
+    );
+  }
+  stream.write(lines.join("\n") + "\n");
+}
+
+function printHelp() {
+  printWelcome(process.stdout);
+  if (lang === "en") {
+    console.log(`Usage:
   fiscal-nfe-nfse               start the MCP server (stdio transport)
   fiscal-nfe-nfse --help        show this help
   fiscal-nfe-nfse --version     show the version
@@ -169,13 +230,7 @@ MCP configuration (e.g.: Claude Desktop):
 Homologation first (tpAmb=2). Production transmission requires the local terminal with --producao-confirmada.`);
     return;
   }
-  console.log(`fiscal-nfe-nfse ${VERSION} — MCP e Skills para NF-e, NFC-e e NFS-e Nacional
-Projeto gratuito e de código aberto (licença MIT).
-Repo: https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse
-Docs: https://caffdigitalplatform.github.io/fiscal-nfe-nfse/
-Pix (doação opcional): leo@venhapix.com
-
-Uso:
+  console.log(`Uso:
   fiscal-nfe-nfse               inicia o servidor MCP (transporte stdio)
   fiscal-nfe-nfse --help        mostra esta ajuda
   fiscal-nfe-nfse --version     mostra a versão
@@ -273,6 +328,12 @@ function runSimulate() {
 }
 
 function runServer() {
+  printWelcome(process.stderr);
+  process.stderr.write(
+    lang === "en"
+      ? "Starting the MCP server (stdio transport)...\n"
+      : "Iniciando o servidor MCP (transporte stdio)...\n"
+  );
   checkPython();
   const server = findServer();
   if (!server) {

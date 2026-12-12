@@ -11,6 +11,13 @@ Servidor MCP e Skills com todos os endpoints oficiais da Receita Federal / SEFAZ
 > (guiado pelo wizard `vault_setup.py`), sempre em **homologação
 > primeiro** (tpAmb=2); produção exige confirmação explícita.
 
+> **Criado por Leonardo Lima Borges — CAFF DIGITAL PLATFORM.**
+>
+> **Dois modos de uso:** como **emissor**, o pacote emite por você; como
+> **implementador**, você constrói o seu próprio emissor **na linguagem
+> que quiser** (PHP, TypeScript, Go, Python, Java, C#...) e o MCP/Skill
+> guiam a implementação — sem obrigar Python.
+
 - **Repositório:** https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse
 - **Documentação (passo a passo):** https://caffdigitalplatform.github.io/fiscal-nfe-nfse/
 - **Licença:** [MIT](https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/LICENSE)

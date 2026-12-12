@@ -24,6 +24,16 @@
 > (NF3e, NF-e ABI, NFAg, NFCom, NFGas) — **não** é a lista de webservices
 > da NF-e.
 >
+> **Dois modos de uso.** Como **emissor**, este pacote emite pelo
+> usuário (acima). Como **implementador**, o usuário constrói o
+> próprio emissor no sistema dele, **na linguagem de programação
+> que ele quiser** (PHP, TypeScript, Go, Python, Java, C#...) — a
+> Skill e o MCP guiam a implementação com endpoints, leiautes e
+> regras oficiais, **sem impor Python**. Ao ajudar a implementar,
+> use a linguagem que o usuário pedir.
+>
+> Criado por **Leonardo Lima Borges — CAFF DIGITAL PLATFORM**.
+>
 > **Regra de ouro: homologação primeiro (tpAmb=2).** Nenhuma nota vai
 > para produção sem antes passar em homologação. A emissão em
 > homologação é feita pelos scripts locais com o certificado A1 do

@@ -18,6 +18,15 @@ cronograma da Reforma Tributária de janeiro/2027.
 > pelo wizard `vault_setup.py`), sempre em **homologação primeiro**
 > (tpAmb=2).
 
+> **Criado por Leonardo Lima Borges — CAFF DIGITAL PLATFORM.**
+
+## Dois modos de uso: emissor ou implementador
+
+Este sistema funciona de **duas formas**, e você escolhe:
+
+1. **Como emissor** — o próprio pacote emite NF-e, NFC-e e NFS-e Nacional por você: o MCP orquestra a emissão e os scripts locais geram o XML, assinam com o seu certificado A1 e transmitem via SEFAZ/SEFIN (emissor localhost em http://127.0.0.1:8765 ou `vault/entrada/`).
+2. **Como implementador** — você constrói o **seu próprio emissor**, no seu sistema, **na linguagem de programação que você quiser** (PHP, TypeScript, Go, Python, Java, C#...). Nesse modo, o MCP e a Skill são o guia de implementação: endpoints oficiais, leiautes, schemas, regras de validação e o passo a passo de integração — **sem obrigar Python**; a linguagem é a sua.
+
 ## Apoie o projeto
 
 Este é um projeto gratuito e de código aberto. Se ele te ajudou e você
@@ -47,6 +56,7 @@ Configuração MCP (Claude Desktop): `command: fiscal-nfe-nfse`, sem argumentos.
 
 - **NT 2026.002 v1.11 no monitoramento:** o marco de 14/12/2026 em `data/endpoints.json` e `docs/JANEIRO-2027.md` agora inclui a NT 2026.002 v1.11 e suas três regras de validação (I08-180/rejeição 375, BA02-35 e VC02-40/rejeição 679), que vedam NF-e de saída referenciando NFC-e, CF-e-SAT ou DANFE Simplificado Tipo 2, salvo complementar/devolução — o MCP passa a alertar sobre ela.
 - **Site:** o botão de download (.zip) foi substituído pelo comando `npm install -g fiscal-nfe-nfse`.
+- **Boas-vindas no CLI:** ao iniciar, o `fiscal-nfe-nfse` exibe a tela de boas-vindas com os dois modos de uso (emissor ou implementador, na linguagem que o usuário quiser), a contribuição ao projeto e os créditos — Leonardo Lima Borges, CAFF DIGITAL PLATFORM. READMEs, site e Skill deixam os dois modos explícitos.
 
 ## Novidades da v1.5.0
 

@@ -11,6 +11,13 @@ MCP server and Skills with all official Brazilian Federal Revenue (Receita Feder
 > (guided by the `vault_setup.py` wizard), always in **homologation
 > first** (tpAmb=2); production requires explicit confirmation.
 
+> **Created by Leonardo Lima Borges — CAFF DIGITAL PLATFORM.**
+>
+> **Two ways to use it:** as an **issuer**, the package issues for you;
+> as an **implementer**, you build your own issuer **in whatever
+> language you want** (PHP, TypeScript, Go, Python, Java, C#...) and
+> the MCP/Skill guide the implementation — Python is not required.
+
 - **Repository:** https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse
 - **Documentation (step-by-step):** https://caffdigitalplatform.github.io/fiscal-nfe-nfse/
 - **License:** [MIT](https://github.com/CAFFDIGITALPLATFORM/fiscal-nfe-nfse/blob/main/LICENSE)

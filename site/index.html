@@ -71,6 +71,12 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <li><strong>Monitoramento por hash</strong> de 29 fontes oficiais (SHA-256)</li>
 <li><strong>Janeiro/2027:</strong> IBS/CBS, NTs 2026.002, 2026.005–008, Split Payment</li>
 </ul>
+<h3>Dois modos de uso: emissor ou implementador</h3>
+<ul>
+<li><strong>Emissor:</strong> este pacote emite por você — o MCP orquestra e os scripts locais geram, assinam (com o seu A1) e transmitem via SEFAZ/SEFIN.</li>
+<li><strong>Implementador:</strong> você constrói o seu próprio emissor, no seu sistema, <strong>na linguagem de programação que quiser</strong> (PHP, TypeScript, Go, Python, Java, C#...). O MCP e a Skill guiam a implementação com endpoints, leiautes e regras oficiais — sem obrigar Python.</li>
+</ul>
+<p><strong>Criado por Leonardo Lima Borges — CAFF DIGITAL PLATFORM.</strong></p>
 <div class="note"><strong>Honestidade:</strong> este pacote <strong>é um emissor completo</strong> — o MCP orquestra e os scripts locais assinam (com o seu A1) e transmitem via SEFAZ/SEFIN. A assinatura exige o certificado A1 do emitente, colocado por você no cofre local (<code>vault/</code>), que a IA e o MCP nunca leem. Homologação (tpAmb=2) é o padrão; produção exige confirmação explícita. Sem <code>xmlsec1</code>, o XML sai DRAFT e não transmite.</div>
 </section>
 
@@ -236,6 +242,12 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <li><strong>Hash monitoring</strong> of 29 official sources (SHA-256)</li>
 <li><strong>January/2027:</strong> IBS/CBS, NTs 2026.002, 2026.005–008, Split Payment</li>
 </ul>
+<h3>Two ways to use it: issuer or implementer</h3>
+<ul>
+<li><strong>Issuer:</strong> this package issues for you — the MCP orchestrates and the local scripts generate, sign (with your A1) and transmit via SEFAZ/SEFIN.</li>
+<li><strong>Implementer:</strong> you build your own issuer, in your system, <strong>in whatever programming language you want</strong> (PHP, TypeScript, Go, Python, Java, C#...). The MCP and the Skill guide the implementation with official endpoints, layouts and rules — Python is not required.</li>
+</ul>
+<p><strong>Created by Leonardo Lima Borges — CAFF DIGITAL PLATFORM.</strong></p>
 <div class="note"><strong>Honesty:</strong> this package <strong>is a complete issuer</strong> — the MCP orchestrates and the local scripts sign (with your A1) and transmit via SEFAZ/SEFIN. Signing requires the issuer's A1 certificate, placed by you in the local vault (<code>vault/</code>), which the AI and MCP never read. Homologation (tpAmb=2) is the default; production requires explicit confirmation. Without <code>xmlsec1</code>, the XML comes out DRAFT and is not transmitted.</div>
 </section>
 

@@ -25,6 +25,16 @@
 > (NF3e, NF-e ABI, NFAg, NFCom, NFGas) — **not** the NF-e
 > webservice list.
 >
+> **Two ways to use it.** As an **issuer**, this package issues for
+> the user (above). As an **implementer**, the user builds their own
+> issuer in their system, **in whatever programming language they
+> want** (PHP, TypeScript, Go, Python, Java, C#...) — the Skill and
+> the MCP guide the implementation with official endpoints, layouts
+> and rules, **without imposing Python**. When helping implement,
+> use the language the user asks for.
+>
+> Created by **Leonardo Lima Borges — CAFF DIGITAL PLATFORM**.
+>
 > **Golden rule: homologation first (tpAmb=2).** No invoice goes
 > to production before passing in homologation. Homologation
 > issuance is done by the local scripts with the user's A1

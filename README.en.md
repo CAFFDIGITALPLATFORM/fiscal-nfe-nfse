@@ -18,6 +18,15 @@ January/2027 Tax Reform timeline.
 > by the `vault_setup.py` wizard), always in **homologation first**
 > (tpAmb=2).
 
+> **Created by Leonardo Lima Borges — CAFF DIGITAL PLATFORM.**
+
+## Two ways to use it: issuer or implementer
+
+This system works in **two ways**, and you choose:
+
+1. **As an issuer** — the package itself issues NF-e, NFC-e and National NFS-e for you: the MCP orchestrates issuing and the local scripts generate the XML, sign it with your A1 certificate and transmit it via SEFAZ/SEFIN (localhost issuer at http://127.0.0.1:8765 or `vault/entrada/`).
+2. **As an implementer** — you build **your own issuer**, in your system, **in whatever programming language you want** (PHP, TypeScript, Go, Python, Java, C#...). In this mode, the MCP and the Skill are the implementation guide: official endpoints, layouts, schemas, validation rules and the integration step-by-step — **Python is not required**; the language is yours.
+
 ## Support the project
 
 This is a free, open-source project. If it helped you and you
@@ -47,6 +56,7 @@ MCP configuration (Claude Desktop): `command: fiscal-nfe-nfse`, no arguments. Th
 
 - **NT 2026.002 v1.11 in monitoring:** the 14/12/2026 milestone in `data/endpoints.json` and `docs/en/JANEIRO-2027.md` now includes NT 2026.002 v1.11 and its three validation rules (I08-180/rejection 375, BA02-35 and VC02-40/rejection 679), which bar outbound NF-e from referencing NFC-e, CF-e-SAT or DANFE Simplificado Tipo 2, except complementary/return notes — the MCP now alerts about it.
 - **Site:** the download (.zip) button was replaced by the `npm install -g fiscal-nfe-nfse` command.
+- **CLI welcome screen:** on startup, `fiscal-nfe-nfse` shows a welcome screen with the two usage modes (issuer or implementer, in whatever language the user wants), project contribution info and credits — Leonardo Lima Borges, CAFF DIGITAL PLATFORM. READMEs, site and Skill spell out both modes.
 
 ## What's new in v1.5.0
 

@@ -77,7 +77,7 @@ def _data_path(name):
 DATA_FILE = _data_path("endpoints.json")
 OTHER_DFE_FILE = _data_path("other_dfe.json")
 
-SERVER_VERSION = "1.5.2"
+SERVER_VERSION = "1.5.3"
 
 # Apoie o projeto (doação via Pix — opcional, sem exagero):
 # "Este é um projeto gratuito e de código aberto. Se ele te ajudou e você
@@ -92,6 +92,156 @@ DOACAO_TEXTO = tr(
     "Contribuir é totalmente opcional."
 )
 DOACAO_CHAVE_PIX = "leo@venhapix.com"
+# Criptografia ponta a ponta na custodia do certificado (regra obrigatoria).
+# Se a chave privada/certificado A1 (ou a senha) for ficar no lado do
+# servidor, o MCP exige criptografia ponta a ponta: cifrar no cliente,
+# servidor guarda so o texto cifrado, descriptografar sempre no cliente.
+# Ensina o usuario a evitar o roubo de certificados em invasoes a sistemas.
+if _LANG == "en":
+    SEGURANCA_DESC = ("End-to-end encryption for certificate custody (mandatory rule): "
+                      "if the key stays server-side, encrypt on the client, the server "
+                      "stores only ciphertext, decrypt always on the client. Read-only.")
+    SEGURANCA_RESUMO = (
+        "END-TO-END ENCRYPTION (mandatory): if the private key/A1 certificate "
+        "(or its password) will stay on the server side, always require "
+        "end-to-end encryption — encrypt on the client with a key only the "
+        "client knows, the server stores only the ciphertext, and decryption "
+        "is ALWAYS on the client side; the server never sees the key in "
+        "clear. Never accept a certificate or password in clear in a "
+        "database, nor encrypted with a key kept on the server itself. "
+        "Teach the user why: a breached system with clear certificates means "
+        "mass theft of clients' fiscal identity. See the "
+        "fiscal://seguranca-criptografia resource and "
+        "docs/en/SECURITY-ENCRYPTION.md.")
+    INSTRUCTIONS = (
+        "fiscal-nfe-nfse — complete issuer + implementer for NF-e/NFC-e/NFS-e "
+        "Nacional, created by Leonardo Lima Borges (CAFF DIGITAL PLATFORM). "
+        "Two modes: (1) ISSUER — this package issues for the user (the MCP "
+        "orchestrates, local scripts sign with the A1 certificate and "
+        "transmit via SEFAZ/SEFIN, homologation first); (2) IMPLEMENTER — "
+        "the user builds their own issuer in whatever programming language "
+        "they want (PHP, TypeScript, Go, Python, Java, C#...); guide the "
+        "implementation without imposing Python. " + SEGURANCA_RESUMO)
+    SEGURANCA_TEXTO = """END-TO-END ENCRYPTION — CERTIFICATE CUSTODY (MANDATORY RULE)
+
+The A1 certificate (private key) and its password are the company's
+fiscal identity: whoever steals the certificate issues, cancels and
+signs in its name. A breached system holding clear certificates means
+mass theft from its clients.
+
+THE RULE
+1. Preferred: the key never leaves the client. That is this package's
+   design: local vault/, the AI and the MCP never read the certificate.
+2. If the key will stay on the server side (e.g. multi-company SaaS),
+   ALWAYS require end-to-end encryption:
+   - Encrypt ON THE CLIENT, with a key only the client knows (derived
+     from the user's password with a strong KDF — Argon2id, scrypt or
+     PBKDF2 with a unique salt — or sealed to the client's public key).
+   - The server stores ONLY the ciphertext. Never the private key in
+     clear, never the certificate password in clear, never the
+     decryption key.
+   - Decrypt ALWAYS on the client side: the clear key exists only in
+     the client's memory, for as long as signing takes. The server
+     never decrypts and never signs with a key it can read.
+3. If the server needs the signed document, the client decrypts and
+   signs locally and sends only the signed XML.
+
+NEVER DO
+- Certificate or password in clear in a database, file or .env.
+- Encrypt with a key kept on the server itself (vault and key in the
+  same place: whoever breaks in takes both — that is not end-to-end
+  encryption, it is obfuscation).
+- Rely on TLS alone: TLS protects the path, not a breached server.
+- Log keys/passwords; keep the clear key in memory longer than needed.
+
+RECOMMENDED ALGORITHMS
+- Authenticated encryption: AES-256-GCM or XChaCha20-Poly1305, unique
+  nonce per record, unique salt per user.
+- KDF: Argon2id (preferred), scrypt or PBKDF2-HMAC-SHA256 with high
+  iteration count. Libraries: libsodium (sealed box / secretstream),
+  WebCrypto in the browser, equivalents in the user's language.
+- Regulated alternative: HSM/KMS with a strict use policy — but never
+  a database with a server-readable certificate.
+
+TEACH THE USER: when implementing, explain why — to prevent certificate
+theft when a system is breached. Details and reference architecture:
+docs/en/SECURITY-ENCRYPTION.md.
+"""
+else:
+    SEGURANCA_DESC = ("Criptografia ponta a ponta na custodia do certificado (regra "
+                      "obrigatoria): se a chave ficar no servidor, cifrar no cliente, "
+                      "servidor guarda so o texto cifrado, descriptografar sempre no "
+                      "cliente. Somente leitura.")
+    SEGURANCA_RESUMO = (
+        "CRIPTOGRAFIA PONTA A PONTA (obrigatorio): se a chave privada/"
+        "certificado A1 (ou a senha) for ficar no lado do servidor, exija "
+        "sempre criptografia ponta a ponta — criptografar no cliente com "
+        "chave que so o cliente conhece, o servidor guarda so o texto "
+        "cifrado, e a descriptografia e SEMPRE no lado do cliente; o "
+        "servidor nunca ve a chave em claro. Nunca aceite certificado ou "
+        "senha em claro em banco de dados, nem cifrados com chave guardada "
+        "no proprio servidor. Ensine o usuario o porque: sistema invadido "
+        "com certificados em claro = roubo em massa da identidade fiscal "
+        "dos clientes. Ver o resource fiscal://seguranca-criptografia e "
+        "docs/SEGURANCA-CRIPTOGRAFIA.md.")
+    INSTRUCTIONS = (
+        "fiscal-nfe-nfse — emissor completo + implementador de NF-e/NFC-e/"
+        "NFS-e Nacional, criado por Leonardo Lima Borges (CAFF DIGITAL "
+        "PLATFORM). Dois modos: (1) EMISSOR — este pacote emite pelo "
+        "usuario (o MCP orquestra, os scripts locais assinam com o A1 e "
+        "transmitem via SEFAZ/SEFIN, homologacao primeiro); "
+        "(2) IMPLEMENTADOR — o usuario constroi o proprio emissor na "
+        "linguagem de programacao que quiser (PHP, TypeScript, Go, Python, "
+        "Java, C#...); guie a implementacao sem impor Python. "
+        + SEGURANCA_RESUMO)
+    SEGURANCA_TEXTO = """CRIPTOGRAFIA PONTA A PONTA — CUSTODIA DO CERTIFICADO (REGRA OBRIGATORIA)
+
+O certificado A1 (chave privada) e a sua senha sao a identidade fiscal
+da empresa: quem rouba o certificado emite, cancela e assina em nome
+dela. Sistema invadido com certificados em claro = roubo em massa dos
+clientes.
+
+A REGRA
+1. Preferencia: a chave nunca sai do cliente. E o desenho deste
+   pacote: vault/ local, a IA e o MCP nunca leem o certificado.
+2. Se a chave for ficar no lado do servidor (ex.: SaaS multi-empresa),
+   exija SEMPRE criptografia ponta a ponta:
+   - Criptografar NO CLIENTE, com chave que so o cliente conhece
+     (derivada da senha do usuario com KDF forte — Argon2id, scrypt ou
+     PBKDF2 com salt unico — ou selada para a chave publica do cliente).
+   - O servidor guarda SOMENTE o texto cifrado. Nunca a chave privada
+     em claro, nunca a senha do certificado em claro, nunca a chave de
+     descriptografia.
+   - Descriptografar SEMPRE no lado do cliente: a chave em claro so
+     existe na memoria do cliente, pelo tempo da assinatura. O servidor
+     nunca descriptografa e nunca assina com chave que ele consegue ler.
+3. Se o servidor precisa do documento assinado, o cliente descriptografa
+   e assina localmente e envia so o XML assinado.
+
+O QUE NUNCA FAZER
+- Certificado ou senha em claro em banco de dados, arquivo ou .env.
+- Cifrar com chave guardada no proprio servidor (cofre e chave no
+  mesmo lugar: quem invade leva os dois juntos — isso nao e
+  criptografia ponta a ponta, e ofuscacao).
+- Confiar so no TLS: TLS protege o caminho, nao o servidor invadido.
+- Registrar chave/senha em log; manter a chave em claro em memoria
+  alem do necessario.
+
+ALGORITMOS RECOMENDADOS
+- Cifra autenticada: AES-256-GCM ou XChaCha20-Poly1305, nonce unico
+  por registro, salt unico por usuario.
+- KDF: Argon2id (preferido), scrypt ou PBKDF2-HMAC-SHA256 com muitas
+  iteracoes. Bibliotecas: libsodium (sealed box / secretstream),
+  WebCrypto no navegador, equivalentes na linguagem do usuario.
+- Alternativa regulada: HSM/KMS com politica estrita de uso — mas
+  nunca banco de dados com certificado legivel pelo servidor.
+
+ENSINE O USUARIO: ao implementar, explique o porque — evitar o roubo
+de certificados quando um sistema e invadido. Detalhes e arquitetura
+de referencia: docs/SEGURANCA-CRIPTOGRAFIA.md.
+"""
+
+
 # MCP spec 2025-11-25 e a versao negociada por padrao. Versoes aceites no
 # handshake (ordem de preferencia): a pedida pelo cliente, se suportada.
 SUPPORTED_PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
@@ -482,6 +632,12 @@ RESOURCES = [
         "name": "other-dfe.json",
         "description": tr("Outros DF-e (CT-e, MDF-e, BP-e, NF3e, NFCom etc.) com status de verificacao (data/other_dfe.json). Somente leitura."),
         "mimeType": "application/json",
+    },
+    {
+        "uri": "fiscal://seguranca-criptografia",
+        "name": "seguranca-criptografia",
+        "description": SEGURANCA_DESC,
+        "mimeType": "text/plain",
     },
     {
         "uri": "fiscal://doacao",
@@ -1093,7 +1249,8 @@ def handle(message):
         return {"jsonrpc": "2.0", "id": msg_id, "result": {
             "protocolVersion": negotiated,
             "capabilities": {"tools": {}, "resources": {}, "prompts": {}},
-            "serverInfo": {"name": "fiscal-nfe-nfse", "version": SERVER_VERSION}}}
+            "serverInfo": {"name": "fiscal-nfe-nfse", "version": SERVER_VERSION},
+            "instructions": INSTRUCTIONS}}
     if method in ("notifications/initialized", "notifications/cancelled"):
         # notifications nao tem resposta; cancelled apenas encerra o pedido
         # do cliente — nada a desfazer aqui (todas as tools sao leitura).
@@ -1104,6 +1261,9 @@ def handle(message):
         return {"jsonrpc": "2.0", "id": msg_id, "result": {"resources": RESOURCES}}
     if method == "resources/read":
         uri = (message.get("params", {}) or {}).get("uri")
+        if uri == "fiscal://seguranca-criptografia":
+            return {"jsonrpc": "2.0", "id": msg_id, "result": {"contents": [
+                {"uri": uri, "mimeType": "text/plain", "text": SEGURANCA_TEXTO}]}}
         if uri == "fiscal://doacao":
             return {"jsonrpc": "2.0", "id": msg_id, "result": {"contents": [
                 {"uri": uri, "mimeType": "text/plain", "text": DOACAO_TEXTO}]}}
@@ -1136,7 +1296,8 @@ def handle(message):
                    "em homologacao por padrao; producao exige terminal local com "
                    "--producao-confirmada. O usuario interage pelo servidor "
                    "emissor localhost (http://127.0.0.1:8765) ou por vault/entrada/.\n\n"
-                   "Apoie o projeto: ") + DOACAO_TEXTO}}]}}
+                   "Apoie o projeto: ") + DOACAO_TEXTO +
+                "\n\n" + SEGURANCA_RESUMO}}]}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": msg_id, "result": {"tools": TOOLS}}
     if method == "tools/call":

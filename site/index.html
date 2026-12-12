@@ -49,7 +49,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <div id="lang-pt">
 <header>
 <div class="wrap">
-<span class="badge">MCP v1.5.2</span><span class="badge orange">PL 010h v1.03</span><span class="badge">Gratuito e open source</span>
+<span class="badge">MCP v1.5.3</span><span class="badge orange">PL 010h v1.03</span><span class="badge">Gratuito e open source</span>
 <h1>fiscal-nfe-nfse</h1>
 <p>MCP e Skills com os endpoints oficiais da Receita Federal / SEFAZ para emitir NF-e (modelo 55), NFC-e (modelo 65) e NFS-e Nacional — com validação XSD oficial, eventos NF-e, homologação primeiro e aviso de atualização.</p>
 <pre><code>npm install -g fiscal-nfe-nfse</code></pre>
@@ -77,6 +77,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
 <li><strong>Implementador:</strong> você constrói o seu próprio emissor, no seu sistema, <strong>na linguagem de programação que quiser</strong> (PHP, TypeScript, Go, Python, Java, C#...). O MCP e a Skill guiam a implementação com endpoints, leiautes e regras oficiais — sem obrigar Python.</li>
 </ul>
 <p><strong>Criado por Leonardo Lima Borges — CAFF DIGITAL PLATFORM.</strong></p>
+<div class="note"><strong>Segurança — criptografia ponta a ponta (obrigatório):</strong> se a chave privada/certificado A1 (ou a senha) for ficar no lado do servidor, exija sempre criptografia ponta a ponta: criptografar no cliente, o servidor guarda só o texto cifrado e a descriptografia é sempre no lado do cliente — o servidor nunca vê a chave em claro. Nunca guarde certificado ou senha em claro em banco de dados, nem cifrados com chave do próprio servidor. É assim que se evita o roubo em massa de certificados quando um sistema é invadido.</div>
 <div class="note"><strong>Honestidade:</strong> este pacote <strong>é um emissor completo</strong> — o MCP orquestra e os scripts locais assinam (com o seu A1) e transmitem via SEFAZ/SEFIN. A assinatura exige o certificado A1 do emitente, colocado por você no cofre local (<code>vault/</code>), que a IA e o MCP nunca leem. Homologação (tpAmb=2) é o padrão; produção exige confirmação explícita. Sem <code>xmlsec1</code>, o XML sai DRAFT e não transmite.</div>
 </section>
 
@@ -220,7 +221,7 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <div id="lang-en" hidden>
 <header>
 <div class="wrap">
-<span class="badge">MCP v1.5.2</span><span class="badge orange">PL 010h v1.03</span><span class="badge">Free and open source</span>
+<span class="badge">MCP v1.5.3</span><span class="badge orange">PL 010h v1.03</span><span class="badge">Free and open source</span>
 <h1>fiscal-nfe-nfse</h1>
 <p>MCP and Skills with the official Receita Federal / SEFAZ endpoints for issuing NF-e (model 55), NFC-e (model 65) and National NFS-e — with official XSD validation, NF-e events, homologation first and update warnings.</p>
 <pre><code>npm install -g fiscal-nfe-nfse</code></pre>
@@ -248,6 +249,7 @@ python3 scripts/local/eventos_nfe.py --transmitir --tipo cce \
 <li><strong>Implementer:</strong> you build your own issuer, in your system, <strong>in whatever programming language you want</strong> (PHP, TypeScript, Go, Python, Java, C#...). The MCP and the Skill guide the implementation with official endpoints, layouts and rules — Python is not required.</li>
 </ul>
 <p><strong>Created by Leonardo Lima Borges — CAFF DIGITAL PLATFORM.</strong></p>
+<div class="note"><strong>Security — end-to-end encryption (mandatory):</strong> if the private key/A1 certificate (or its password) will stay on the server side, always require end-to-end encryption: encrypt on the client, the server stores only the ciphertext, and decryption is always on the client side — the server never sees the key in clear. Never store a certificate or password in clear in a database, nor encrypted with a key kept on the server itself. That is how mass certificate theft is prevented when a system is breached.</div>
 <div class="note"><strong>Honesty:</strong> this package <strong>is a complete issuer</strong> — the MCP orchestrates and the local scripts sign (with your A1) and transmit via SEFAZ/SEFIN. Signing requires the issuer's A1 certificate, placed by you in the local vault (<code>vault/</code>), which the AI and MCP never read. Homologation (tpAmb=2) is the default; production requires explicit confirmation. Without <code>xmlsec1</code>, the XML comes out DRAFT and is not transmitted.</div>
 </section>
 

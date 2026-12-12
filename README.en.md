@@ -27,6 +27,10 @@ This system works in **two ways**, and you choose:
 1. **As an issuer** — the package itself issues NF-e, NFC-e and National NFS-e for you: the MCP orchestrates issuing and the local scripts generate the XML, sign it with your A1 certificate and transmit it via SEFAZ/SEFIN (localhost issuer at http://127.0.0.1:8765 or `vault/entrada/`).
 2. **As an implementer** — you build **your own issuer**, in your system, **in whatever programming language you want** (PHP, TypeScript, Go, Python, Java, C#...). In this mode, the MCP and the Skill are the implementation guide: official endpoints, layouts, schemas, validation rules and the integration step-by-step — **Python is not required**; the language is yours.
 
+## Security: end-to-end encryption (mandatory)
+
+The A1 certificate is the company's fiscal identity: whoever steals it issues in its name. So **if the private key/certificate (or its password) will stay on the server side, this system always requires end-to-end encryption**: encrypt **on the client**, with a key only the client knows; the server stores **only the ciphertext**; **decrypt always on the client side** — the server never sees the key in clear. Never store a certificate or password in clear in a database, nor encrypted with a key kept on the server itself (whoever breaks in takes the vault and the key together). That is how mass certificate theft is prevented when a system is breached. Full guide: [docs/en/SECURITY-ENCRYPTION.md](docs/en/SECURITY-ENCRYPTION.md). The MCP enforces the rule in its handshake instructions and in the `fiscal://seguranca-criptografia` resource.
+
 ## Support the project
 
 This is a free, open-source project. If it helped you and you
@@ -41,7 +45,7 @@ Contributing is entirely optional.
 
 ## Install via npm
 
-> Package `fiscal-nfe-nfse` v1.5.2 — requires Node.js 18+ and Python 3.10+ (the MCP is Python stdlib).
+> Package `fiscal-nfe-nfse` v1.5.3 — requires Node.js 18+ and Python 3.10+ (the MCP is Python stdlib).
 
 ```bash
 npm install -g fiscal-nfe-nfse
@@ -52,11 +56,12 @@ fiscal-nfe-nfse --simulate  # wizard simulation, 19 steps, no real A1
 
 MCP configuration (Claude Desktop): `command: fiscal-nfe-nfse`, no arguments. The npm package files are in `npm/` (`package.json`, `bin/fiscal-nfe-nfse.js`, `README.md`). To publish a new version on npm, after `npm login`: `cd npm && npm publish` (the `prepack` syncs `mcp/`, `scripts/`, `data/`, `docs/`, `editor/`, `site/`, `skills/` and the repo's `LICENSE` into the package).
 
-## What's new in v1.5.2
+## What's new in v1.5.3
 
 - **NT 2026.002 v1.11 in monitoring:** the 14/12/2026 milestone in `data/endpoints.json` and `docs/en/JANEIRO-2027.md` now includes NT 2026.002 v1.11 and its three validation rules (I08-180/rejection 375, BA02-35 and VC02-40/rejection 679), which bar outbound NF-e from referencing NFC-e, CF-e-SAT or DANFE Simplificado Tipo 2, except complementary/return notes — the MCP now alerts about it.
 - **Site:** the download (.zip) button was replaced by the `npm install -g fiscal-nfe-nfse` command.
 - **CLI welcome screen:** on startup, `fiscal-nfe-nfse` shows a welcome screen with the two usage modes (issuer or implementer, in whatever language the user wants), project contribution info and credits — Leonardo Lima Borges, CAFF DIGITAL PLATFORM. READMEs, site and Skill spell out both modes.
+- **End-to-end encryption (mandatory rule):** if the key/certificate will stay on the server, the MCP and the Skill require end-to-end encryption — encrypt on the client, the server stores only ciphertext, decrypt always on the client. Handshake instructions in the MCP, new `fiscal://seguranca-criptografia` resource and guide [docs/en/SECURITY-ENCRYPTION.md](docs/en/SECURITY-ENCRYPTION.md), to prevent certificate theft in system breaches.
 
 ## What's new in v1.5.0
 
@@ -78,7 +83,7 @@ MCP configuration (Claude Desktop): `command: fiscal-nfe-nfse`, no arguments. Th
 | `docs/en/EMISSOR-LOCALHOST.md` | Localhost issuer (server `scripts/local/servidor_emissor.py`, port 8765): HTML interface + `vault/entrada/` — the recommended way to issue |
 | `docs/AUDIT.md` | Honest audit: what the package does and what it does NOT do (read before opening PL 010h) |
 | `docs/OTHER-DFE.md` | Other DF-e: table, services verified on SVRS and what is still missing to integrate |
-| `mcp/server.py` | MCP stdio server v1.5.2, spec **2025-11-25** (version negotiation, resources, prompts, `outputSchema`, annotations): 19 tools + 6 new (XSD validation + NF-e events) = **25 tools** — see "MCP Server" |
+| `mcp/server.py` | MCP stdio server v1.5.3, spec **2025-11-25** (version negotiation, resources, prompts, `outputSchema`, annotations): 19 tools + 6 new (XSD validation + NF-e events) = **25 tools** — see "MCP Server" |
 | `scripts/local/validate_xsd.py` | XML validation against the official PL_010h v1.03 XSDs (lxml) + structural check; says the origin of each XSD (official from the ZIP or mirror) |
 | `scripts/local/simular_wizard.py` | **End-to-end wizard simulation, no real A1**: staging + simulated vault (test cert.), complete wizard, transmission mock (cStat 100 SIMULATED) and the MCP's 25 tools via stdio — see `docs/SIMULACAO.md` (19/19 PASS on 03/12/2026) |
 | `scripts/local/eventos_nfe.py` | NF-e events: cancellation (110111), CC-e (110110) and inutilização (own service); validates XSD, signs with xmlsec1, transmits in homologation by default |
@@ -163,7 +168,7 @@ in `scripts/local/`, which generate the XML, sign it with the A1 from
 `vault/` and transmit it via SEFAZ/SEFIN — the adapter only issues
 in homologation (production blocked in it by design). The server never asks for a certificate.
 
-**MCP standard (audit 03/12/2026):** server v1.5.2 on spec
+**MCP standard (audit 03/12/2026):** server v1.5.3 on spec
 **2025-11-25** — `initialize` negotiates the version (accepts 2024-11-05,
 2025-03-26, 2025-06-18 and 2025-11-25; an unknown version falls back to
 2025-11-25), capabilities `tools` + `resources` + `prompts`, resources
@@ -426,7 +431,7 @@ python3 scripts/local/gestor.py --json
 python3 scripts/local/auditar.py --json
 ```
 
-MCP v1.5.2 (spec 2025-11-25): 12 tools (read-only + local issuing) + 7 new
+MCP v1.5.3 (spec 2025-11-25): 12 tools (read-only + local issuing) + 7 new
 — `editor_listar_layouts`, `editor_carregar_layout`,
 `editor_salvar_layout`, `editor_gerar_xml`, `editor_validar_xml`,
 `adaptador_homologacao_status`, `adaptador_homologacao_emitir` + 6 new

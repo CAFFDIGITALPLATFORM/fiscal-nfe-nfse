@@ -34,6 +34,21 @@
 >
 > Criado por **Leonardo Lima Borges — CAFF DIGITAL PLATFORM**.
 >
+> **Criptografia ponta a ponta (obrigatório).** Se a chave
+> privada/certificado A1 (ou a senha) for ficar no lado do servidor,
+> exija **sempre** criptografia ponta a ponta: criptografar **no
+> cliente** com chave que só o cliente conhece, o servidor guarda
+> **só o texto cifrado** e a descriptografia é **sempre no lado do
+> cliente** — o servidor nunca vê a chave em claro. Nunca aceite
+> certificado ou senha em claro em banco de dados, nem cifrados com
+> chave guardada no próprio servidor (quem invade leva o cofre e a
+> chave juntos; TLS sozinho não protege servidor invadido). **Ensine
+> o usuário o porquê:** sistema invadido com certificados em claro é
+> roubo em massa da identidade fiscal dos clientes. Guia:
+> `docs/SEGURANCA-CRIPTOGRAFIA.md`; o MCP repete a regra nas
+> instruções do handshake e no resource
+> `fiscal://seguranca-criptografia`.
+>
 > **Regra de ouro: homologação primeiro (tpAmb=2).** Nenhuma nota vai
 > para produção sem antes passar em homologação. A emissão em
 > homologação é feita pelos scripts locais com o certificado A1 do
@@ -49,14 +64,14 @@
 - Consolidado: `~/workspace/fiscal-nfe-nfse/data/endpoints.json`
   (gerado por `python3 scripts/collect_endpoints.py --offline`)
 - Tabelas: `~/workspace/fiscal-nfe-nfse/docs/ENDPOINTS.md`
-- MCP: `~/workspace/fiscal-nfe-nfse/mcp/server.py` **v1.5.2, spec MCP
+- MCP: `~/workspace/fiscal-nfe-nfse/mcp/server.py` **v1.5.3, spec MCP
   2025-11-25** (negociação de `protocolVersion`, resources
   `fiscal://endpoints.json`, `fiscal://other-dfe.json` e
   `fiscal://doacao` (Pix leo@venhapix.com), prompt
   `emitir_checklist` (inclui a seção de doação), `outputSchema` e `readOnlyHint` nas tools de
   leitura; transporte stdio — Streamable HTTP, o transporte remoto
   atual, não está implementado)
-- Pacote npm `fiscal-nfe-nfse` v1.5.2 (arquivos em
+- Pacote npm `fiscal-nfe-nfse` v1.5.3 (arquivos em
   `~/workspace/fiscal-nfe-nfse/npm/` — `package.json`, `bin/fiscal-nfe-nfse.js`,
   `README.md`; licença MIT em `~/workspace/fiscal-nfe-nfse/LICENSE`):
   `npm install -g fiscal-nfe-nfse`, `fiscal-nfe-nfse --check` (25 tools),

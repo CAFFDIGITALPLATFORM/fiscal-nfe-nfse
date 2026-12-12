@@ -1,6 +1,6 @@
 {
   "pacote": "fiscal-nfe-nfse",
-  "versao_pacote": "1.5.1",
+  "versao_pacote": "1.5.2",
   "gerado_em": "2026-12-03",
   "nfe_versao": "4.00",
   "status_verificacao": "Dados NF-e/NFC-e extraidos dos arquivos wsnfe_4.00_mod55.xml e wsnfe_4.00_mod65.xml do sped-nfe (raw.githubusercontent.com/nfephp-org/sped-nfe/master/storage/) em 03/12/2026 e conferidos contra dfe-portal.svrs.rs.gov.br/Nfe/Servicos e portal.fazenda.sp.gov.br. Correcoes do navegador (Chrome, 03/12/2026, so leitura) incorporadas. Versoes de libs (sped-nfe 5.2.11, NFeWizard 2.0.0) sao as dos relatorios recebidos e NAO foram re-verificadas nesta sessao: checagem ao vivo divergiu (VERSION.txt = 5.0.x-dev; package.json na main = 0.1.2; npm.io indica 1.1.5/2.10.0). Comandos CLI do nfse-emissor-go a confirmar no repositorio (README na branch main retornou 404 nesta sessao).",

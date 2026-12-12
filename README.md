@@ -41,7 +41,7 @@ Contribuir é totalmente opcional.
 
 ## Instalar via npm
 
-> Pacote `fiscal-nfe-nfse` v1.5.1 — requer Node.js 18+ e Python 3.10+ (o MCP é Python stdlib).
+> Pacote `fiscal-nfe-nfse` v1.5.2 — requer Node.js 18+ e Python 3.10+ (o MCP é Python stdlib).
 
 ```bash
 npm install -g fiscal-nfe-nfse
@@ -52,7 +52,7 @@ fiscal-nfe-nfse --simulate  # simulação do wizard, 19 passos, sem A1 real
 
 Configuração MCP (Claude Desktop): `command: fiscal-nfe-nfse`, sem argumentos. Os arquivos do pacote npm estão em `npm/` (`package.json`, `bin/fiscal-nfe-nfse.js`, `README.md`). Para publicar uma nova versão no npm, depois de `npm login`: `cd npm && npm publish` (o `prepack` sincroniza `mcp/`, `scripts/`, `data/`, `docs/`, `editor/`, `site/`, `skills/` e o `LICENSE` do repo para dentro do pacote).
 
-## Novidades da v1.5.1
+## Novidades da v1.5.2
 
 - **NT 2026.002 v1.11 no monitoramento:** o marco de 14/12/2026 em `data/endpoints.json` e `docs/JANEIRO-2027.md` agora inclui a NT 2026.002 v1.11 e suas três regras de validação (I08-180/rejeição 375, BA02-35 e VC02-40/rejeição 679), que vedam NF-e de saída referenciando NFC-e, CF-e-SAT ou DANFE Simplificado Tipo 2, salvo complementar/devolução — o MCP passa a alertar sobre ela.
 - **Site:** o botão de download (.zip) foi substituído pelo comando `npm install -g fiscal-nfe-nfse`.
@@ -78,7 +78,7 @@ Configuração MCP (Claude Desktop): `command: fiscal-nfe-nfse`, sem argumentos.
 | `docs/EMISSOR-LOCALHOST.md` | Emissor localhost (servidor `scripts/local/servidor_emissor.py`, porta 8765): interface em HTML + `vault/entrada/` — o modo recomendado de emitir |
 | `docs/AUDIT.md` | Auditoria honesta: o que o pacote faz e o que NÃO faz (ler antes de abrir o PL 010h) |
 | `docs/OTHER-DFE.md` | Outros DF-e: tabela, serviços verificados no SVRS e o que falta integrar |
-| `mcp/server.py` | Servidor MCP stdio v1.5.1, spec **2025-11-25** (negociação de versão, resources, prompts, `outputSchema`, anotações): 19 tools + 6 novas (validação XSD + eventos NF-e) = **25 tools** — ver “Servidor MCP” |
+| `mcp/server.py` | Servidor MCP stdio v1.5.2, spec **2025-11-25** (negociação de versão, resources, prompts, `outputSchema`, anotações): 19 tools + 6 novas (validação XSD + eventos NF-e) = **25 tools** — ver “Servidor MCP” |
 | `scripts/local/validate_xsd.py` | Validação de XML contra os XSDs oficiais do PL_010h v1.03 (lxml) + checagem estrutural; diz a origem de cada XSD (oficial do ZIP ou espelho) |
 | `scripts/local/simular_wizard.py` | **Simulação de ponta a ponta do wizard, sem A1 real**: staging + vault simulado (cert. de teste), wizard completo, mock de transmissão (cStat 100 SIMULADO) e as 25 tools do MCP via stdio — ver `docs/SIMULACAO.md` (19/19 PASS em 03/12/2026) |
 | `scripts/local/eventos_nfe.py` | Eventos NF-e: cancelamento (110111), CC-e (110110) e inutilização (serviço próprio); valida XSD, assina com xmlsec1, transmite em homologação por padrão |
@@ -163,7 +163,7 @@ em `scripts/local/`, que geram o XML, assinam com o A1 do `vault/` e
 transmitem via SEFAZ/SEFIN — o adaptador só emite em homologação
 (produção bloqueada nele por desenho). O servidor nunca pede certificado.
 
-**Padrão MCP (auditoria 03/12/2026):** servidor v1.5.1 na spec
+**Padrão MCP (auditoria 03/12/2026):** servidor v1.5.2 na spec
 **2025-11-25** — `initialize` negocia a versão (aceita 2024-11-05,
 2025-03-26, 2025-06-18 e 2025-11-25; versão desconhecida cai para
 2025-11-25), capabilities `tools` + `resources` + `prompts`, resources
@@ -427,7 +427,7 @@ python3 scripts/local/gestor.py --json
 python3 scripts/local/auditar.py --json
 ```
 
-MCP v1.5.1 (spec 2025-11-25): 12 tools (só leitura + emissão local) + 7 novas
+MCP v1.5.2 (spec 2025-11-25): 12 tools (só leitura + emissão local) + 7 novas
 — `editor_listar_layouts`, `editor_carregar_layout`,
 `editor_salvar_layout`, `editor_gerar_xml`, `editor_validar_xml`,
 `adaptador_homologacao_status`, `adaptador_homologacao_emitir` + 6 novas

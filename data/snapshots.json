@@ -3,114 +3,114 @@
     "sha256": "76c3c9e1bead95e2589534fbf8f578014b30fabe88c3771597cc30a9f5f45242",
     "status": 200,
     "bytes": 104975,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "cte-svrs": {
     "sha256": "f160f7cfd9ae123bb9b5d4d13782f8e1c3d96814013e01c820ef3758a3bc9ef7",
     "status": 200,
     "bytes": 70369,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "mdfe-svrs": {
     "sha256": "7deb2fa3eb9906f6c661733065e465cc9be8fab56dc3788d44cf1b22877d6af1",
     "status": 200,
     "bytes": 33972,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "bpe-svrs": {
     "sha256": "ca72bab2340ec72999ad1b8fa5d179cc572484b87351a453b80bfe3384e1fb38",
     "status": 200,
     "bytes": 62554,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfse-docs": {
-    "sha256": "b43f0935e98ae7bd4bc0fa78a5406bb709877c6a3602d46090b845a6fa4e8914",
+    "sha256": "2d33ec46ae0988f93825420fdbd0dcf6e3db561f53db9af7535cebd4585c7eec",
     "status": 200,
-    "bytes": 92769,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "bytes": 98542,
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfse-api-matrix": {
-    "sha256": "4e64bb6d18697d259d74caadc53080905cb9e256acb68fa2f76c3be2a75ce352",
+    "sha256": "76095747436e69ead85a38e0c4ace126e78fa3268580f132c48adcf3bf1d49f5",
     "status": 200,
-    "bytes": 91236,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "bytes": 95516,
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "receita-rtc": {
     "sha256": "f1d7961e7d7c6d1608806b106e14a9cf71a3ef622c7ed12a23ed6c302fa85686",
     "status": 200,
     "bytes": 219669,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfcom-services": {
     "sha256": "66bc6506f4b206cea2529fb779fb6a2ffdf673ca09c3a03719910ea289b3f477",
     "status": 200,
     "bytes": 47262,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfcom-docs": {
     "sha256": "b2ae7070c5d5b44dccd607ceb30ecc29565cd62e6e42d6785b8d94c6a7c1d186",
     "status": 200,
     "bytes": 67954,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfcom-avisos": {
     "sha256": "1cd565bd550a995d16cd5bc2d5d3b54ac45a3e128131e90cf1996e53bbc54f17",
     "status": 200,
     "bytes": 60049,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nf3e-services": {
     "sha256": "0cd857d566bb4b99f6d485a8bb79e31292b593eafdea8d3c0e7ea372e8ec12ae",
     "status": 200,
     "bytes": 54997,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nf3e-docs": {
     "sha256": "306bb914894114a068215568772727146ee259e27f38ae849a5e38570396c5e8",
     "status": 200,
     "bytes": 65072,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nf3e-avisos": {
     "sha256": "11e3c9488b25210df7c72a3fe3e75b65c1bad6ba274fa7bdd38def3d2bd9581a",
     "status": 200,
     "bytes": 59094,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfag-services": {
     "sha256": "7aad53c8c9c3c10d0a4911e99249aea3b579bfcf3dc2715395c37c0fb265f299",
     "status": 200,
     "bytes": 27249,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfag-docs": {
     "sha256": "b30eae7ffb3ed6ab8db9197aefda80a9ce63e9475c223d9a220baf763b669a17",
     "status": 200,
     "bytes": 51984,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfag-avisos": {
     "sha256": "8f27a4a0fc43f0e0e468cfb160e9bfa6cb0fde141ccecae68b491f689ace582f",
     "status": 200,
     "bytes": 53191,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfgas-services": {
     "sha256": "5c5f7a0492c2df950ba8353c518508c4f46763c02a81d00644957996200c28af",
     "status": 200,
     "bytes": 27267,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfgas-docs": {
     "sha256": "6f863526f03cbd1dad84a3b8e3e0a2e980355b22a422c7b722148d772232b1f5",
     "status": 200,
     "bytes": 51075,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   },
   "nfgas-avisos": {
     "sha256": "0a6d64a17161d360de821b95c5861ccefa18feeb04880f99bdbf68126ea229c2",
     "status": 200,
     "bytes": 51508,
-    "checked_at": "2026-12-07T11:59:57Z"
+    "checked_at": "2026-12-14T12:00:13Z"
   }
 }

@@ -64,14 +64,14 @@
 - Consolidado: `~/workspace/fiscal-nfe-nfse/data/endpoints.json`
   (gerado por `python3 scripts/collect_endpoints.py --offline`)
 - Tabelas: `~/workspace/fiscal-nfe-nfse/docs/ENDPOINTS.md`
-- MCP: `~/workspace/fiscal-nfe-nfse/mcp/server.py` **v1.5.3, spec MCP
+- MCP: `~/workspace/fiscal-nfe-nfse/mcp/server.py` **v1.5.4, spec MCP
   2025-11-25** (negociação de `protocolVersion`, resources
   `fiscal://endpoints.json`, `fiscal://other-dfe.json` e
   `fiscal://doacao` (Pix leo@venhapix.com), prompt
   `emitir_checklist` (inclui a seção de doação), `outputSchema` e `readOnlyHint` nas tools de
   leitura; transporte stdio — Streamable HTTP, o transporte remoto
   atual, não está implementado)
-- Pacote npm `fiscal-nfe-nfse` v1.5.3 (arquivos em
+- Pacote npm `fiscal-nfe-nfse` v1.5.4 (arquivos em
   `~/workspace/fiscal-nfe-nfse/npm/` — `package.json`, `bin/fiscal-nfe-nfse.js`,
   `README.md`; licença MIT em `~/workspace/fiscal-nfe-nfse/LICENSE`):
   `npm install -g fiscal-nfe-nfse`, `fiscal-nfe-nfse --check` (25 tools),
@@ -387,6 +387,16 @@ Bases:
 | SEFIN Nacional (emissão) | `https://sefin.nfse.gov.br/SefinNacional` | `https://sefin.producaorestrita.nfse.gov.br/SefinNacional` |
 | ADN (distribuição/parâmetros) | `https://adn.nfse.gov.br` | `https://adn.producaorestrita.nfse.gov.br` |
 | ADN Contribuintes | `https://adn.nfse.gov.br/contribuintes` | `https://adn.producaorestrita.nfse.gov.br/contribuintes` |
+
+**NT 009 / layout 1.02 (produção desde 08/12/2026):** os novos
+endpoints **v2** da Sefin e do ADN aceitam **só o layout 1.02** —
+docs em `https://sefin.nfse.gov.br/v2/docs/index` e
+`https://adn.nfse.gov.br/v2/docs/index.html`. As bases da tabela
+acima seguem em transição com o layout 1.01 (NT004+NT007),
+descontinuação sem data; adequação recomendada até **01/01/2027**.
+URLs base v2 de produção restrita não foram confirmadas (docs v2
+bloquearam acesso direto em 14/12/2026) — confirme no Swagger v2
+antes de implementar e não invente URL.
 
 Swagger: `https://sefin.nfse.gov.br/SefinNacional/docs/index`
 e `https://adn.nfse.gov.br/contribuintes/docs/index.html`

@@ -36,7 +36,7 @@ Check the installation:
 
 ```bash
 fiscal-nfe-nfse --help
-fiscal-nfe-nfse --version   # 1.5.3
+fiscal-nfe-nfse --version   # 1.5.4
 fiscal-nfe-nfse --check     # lists the MCP's 25 tools
 fiscal-nfe-nfse --simulate  # wizard simulation, 19 steps, no real A1
 ```

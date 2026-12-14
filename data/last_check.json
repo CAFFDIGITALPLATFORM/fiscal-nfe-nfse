@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-07",
+  "data": "2026-12-14",
   "nivel": "UNKNOWN",
   "pl_local": {
     "pacote": "010h",
@@ -74,15 +74,15 @@
     "nfse-docs": {
       "ok": true,
       "status": 200,
-      "bytes": 92769,
-      "sha256": "b43f0935e98ae7bd",
+      "bytes": 98542,
+      "sha256": "2d33ec46ae0988f9",
       "erro": null
     },
     "nfse-api-matrix": {
       "ok": true,
       "status": 200,
-      "bytes": 91236,
-      "sha256": "4e64bb6d18697d25",
+      "bytes": 95516,
+      "sha256": "76095747436e69ea",
       "erro": null
     },
     "sefin-docs": {
@@ -217,69 +217,29 @@
   "fontes_falha": 10,
   "mudancas_detectadas": [
     {
-      "source_id": "nfcom-avisos",
-      "familia": "NFCom",
-      "url": "https://dfe-portal.svrs.rs.gov.br/Nfcom/Avisos",
+      "source_id": "nfse-docs",
+      "familia": "NFS-e nacional",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
       "kind": "content_changed",
-      "previous_sha256": "011ec859e147b1836d297eb5dd6deb157cb2297c178f85d9234d750293a76eb2",
-      "current_sha256": "1cd565bd550a995d16cd5bc2d5d3b54ac45a3e128131e90cf1996e53bbc54f17",
-      "detected_at": "2026-12-07T11:59:57Z",
+      "previous_sha256": "b43f0935e98ae7bd4bc0fa78a5406bb709877c6a3602d46090b845a6fa4e8914",
+      "current_sha256": "2d33ec46ae0988f93825420fdbd0dcf6e3db561f53db9af7535cebd4585c7eec",
+      "detected_at": "2026-12-14T12:00:13Z",
       "resumo": "Conteudo da fonte mudou desde o ultimo check — revisar antes de emitir com leiaute novo."
     },
     {
-      "source_id": "nf3e-avisos",
-      "familia": "NF3e",
-      "url": "https://dfe-portal.svrs.rs.gov.br/Nf3e/Avisos",
+      "source_id": "nfse-api-matrix",
+      "familia": "NFS-e nacional",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/apis-prod-restrita-e-producao",
       "kind": "content_changed",
-      "previous_sha256": "07edff89494214f1a7013aacd28e6a689719ab7513aaeff350ea78d5172fa905",
-      "current_sha256": "11e3c9488b25210df7c72a3fe3e75b65c1bad6ba274fa7bdd38def3d2bd9581a",
-      "detected_at": "2026-12-07T11:59:57Z",
-      "resumo": "Conteudo da fonte mudou desde o ultimo check — revisar antes de emitir com leiaute novo."
-    },
-    {
-      "source_id": "nfag-avisos",
-      "familia": "NFAg",
-      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Avisos",
-      "kind": "content_changed",
-      "previous_sha256": "b3a847de709b1586f04300fd40e42bb507d7fbb1f464b84d9a7e5f080bec57a7",
-      "current_sha256": "8f27a4a0fc43f0e0e468cfb160e9bfa6cb0fde141ccecae68b491f689ace582f",
-      "detected_at": "2026-12-07T11:59:57Z",
-      "resumo": "Conteudo da fonte mudou desde o ultimo check — revisar antes de emitir com leiaute novo."
-    },
-    {
-      "source_id": "nfgas-avisos",
-      "familia": "NFGas",
-      "url": "https://dfe-portal.svrs.rs.gov.br/Nfgas/Avisos",
-      "kind": "content_changed",
-      "previous_sha256": "4cb433630d255e0634dcf7bccada9a3d9a3c06674090cc0ae5cd33ce34713286",
-      "current_sha256": "0a6d64a17161d360de821b95c5861ccefa18feeb04880f99bdbf68126ea229c2",
-      "detected_at": "2026-12-07T11:59:57Z",
+      "previous_sha256": "4e64bb6d18697d259d74caadc53080905cb9e256acb68fa2f76c3be2a75ce352",
+      "current_sha256": "76095747436e69ead85a38e0c4ace126e78fa3268580f132c48adcf3bf1d49f5",
+      "detected_at": "2026-12-14T12:00:13Z",
       "resumo": "Conteudo da fonte mudou desde o ultimo check — revisar antes de emitir com leiaute novo."
     }
   ],
   "recuperacoes": [],
   "mudancas_baseline": [],
   "ultimas_mudancas": [
-    {
-      "source_id": "nfag-docs",
-      "familia": "NFAg",
-      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Documentos",
-      "kind": "status_changed",
-      "previous_sha256": "b30eae7ffb3ed6ab8db9197aefda80a9ce63e9475c223d9a220baf763b669a17",
-      "current_sha256": null,
-      "detected_at": "2026-12-03T20:15:14Z",
-      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
-    },
-    {
-      "source_id": "nfag-avisos",
-      "familia": "NFAg",
-      "url": "https://dfe-portal.svrs.rs.gov.br/Nfag/Avisos",
-      "kind": "status_changed",
-      "previous_sha256": "b3a847de709b1586f04300fd40e42bb507d7fbb1f464b84d9a7e5f080bec57a7",
-      "current_sha256": null,
-      "detected_at": "2026-12-03T20:15:14Z",
-      "resumo": "Fonte ficou inacessivel (antes HTTP 200, agora: HTTP 503)."
-    },
     {
       "source_id": "nfgas-services",
       "familia": "NFGas",
@@ -459,6 +419,26 @@
       "current_sha256": "0a6d64a17161d360de821b95c5861ccefa18feeb04880f99bdbf68126ea229c2",
       "detected_at": "2026-12-07T11:59:57Z",
       "resumo": "Conteudo da fonte mudou desde o ultimo check — revisar antes de emitir com leiaute novo."
+    },
+    {
+      "source_id": "nfse-docs",
+      "familia": "NFS-e nacional",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
+      "kind": "content_changed",
+      "previous_sha256": "b43f0935e98ae7bd4bc0fa78a5406bb709877c6a3602d46090b845a6fa4e8914",
+      "current_sha256": "2d33ec46ae0988f93825420fdbd0dcf6e3db561f53db9af7535cebd4585c7eec",
+      "detected_at": "2026-12-14T12:00:13Z",
+      "resumo": "Conteudo da fonte mudou desde o ultimo check — revisar antes de emitir com leiaute novo."
+    },
+    {
+      "source_id": "nfse-api-matrix",
+      "familia": "NFS-e nacional",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/apis-prod-restrita-e-producao",
+      "kind": "content_changed",
+      "previous_sha256": "4e64bb6d18697d259d74caadc53080905cb9e256acb68fa2f76c3be2a75ce352",
+      "current_sha256": "76095747436e69ead85a38e0c4ace126e78fa3268580f132c48adcf3bf1d49f5",
+      "detected_at": "2026-12-14T12:00:13Z",
+      "resumo": "Conteudo da fonte mudou desde o ultimo check — revisar antes de emitir com leiaute novo."
     }
   ],
   "sinais": [
@@ -467,15 +447,13 @@
     "Fonte nfe-homologacao-portal inacessivel (https://hom.nfe.fazenda.gov.br/portal/webServices.aspx?tipoConteudo=OUC/YVNWZfo=): Remote end closed connection without response — check incompleto para ela.",
     "Fonte nfe-docs inacessivel (https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=ndIjl+iEFdE=): Remote end closed connection without response — check incompleto para ela.",
     "Fonte nfe-notes inacessivel (https://www.nfe.fazenda.gov.br/portal/informe.aspx?ehCTG=false&page=0&pagesize=30): Remote end closed connection without response — check incompleto para ela.",
+    "MUDANCA detectada em nfse-docs: conteudo diferente do snapshot anterior.",
+    "MUDANCA detectada em nfse-api-matrix: conteudo diferente do snapshot anterior.",
     "Fonte sefin-docs inacessivel (https://sefin.nfse.gov.br/SefinNacional/docs/index): Remote end closed connection without response — check incompleto para ela.",
     "Fonte sefin-docs-restrita inacessivel (https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/docs/index): Remote end closed connection without response — check incompleto para ela.",
     "Fonte adn-docs inacessivel (https://adn.nfse.gov.br/docs/index.html): Remote end closed connection without response — check incompleto para ela.",
     "Fonte adn-docs-restrita inacessivel (https://adn.producaorestrita.nfse.gov.br/docs/index.html): Remote end closed connection without response — check incompleto para ela.",
-    "Fonte cte-notes inacessivel (https://www.cte.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=Y0nErnoZpsg=): Remote end closed connection without response — check incompleto para ela.",
-    "MUDANCA detectada em nfcom-avisos: conteudo diferente do snapshot anterior.",
-    "MUDANCA detectada em nf3e-avisos: conteudo diferente do snapshot anterior.",
-    "MUDANCA detectada em nfag-avisos: conteudo diferente do snapshot anterior.",
-    "MUDANCA detectada em nfgas-avisos: conteudo diferente do snapshot anterior."
+    "Fonte cte-notes inacessivel (https://www.cte.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=Y0nErnoZpsg=): Remote end closed connection without response — check incompleto para ela."
   ],
   "recomendacao": "Check incompleto (alguma fonte inacessivel por HTTP direto — o portal da Fazenda bloqueia clientes nao-navegador; conferir a pagina de schemas no navegador). Nada confirmado como atualizado; repetir o check."
 }

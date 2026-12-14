@@ -428,5 +428,25 @@
     "current_sha256": "0a6d64a17161d360de821b95c5861ccefa18feeb04880f99bdbf68126ea229c2",
     "detected_at": "2026-12-07T11:59:57Z",
     "resumo": "Conteudo da fonte mudou desde o ultimo check — revisar antes de emitir com leiaute novo."
+  },
+  {
+    "source_id": "nfse-docs",
+    "familia": "NFS-e nacional",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
+    "kind": "content_changed",
+    "previous_sha256": "b43f0935e98ae7bd4bc0fa78a5406bb709877c6a3602d46090b845a6fa4e8914",
+    "current_sha256": "2d33ec46ae0988f93825420fdbd0dcf6e3db561f53db9af7535cebd4585c7eec",
+    "detected_at": "2026-12-14T12:00:13Z",
+    "resumo": "Conteudo da fonte mudou desde o ultimo check — revisar antes de emitir com leiaute novo."
+  },
+  {
+    "source_id": "nfse-api-matrix",
+    "familia": "NFS-e nacional",
+    "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/apis-prod-restrita-e-producao",
+    "kind": "content_changed",
+    "previous_sha256": "4e64bb6d18697d259d74caadc53080905cb9e256acb68fa2f76c3be2a75ce352",
+    "current_sha256": "76095747436e69ead85a38e0c4ace126e78fa3268580f132c48adcf3bf1d49f5",
+    "detected_at": "2026-12-14T12:00:13Z",
+    "resumo": "Conteudo da fonte mudou desde o ultimo check — revisar antes de emitir com leiaute novo."
   }
 ]

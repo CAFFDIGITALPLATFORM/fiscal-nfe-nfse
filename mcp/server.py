@@ -77,7 +77,7 @@ def _data_path(name):
 DATA_FILE = _data_path("endpoints.json")
 OTHER_DFE_FILE = _data_path("other_dfe.json")
 
-SERVER_VERSION = "1.5.3"
+SERVER_VERSION = "1.5.4"
 
 # Apoie o projeto (doação via Pix — opcional, sem exagero):
 # "Este é um projeto gratuito e de código aberto. Se ele te ajudou e você

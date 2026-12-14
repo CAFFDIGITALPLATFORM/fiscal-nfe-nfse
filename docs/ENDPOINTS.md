@@ -685,6 +685,7 @@ Mesmos 7 servicos da NF-e. Total de URLs (mod65): 170. Alguns autorizadores traz
 - ADN producao: https://adn.nfse.gov.br
 - ADN producao restrita: https://adn.producaorestrita.nfse.gov.br
 - ADN contribuintes producao: https://adn.nfse.gov.br/contribuintes
+- NT009/layout 1.02 (producao desde 08/12/2026): endpoints v2 aceitam SO o layout 1.02 — docs Sefin https://sefin.nfse.gov.br/v2/docs/index e ADN https://adn.nfse.gov.br/v2/docs/index.html. Endpoints acima seguem em transicao com layout 1.01 (NT004+NT007), descontinuacao sem data; adequacao recomendada ate 01/01/2027. URLs base v2 de producao restrita nao confirmadas (docs v2 bloquearam acesso direto em 14/12/2026) — confirmar no Swagger v2.
 
 | Metodo | Path | Base | Descricao |
 |---|---|---|---|
